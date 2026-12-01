@@ -15,9 +15,7 @@ GAZE 用截图、日志和运行时探针替 27B 模型选技能，而不是让�
 
 ## 在线入口
 
-- 官网：https://playsmith-ai-2026-v2.surge.sh/
-- 魔搭创空间（在线试玩）：https://modelscope.cn/studios/AB007009/playsmith
-- 试玩页：https://playsmith-ai-2026-v2.surge.sh/?auto=1
+- 在线试玩：https://www.modelscope.cn/studios/mmjmmj/aaaaaaa
 
 ## 本地查看
 
