@@ -24,8 +24,11 @@
 | 技能包 | `C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\playsmith-4.1.skill` | ZIP，顶层 `playsmith-4.1/` + `SKILL.md` + `references/` |
 | 打包暂存 | `...\new-chat-11\pkg\playsmith-4.1` | 重打包时先更新这里 |
 | 桌面交付页 | `C:\Users\Administrator\Desktop\index.html` | 已按用户指令覆盖；原 3.0 页备份在 `...\new-chat-11\backup\index-3.0.html` |
+| 合流评审 | `...\PLAYSMITH-4.1\PLAYSMITH-4.1-合流评审.md` | 89 / 保守 86 的完整分项与基线说明 |
+| 验收原始记录 | `...\PLAYSMITH-4.1\docs\TEST-REPORT-4.1.txt` | 9 / 21 / 17 / 8 的原始 stdout + Studio file/http 双自检 |
+| 创作手记 | `...\PLAYSMITH-4.1\PLAYSMITH-创作手记-v9.0.md` / `.docx` | 4.1 的决策、数字修正、页面 bug、未关闭边界 |
 
-仓库根还有：`README.md`、`SKILL.md`、`CHANGELOG.md`、`PLAYSMITH-4.1-合流评审.md`、`PLAYSMITH-4.1-交接单.md`、`references/scoring.md`。
+仓库根还有：`README.md`、`SKILL.md`、`CHANGELOG.md`、`PLAYSMITH-4.1-合流评审.md`、`PLAYSMITH-4.1-交接单.md`、`PLAYSMITH-创作手记-v9.0.md`、`references/scoring.md`。
 
 ---
 
@@ -172,7 +175,7 @@ playsmith-4.1/
 4. 解包到临时目录，删 / 不装 `node_modules`，复跑 `npm test` 与 `npm run verify:workbench`。
 5. 用新包重建页面（页面内嵌 base64），再跑页面审计。
 
-当前包：1.87MB、482 个条目（含合流评审、交接单、`references/scoring.md`；最终以 `BUILD-4.1.json` 为准）。
+当前包：1.93MB、486 个条目（含合流评审、交接单、验收原始记录、v9.0 手记、`references/scoring.md`；最终以 `BUILD-4.1.json` 为准）。
 
 ---
 

@@ -57,6 +57,8 @@ npm run studio
 | `examples/briefs.md` | 六条示例 brief：哪条走生成、哪条走模板、哪条只出合同 | 先读这张表，再看命令 |
 | `docs/GATES.md` | 16 道门 + arena / 塔防 / 跑酷三套专属闸门 | 不要拿 8/8 当“好玩” |
 | `docs/REPRODUCE.md` | 逐条复跑命令与预期输出 | 从 `npm run verify` 开始 |
+| `docs/TEST-REPORT-4.1.txt` | 4.1 四套验收的原始 stdout（9 / 21 / 17 / 8） | 复核数字时先看这里 |
+| `PLAYSMITH-创作手记-v9.0.md` | 4.1 合流的决策、两个数字修正、页面 `</body>` bug、未关闭边界 | 和评审报告一起读 |
 | `docs/KNOWN-MISMATCHES.md` | 页面 vs 仓库实物的差异清单 | 页面已同步 4.1 文案，仍未同步项照实列 |
 | `scripts/verify-all.mjs` | 全量验收串跑入口，汇总成表 | `node scripts/verify-all.mjs` |
 | `scripts/verify-workbench.mjs` | Workbench 17 项验收（合同 / NPC / GX10 / 探针 / 修复 / 路由 / Studio） | `npm run verify:workbench` |

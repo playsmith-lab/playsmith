@@ -13,6 +13,7 @@
 - 实测：`verify 9/9`、`test 21/21`、`verify:workbench 17/17`、`parkour 8/8`、arena preset 10/10 且 specHash `92938d38` 不变。
 - 修正交接单里的两个数字：跑酷老手完赛不是 15.75–16.0s，按 9680px / 330px/s 与实跑是 **26.8–27.1s**；新手平均推进是 **63%**，不是 84%（brief 不同，口径也不同）。
 - 未改：`lib/arena-runtime.mjs`、`scripts/gates.mjs`、`scripts/runner.mjs`。
+- 新增 `docs/TEST-REPORT-4.1.txt`（9 / 21 / 17 / 8 的原始 stdout + Studio file/http 双自检）、`PLAYSMITH-创作手记-v9.0.md` 与 `.docx`；页面构建修了一个真实 bug：第一次 `</body>` 位于 JS 模板字符串内，改用 `lastIndexOf` 命中真实文档末尾，页面才从 1533px 溢出恢复到 0。
 
 ## 2026-12-04 · 仓库化打包
 
