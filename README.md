@@ -99,7 +99,7 @@ npm run studio
 - `npm test`：**21/21 组通过**。
 - `npm run verify:workbench`：**17 PASS / 0 FAIL**，其中探针 `mode=live`（本机 Chrome + playwright-core），Studio `SELFTEST PASS`。
 - 跑酷 8 门：**8 PASS / 0 FAIL**；老手 5/5 完赛 **26.8–27.1s**、推进 **99%**；加速带每局 **4** 次、峰值 **858px/s**（基线 330）；重落 38 / 轻落 72；新手平均推进 **63%**、最长停滞 2 tick；seed42 两次 `44841eec`，seed104 `d6a1ea69`；最大缺口 162px、抬升 71px、满射程 247px。
-- 跑酷关卡：9680px、seed 42、specHash `7e82892a`（通用平台 brief）；成品 brief 的哈希以 `dist/parkour-spec.json` 为准。
+- 跑酷关卡：9680px、seed 42；`npm run parkour` 的通用平台 brief 为 `7e82892a`，`dist/parkour.html` 的成品 brief 为 `a1d5a480`（见 `evidence/parkour-verdict.md`）。
 - arena：`--preset neon-requiem` 10 PASS，specHash `92938d38`，HTML 463.5 KB。
 - Workbench：NPC 60s PASS，playerDamage 56，trace `9bfb06f7`；GX10 32B/INT4/64k 27.9GB，headroom 100.1GB，decode ≈8.4 tok/s（预检）。
 - 有界修复：`-216.6 → 100`，6 轮，3 accepted / 3 rolled back。

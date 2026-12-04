@@ -90,7 +90,7 @@ arena 的 `--preset neon-requiem` 仍是 **10 PASS**、`specHash 92938d38`、HTM
 - 新手平均推进 **63%**，最长停滞 2 tick；
 - seed42 两次 `44841eec`；seed104 `d6a1ea69`；
 - 最大缺口 162px、抬升 71px、满射程 247px；
-- 关卡 9680px、seed 42、`specHash 7e82892a`（通用平台 brief）。
+- 关卡 9680px、seed 42；通用平台 brief `7e82892a`，成品 brief `a1d5a480`。
 
 ---
 

@@ -55,7 +55,7 @@
 关键数字：
 
 - arena：`--preset neon-requiem` 10 PASS，HTML 463.5 KB。
-- 跑酷：9680px、seed 42、`specHash 7e82892a`（通用平台 brief）；加速带每局 4 次，峰值 858px/s。
+- 跑酷：9680px、seed 42；通用平台 brief `specHash 7e82892a`，成品 brief `specHash a1d5a480`；加速带每局 4 次，峰值 858px/s。
 - Workbench：NPC 60s PASS，`playerDamage 56`；有界修复 `-216.6 → 100`，6 轮，3 accepted / 3 rolled back。
 - GX10：32B / INT4 / 64k = 27.9GB，headroom 100.1GB，decode ≈8.4 tok/s（**预检，不是实机**）。
 
@@ -108,8 +108,8 @@
 
 - [ ] **0.5B 在环 N=5**：当前 0/5；如果要在页面上讲小模型故事，补一次可复跑的 5 次记录，或把 52 分明确标成“历史单次”。
 - [ ] **真机 GX10**：所有预算数字是预检；没有机器就继续写“预检”，不要写“实测”。
-- [ ] **跑酷完整 brief 的 specHash**：页面用的是通用平台 brief 的 `7e82892a`；如果对外主推“雨夜跑酷”成品，换成 `dist/parkour-spec.json` 的哈希，或标注“通用平台 brief”。
-- [ ] **英文版新板块**：页面英文切换目前只覆盖旧板块，新增的 Workbench / 跑酷 / 闸门仍是中文；要么补翻译，要么在页面注明“中文优先”。
+- [x] **跑酷完整 brief 的 specHash**：页面已改为成品 brief 的 `a1d5a480`；`npm run parkour` 的通用平台 brief 仍是 `7e82892a`，两者在 README 与评审里分开写。
+- [x] **英文版新板块**：按计划给新增板块加 `data-no-i18n`，保持中文，不冒充完整双语；页面英文切换只覆盖旧板块，这一点已在交接单写明。
 - [ ] **外部采用**：0 star / 0 fork；开源项 9 分已按“有仓库、无采用”扣过，不要再写满分。
 
 ### P2：可以做，但不影响本次发布

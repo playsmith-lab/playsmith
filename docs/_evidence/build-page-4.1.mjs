@@ -205,7 +205,7 @@ const SECTIONS = `
       <figure class="pk-shot">
         <div class="pk-bar"><span>LIVE RUN · seed 42</span><span>PARKOUR / VETERAN</span></div>
         <img src="data:image/png;base64,${shotB64}" alt="跑酷运行时实跑截图：霓虹横版关卡、光点、无人机与加速带" loading="lazy" decoding="async">
-        <figcaption><span>t+23.7s · 光点 12/26 · 加速 4</span><span>specHash 7e82892a</span></figcaption>
+        <figcaption><span>t+23.7s · 光点 12/26 · 加速 4</span><span>specHash a1d5a480</span></figcaption>
       </figure>
     </div>
   </section>
