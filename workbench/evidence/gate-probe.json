@@ -1,0 +1,66 @@
+{
+  "schema": "playsmith.gate/1",
+  "source": "evidence/probe-report.json",
+  "verdict": "PASS",
+  "passed": 8,
+  "total": 8,
+  "gates": [
+    {
+      "severity": "P0",
+      "id": "PROBE_API",
+      "message": "游戏暴露 __PS_PROBE__，可被无头探针驱动",
+      "ok": true,
+      "repair": "在入口暴露 reset/step/snapshot/metrics，别让测试只能靠截图。"
+    },
+    {
+      "severity": "P0",
+      "id": "NO_PAGE_ERROR",
+      "message": "无未捕获异常",
+      "ok": true,
+      "repair": "先修第一个 pageerror；不要用 try/catch 吞掉。"
+    },
+    {
+      "severity": "P0",
+      "id": "NO_NAN",
+      "message": "坐标/血量/分数无 NaN",
+      "ok": true,
+      "repair": "从 NaN 的上游状态查：除零、未初始化、缺字段。"
+    },
+    {
+      "severity": "P0",
+      "id": "NO_STUCK",
+      "message": "默认策略没有 2 秒以上的完全静止",
+      "ok": true,
+      "repair": "查碰撞、输入映射、状态机死锁。"
+    },
+    {
+      "severity": "P1",
+      "id": "DETERMINISTIC",
+      "message": "同种子同输入得到同轨迹",
+      "ok": true,
+      "repair": "消除 Math.random、Date.now、帧率依赖；用固定 dt + seed。"
+    },
+    {
+      "severity": "P1",
+      "id": "NO_CONSOLE_ERROR",
+      "message": "无 console.error / 资源 404",
+      "ok": true,
+      "repair": "把缺资源、CORS、着色器编译错误当 P0 处理。"
+    },
+    {
+      "severity": "P1",
+      "id": "SEEDS_COMPLETE",
+      "message": "所有 seed 都跑完步数",
+      "ok": true,
+      "repair": "至少 3 个 seed；不要只跑一局就宣布可玩。"
+    },
+    {
+      "severity": "P1",
+      "id": "SCORE_SIGNAL",
+      "message": "有可观测的得分/进度信号",
+      "ok": true,
+      "repair": "如果所有指标恒定，测试没有触达玩法。"
+    }
+  ],
+  "note": "A gate is a floor, not a proof of fun."
+}

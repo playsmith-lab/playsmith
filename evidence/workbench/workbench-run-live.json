@@ -1,0 +1,271 @@
+{
+  "schema": "playsmith.workbench-run/1",
+  "generatedAt": "2026-12-04T06:40:51.092Z",
+  "node": "v22.23.2",
+  "platform": "win32/x64",
+  "probeMode": "live",
+  "probeLiveError": null,
+  "environment": {
+    "playwrightCore": true,
+    "chromium": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "summary": {
+    "pass": 9,
+    "fail": 0,
+    "total": 9,
+    "verdict": "PASS"
+  },
+  "steps": [
+    {
+      "id": "contract/arena",
+      "pass": true,
+      "ms": 134,
+      "summary": "genre=action-arena scope=single-session",
+      "data": {
+        "schema": "playsmith.game-contract/1",
+        "brief": "一命竞技场，移动、冲刺、攻击，每 45 秒选一个升级",
+        "engine": "canvas",
+        "genre": "action-arena",
+        "scope": "single-session",
+        "status": "ready-for-prototype",
+        "loop": [
+          "进入场地，读敌人类型",
+          "用移动/冲刺/攻击做第一次交换",
+          "清一波，选一个升级",
+          "在压力上升时决定保守或贪婪"
+        ],
+        "verbs": [
+          "移动（8 向）",
+          "冲刺（有冷却）",
+          "攻击（有节奏）",
+          "选择升级（波次间）"
+        ],
+        "nonGoals": [
+          "不做联机",
+          "不做完整剧情树",
+          "不做开放世界"
+        ],
+        "metrics": [
+          {
+            "name": "首局时长",
+            "target": "90–150s",
+            "why": "足够暴露循环，不拖到疲劳"
+          },
+          {
+            "name": "首次受伤",
+            "target": "8–20s",
+            "why": "让玩家理解威胁，而不是被秒"
+          },
+          {
+            "name": "升级选择",
+            "target": "每 45–60s 一次",
+            "why": "给节奏一个可预期的峰"
+          },
+          {
+            "name": "同屏敌人",
+            "target": "12–28",
+            "why": "可读性优先于数量"
+          }
+        ],
+        "probe": {
+          "contract": "window.__PS_PROBE__ = { version, reset(seed), step(action), snapshot(), metrics() }",
+          "seeds": 3,
+          "steps": 1800,
+          "fixedDt": "1/60",
+          "required": [
+            "no pageerror",
+            "no NaN",
+            "same seed => same trace",
+            "at least one score/progress signal"
+          ]
+        },
+        "acceptance": [
+          "P0: 可启动、可操作、无未捕获异常",
+          "P0: 3 seeds × 1800 steps 无 NaN，同 seed 轨迹哈希一致",
+          "P0: 没有 2 秒以上的完全静止（除非设计为等待状态）",
+          "P1: NPC 至少覆盖 3 个状态；攻击前摇 ≥ 0.25s",
+          "P1: 玩家在首 30 秒内至少能做 3 次有意义的决策",
+          "P1: 单局 60–180 秒；首 10 秒内出现核心动词"
+        ],
+        "openQuestions": [
+          "谁在什么时候失败？失败是否可归因？",
+          "玩家的第一分钟具体在重复哪个动作？",
+          "NPC 的哪个状态最难测试？先为它写一个 probe。"
+        ]
+      }
+    },
+    {
+      "id": "contract/adapter",
+      "pass": true,
+      "ms": 132,
+      "summary": "genre=tower-defense scope=adapter-required (no silent remap)",
+      "data": {
+        "schema": "playsmith.game-contract/1",
+        "brief": "塔防，三种塔，十波怪",
+        "engine": "three",
+        "genre": "tower-defense",
+        "scope": "adapter-required",
+        "status": "needs-engine-adapter",
+        "loop": [
+          "读路线",
+          "放塔/升级",
+          "撑过一波",
+          "用收入补下一波"
+        ],
+        "verbs": [
+          "放置",
+          "升级",
+          "出售",
+          "加速/暂停"
+        ],
+        "nonGoals": [
+          "不做无限波",
+          "不做联机",
+          "不做 3D 地形"
+        ],
+        "metrics": [
+          {
+            "name": "首座塔",
+            "target": "< 10s",
+            "why": "先让循环转起来"
+          },
+          {
+            "name": "波次间隔",
+            "target": "8–15s",
+            "why": "给决策留时间"
+          },
+          {
+            "name": "失败可归因",
+            "target": "漏怪/经济/布局",
+            "why": "输要输得明白"
+          }
+        ],
+        "probe": {
+          "contract": "window.__PS_PROBE__ = { version, reset(seed), step(action), snapshot(), metrics() }",
+          "seeds": 3,
+          "steps": 1800,
+          "fixedDt": "1/60",
+          "required": [
+            "no pageerror",
+            "no NaN",
+            "same seed => same trace",
+            "at least one score/progress signal"
+          ]
+        },
+        "acceptance": [
+          "P0: 可启动、可操作、无未捕获异常",
+          "P0: 3 seeds × 1800 steps 无 NaN，同 seed 轨迹哈希一致",
+          "P0: 没有 2 秒以上的完全静止（除非设计为等待状态）",
+          "P1: NPC 至少覆盖 3 个状态；攻击前摇 ≥ 0.25s",
+          "P1: 玩家在首 30 秒内至少能做 3 次有意义的决策",
+          "P1: 单局 60–180 秒；首 10 秒内出现核心动词"
+        ],
+        "openQuestions": [
+          "谁在什么时候失败？失败是否可归因？",
+          "玩家的第一分钟具体在重复哪个动作？",
+          "NPC 的哪个状态最难测试？先为它写一个 probe。"
+        ]
+      }
+    },
+    {
+      "id": "npc/60s",
+      "pass": "9bfb06f7",
+      "ms": 175,
+      "summary": "verdict=PASS damage=56 trace=9bfb06f7",
+      "data": {
+        "verdict": "PASS",
+        "playerDamage": 56,
+        "traceHash": "9bfb06f7",
+        "npcs": 3
+      }
+    },
+    {
+      "id": "npc/gate",
+      "pass": true,
+      "ms": 144,
+      "summary": "6/6 PASS",
+      "data": {
+        "verdict": "PASS",
+        "passed": 6,
+        "total": 6
+      }
+    },
+    {
+      "id": "probe/live",
+      "pass": true,
+      "ms": 2018,
+      "summary": "mode=live seeds=3 hash=91e1989a",
+      "data": {
+        "mode": "live",
+        "verdict": "PASS",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "hashes": [
+          "91e1989a",
+          "70d4b696",
+          "8dee5776"
+        ],
+        "checks": {
+          "noPageErrors": true,
+          "noConsoleErrors": true,
+          "noNaN": true,
+          "noStuck": true,
+          "deterministicSameSeed": true,
+          "probeApi": true
+        }
+      }
+    },
+    {
+      "id": "probe/gate",
+      "pass": true,
+      "ms": 131,
+      "summary": "8/8 PASS",
+      "data": {
+        "verdict": "PASS",
+        "passed": 8,
+        "total": 8
+      }
+    },
+    {
+      "id": "budget/gx10",
+      "pass": true,
+      "ms": 126,
+      "summary": "32B/INT4/64k FIT total=27.9GB headroom=100.1GB decode≈8.4tok/s",
+      "data": {
+        "model": "qwen3-32b",
+        "quant": "int4",
+        "context": 65536,
+        "totalGB": 27.9,
+        "headroomGB": 100.1,
+        "decodeTokS": 8.4,
+        "fit": "FIT"
+      }
+    },
+    {
+      "id": "cards/npc",
+      "pass": true,
+      "ms": 133,
+      "summary": "query \"npc\" → 6 cards, includes npc.telegraph",
+      "data": {
+        "query": "npc",
+        "count": 6
+      }
+    },
+    {
+      "id": "repair/bounded",
+      "pass": true,
+      "ms": 227,
+      "summary": "-216.6 → 100, 3 accepted / 3 rolled back, verdict=PASS",
+      "data": {
+        "initial": -216.6,
+        "final": 100,
+        "accepted": 3,
+        "rejected": 3,
+        "verdict": "PASS"
+      }
+    }
+  ]
+}

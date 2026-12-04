@@ -1,0 +1,5 @@
+[RUNNER] brief: (内置 final 规格 · neon-requiem)
+[RUNNER] specHash 92938d38 · 27 局 · 种子 [11, 42, 77, 104, 135, 166, 197, 228, 259]
+[GATES] 10 PASS / 0 FAIL / 0 SKIP -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-run\verdict.md
+[RUNNER] trace -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-run\trace.json
+[RUNNER] verdict -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-run\verdict.md

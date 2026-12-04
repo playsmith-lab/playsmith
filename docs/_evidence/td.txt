@@ -1,0 +1,5 @@
+[GATES-TD] 4 PASS / 0 FAIL / 0 SKIP -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-td.md
+PASS TD-01 波次推进（无卡波）
+PASS TD-02 漏怪扣命（扣得动、有下限、不回血）
+PASS TD-03 经济 / 成长曲线（不塌、不爆）
+PASS TD-04 防御开火生效（塔建得起来、打得中）

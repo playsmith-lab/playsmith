@@ -1,0 +1,20 @@
+
+> playsmith@4.0.0 verify
+> node scripts/verify-all.mjs
+
+
+PLAYSMITH 离线验收汇总
+临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Mgpjf4（跑完自动清理）
+
+#  验收项                                    结果    退出码  耗时       摘要                                                                                                  
+-  -------------------------------------  ----  ---  -------  ----------------------------------------------------------------------------------------------------
+1  竞技场 27 局 + 10 项闸门                      PASS  0    20196ms  [RUNNER] verdict -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Mgpjf4\run\verdict.md
+2  可复现性（同参数指纹一致 / 换 brief 指纹不同）           PASS  0    49202ms  [VERIFY] 证据 -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Mgpjf4\verify\verify.json 
+3  塔防 4 项闸门                               PASS  0    749ms    PASS TD-04 防御开火生效（塔建得起来、打得中）                                                                        
+4  行为探针（塔防 / 平台 / 弹幕）                     PASS  0    372ms    PASS 弹幕 6/6 (39ms)                                                                                  
+5  状态覆盖探针                                 PASS  0    268ms    弹幕                       38           56   0.789     18  PASS                                       
+6  模型实测台离线自检（不算模型成绩）                      PASS  0    20180ms  }                                                                                                   
+7  Workbench 合同 + NPC + GX10 + 闸门 + 模板路由  PASS  0    3533ms   合计：14 PASS / 0 FAIL                                                                                 
+8  GAZE 症状卡路由自检                           PASS  0    127ms    自测结果：5/5 通过                                                                                         
+
+合计：8 PASS / 0 FAIL / 0 SKIP

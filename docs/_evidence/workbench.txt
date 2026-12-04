@@ -1,0 +1,22 @@
+
+PLAYSMITH WORKBENCH 验收汇总
+临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO（跑完自动清理）
+
+#   验收项                                结果    耗时      末行                                                                                                                                     
+--  ---------------------------------  ----  ------  ---------------------------------------------------------------------------------------------------------------------------------------
+1   contract: 一命弹幕竞技场，敌人会分…            PASS  130ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\arena.md                                                           
+2   contract: 双线交叉塔防：4 波、减…            PASS  127ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\td.md                                                              
+3   contract: 平台跳跃：重力、落地判定…            PASS  132ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\plat.md                                                            
+4   contract: unknown genre 不冒充 arena  PASS  133ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\rpg.md                                                             
+5   NPC 模拟 60s / 3 NPC / PASS          PASS  203ms   no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.                                                            
+6   GX10 单模型预算 32B INT4 64k FIT        PASS  126ms   note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
+7   GX10 全表 5 行                        PASS  125ms   rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.                                                          
+8   探针闸门 8/8 PASS                      PASS  128ms     ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号                                                                                               
+9   NPC 闸门 6/6 PASS                    PASS  127ms     ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态                                                                                          
+10  32 张可执行卡                           PASS  119ms   cards=32                                                                                                                               
+11  路由: 塔防 → 合同 + 模板 + 4 闸门            PASS  1063ms  note: 本包提供的是可玩 tower-defense 模板 + 通用探针，不是“按这句话生成了一套新 tower-defense 关卡”；brief 里的数值由合同锁，模板参数化尚未接入，别把模板说成生成器。                             
+12  路由: 平台跳跃 → 合同 + 模板                 PASS  268ms   note: 本包提供的是可玩 platformer 模板 + 通用探针，不是“按这句话生成了一套新 platformer 关卡”；brief 里的数值由合同锁，模板参数化尚未接入，别把模板说成生成器。                                   
+13  路由: 未知品类 → 只出合同，不映射 arena          PASS  270ms   note: 当前参考运行时没有该品类适配器；合同已写明 adapter-required，禁止映射成 arena 充数。                                                                           
+14  路由: arena → 走原 compile 路径          PASS  268ms   note: arena 走原有 compile.mjs；核心运行时与 10 项闸门不动。                                                                                           
+
+合计：14 PASS / 0 FAIL

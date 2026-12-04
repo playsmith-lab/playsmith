@@ -1,0 +1,20 @@
+{
+  "source": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\page\\index-4.0.html",
+  "output": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\page\\index.html",
+  "originalBytes": 2141494,
+  "outputBytes": 4637713,
+  "sha256_16": "bf397436efdd5564",
+  "embedded": {
+    "parkourScreenshotKB": 113,
+    "parkourHtmlKB": 34,
+    "skillKB": 1919
+  },
+  "i18nChangedKeys": [
+    "真正交付的是三个 Skill：0.5B–3B 用 PLAYSMITH 收结构，7B–32B 用 GAZE 找证据，强模型用交付纪律做取舍。这个页面只是演示：一句话 → 声明式规格 → 27 局试玩 → 一局能跑、能测、能验收的游戏；arena 走生成，塔防/平台/弹幕走模板，未知品类只出合同。",
+    "所以 PLAYSMITH 4.0 把“生成”和“模板”分开：竞技场继续走一句话生成，塔防/平台/弹幕走模板 + 合同 + 专属闸门；未知品类只出合同，不冒充。",
+    "0.5B 52 分 → 1.5B 100 分；23 次定向变异；6 条 brief 全路由",
+    "不同 brief 全部到 100",
+    "23 次定向变异里有 11 个没被闸门抓住——7 个让人死得更快，4 个让游戏更简单。难度带只压下限、没有上限。这套闸门能证明“不至于没法玩”，不能证明“好玩”。",
+    "给 0.5B–3B：只写声明式规格，固定 arena 引擎。六步闭环，27 局三画像试玩，10 项硬闸门，最多 4 轮有界修复。"
+  ]
+}

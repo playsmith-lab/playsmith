@@ -1,0 +1,7 @@
+
+PLAYSMITH PROBE · file:///C:/Users/Administrator/Doubao/chats/2026-12-04/new-chat-9/PLAYSMITH-4.0/skills/playsmith-workbench/fixtures/probe-game.html
+  seed 1: score=440 hp=100 stuck=0 hash=91e1989a
+  seed 2: score=440 hp=100 stuck=0 hash=70d4b696
+  seed 3: score=430 hp=100 stuck=0 hash=8dee5776
+  errors=0/0 nan=false deterministic=true
+  verdict: PASS  → dist\evidence-probe.json

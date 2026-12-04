@@ -1,0 +1,53 @@
+{
+  "name": "playsmith",
+  "version": "4.1.0",
+  "description": "一句话 → 品类路由 → 声明式规格 → 多画像试玩 → 硬闸门 → 单文件游戏；arena 与跑酷两条真运行时，塔防/平台/弹幕模板 + 合同 + 探针，另带 Workbench、Creator Console 与 GX10 预算。",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-all.mjs",
+    "playtest": "node skills/playsmith-3.0/scripts/runner.mjs --runs 27 --seed 42",
+    "gates": "node skills/playsmith-3.0/scripts/gates.mjs --selftest",
+    "td": "node skills/playsmith-3.0/scripts/gates-td.mjs --template skills/playsmith-3.0/examples/templates/towerline.html",
+    "parkour": "node skills/playsmith-3.0/scripts/gates-parkour.mjs",
+    "parkour:page": "node tools/compile.mjs --brief \"雨夜跑酷，收集光点，躲无人机，有加速带和落地冲击\" --out dist/parkour-spec.json --html dist/parkour.html",
+    "probe": "node skills/playsmith-3.0/scripts/behavior-probe.mjs",
+    "coverage": "node skills/playsmith-3.0/scripts/behavior-coverage.mjs",
+    "bench": "node skills/playsmith-3.0/scripts/model-bench.mjs --selftest",
+    "test:physics": "node tools/physics-test.mjs",
+    "compile": "node tools/compile.mjs",
+    "probe:expect": "node tools/probe.mjs --expect entities>0",
+    "perf": "node tools/perf.mjs",
+    "headless": "node examples/templates/headless-check.mjs",
+    "route": "node tools/route-brief.mjs",
+    "workbench:contract": "node skills/playsmith-workbench/scripts/game-contract.mjs",
+    "workbench:npc": "node skills/playsmith-workbench/scripts/npc-sim.mjs --spec skills/playsmith-workbench/fixtures/npc-spec.json --seconds 60 --out dist/npc-report.json",
+    "workbench:budget": "node skills/playsmith-workbench/scripts/gx10-budget.mjs --all",
+    "workbench:gate": "node skills/playsmith-workbench/scripts/gate.mjs --report skills/playsmith-workbench/evidence/probe-report.json",
+    "workbench:cards": "node skills/playsmith-workbench/scripts/cards.mjs",
+    "workbench:repair": "node scripts/repair-demo.mjs",
+    "studio": "node tools/studio-server.mjs",
+    "studio:selftest": "node scripts/studio-selftest.mjs",
+    "verify:workbench": "node scripts/verify-workbench.mjs",
+    "test": "node tests/run-tests.mjs"
+  },
+  "dependencies": {},
+  "optionalDependencies": {},
+  "keywords": [
+    "ai-game",
+    "agent",
+    "skill",
+    "declarative-spec",
+    "playtest",
+    "quality-gates",
+    "small-model",
+    "multi-genre",
+    "parkour",
+    "npc-behavior",
+    "gx10"
+  ]
+}

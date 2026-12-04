@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYSMITH WORKBENCH · 通用 AI 游戏创作工作台</title>
+<meta name="description" content="给用 AI 做游戏的创作者：Game Contract、NPC 行为模拟、五函数无头探针、16 道闸门，以及 GX10 本地模型预算。不是生成一个游戏，是让游戏可被证伪。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PLAYSMITH WORKBENCH · 通用 AI 游戏创作工作台">
+<meta property="og:description" content="契约、NPC 行为、五函数探针、16 道闸门。给用 AI 做游戏的创作者：不是生成一个游戏，是让任何游戏可被证伪。">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efede5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161614'/%3E%3Cpath d='M14 18h10v28H14zm14 0h22v8H36v4h14v8H36v8H28z' fill='%23d54a1f'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#efede5;
+  --paper-2:#e5e2d7;
+  --paper-3:#d9d5c8;
+  --ink:#161614;
+  --ink-2:#242420;
+  --muted:#615f56;
+  --muted-2:#858175;
+  --line:#c8c3b5;
+  --line-dark:#3a3a34;
+  --signal:#d54a1f;
+  --signal-2:#f05a29;
+  --green:#1e6a46;
+  --amber:#c88a16;
+  --blue:#4169c8;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Mono","Roboto Mono","Liberation Mono",monospace;
+  --sans:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  --max:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;background-image:linear-gradient(rgba(22,22,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,20,.035) 1px,transparent 1px);background-size:36px 36px}
+::selection{background:var(--signal);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(var(--max),calc(100% - 56px));margin:0 auto;position:relative;z-index:1}
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.kicker::before{content:"";width:8px;height:8px;background:var(--signal);display:inline-block}
+.kicker span{color:var(--muted-2)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(239,237,229,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{height:62px;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(var(--max),calc(100% - 56px));margin:auto}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.brand-mark{width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:0}
+.brand i{font-style:normal;color:var(--signal)}
+.nav-links{display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-status{font-family:var(--mono);font-size:9px;letter-spacing:.12em;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.dot{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 0 3px rgba(30,106,70,.12)}
+@media(max-width:900px){.nav-links{display:none}.nav-status{font-size:8px}}
+@media(max-width:520px){.wrap,.nav-inner{width:calc(100% - 32px)}.brand span.brand-long{display:none}.nav-status{display:none}}
+
+.hero{padding:48px 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:56px;align-items:center;min-height:calc(100vh - 150px);padding-bottom:56px}
+.hero-copy{padding-top:16px}
+.hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.92;letter-spacing:-.065em;font-weight:800;margin:24px 0 26px}
+.hero h1 .accent{color:var(--signal);font-style:normal}
+.hero h1 .tiny{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.12em;color:var(--muted);vertical-align:top;margin-top:10px;margin-left:12px}
+.lede{max-width:610px;font-size:clamp(15px,1.35vw,19px);line-height:1.75;color:#3e3d37;margin:0 0 28px}
+.lede strong{font-weight:700;color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#fff}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{color:var(--paper)}
+.btn.sm{min-height:34px;padding:0 10px;font-size:9px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:14px;max-width:650px}
+.hero-stat strong{display:block;font-family:var(--mono);font-size:20px;letter-spacing:-.05em}
+.hero-stat span{display:block;font-size:9px;color:var(--muted);letter-spacing:.08em;margin-top:4px;text-transform:uppercase;font-family:var(--mono)}
+.hero-board{position:relative}
+.board{background:var(--ink);color:var(--paper);padding:22px;box-shadow:14px 14px 0 var(--paper-3);transform:rotate(-1.1deg);border:1px solid var(--ink);position:relative}
+.board::after{content:"EVIDENCE";position:absolute;right:18px;top:48%;font-family:var(--mono);font-size:9px;letter-spacing:.36em;color:rgba(239,237,229,.22);writing-mode:vertical-rl;transform:rotate(180deg)}
+.board-top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line-dark);padding-bottom:12px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:#a8a496;text-transform:uppercase}
+.board-title{font-size:clamp(22px,2.1vw,30px);line-height:1.18;letter-spacing:-.04em;font-weight:700;margin:20px 0 18px;max-width:330px}
+.board-title em{color:var(--signal-2);font-style:normal}
+.artifact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.artifact{background:#1e1e1a;border:1px solid #34342e;padding:12px 12px 11px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,transform .2s}
+.artifact:hover{background:#292923;transform:translateY(-2px)}
+.artifact .file{font-family:var(--mono);font-size:8px;letter-spacing:.02em;color:#c8c2b1;word-break:break-all}
+.artifact .desc{font-size:10px;line-height:1.45;color:#8d897c;margin-top:7px}
+.artifact .stamp{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--green);margin-top:9px;display:flex;align-items:center;gap:6px}
+.artifact .stamp::before{content:"";width:5px;height:5px;background:currentColor;display:inline-block}
+.artifact.warn .stamp{color:var(--amber)}
+.board-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line-dark);margin-top:14px;padding-top:12px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#8d897c}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;min-height:auto;gap:36px;padding-top:26px}.hero-board{max-width:620px}.hero h1{font-size:clamp(48px,12vw,88px)}}
+@media(max-width:520px){.section-title{font-size:36px;letter-spacing:-.05em}.hero{padding-top:24px}.hero-stats{grid-template-columns:1fr 1fr;gap:12px}.artifact-grid{grid-template-columns:1fr}.board{transform:none;box-shadow:8px 8px 0 var(--paper-3)}.hero-actions .btn{width:100%}}
+
+.ticker{background:var(--signal);color:#fff;overflow:hidden;border-top:1px solid #9e3413;border-bottom:1px solid #9e3413}
+.ticker-track{display:flex;gap:26px;width:max-content;padding:9px 0;font-family:var(--mono);font-size:9px;letter-spacing:.16em;white-space:nowrap;animation:tick 38s linear infinite}
+.ticker-track i{font-style:normal;opacity:.55}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.artifact,.btn{transition:none}}
+
+.section{padding:104px 0;position:relative;z-index:1;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:170px 1fr;gap:32px;margin-bottom:46px}
+.section-no{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);padding-top:11px}
+.section-title{font-size:clamp(32px,4.4vw,58px);line-height:1.02;letter-spacing:-.055em;font-weight:800;margin:0;max-width:800px}
+.section-lead{font-size:15px;line-height:1.75;color:var(--muted);max-width:670px;margin:16px 0 0}
+@media(max-width:720px){.section{padding:72px 0}.section-head{grid-template-columns:1fr;gap:10px;margin-bottom:30px}.section-no{padding-top:0}}
+
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.problem{border-top:2px solid var(--ink);padding:18px 18px 20px;background:rgba(239,237,229,.6);display:flex;flex-direction:column;min-height:330px}
+.problem:nth-child(2){background:var(--ink);color:var(--paper);border-top-color:var(--signal)}
+.problem:nth-child(2) .p-body,.problem:nth-child(2) .p-anti,.problem:nth-child(2) .p-proof{color:#aaa698}
+.problem:nth-child(2) .p-title{color:var(--paper)}
+.p-index{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);display:flex;justify-content:space-between;gap:10px;margin-bottom:20px}
+.problem:nth-child(2) .p-index{color:#8f8b7e}
+.p-title{font-size:24px;line-height:1.15;letter-spacing:-.04em;margin:0 0 14px;font-weight:800}
+.p-body{font-size:13px;line-height:1.7;color:#4b4a44;margin:0 0 16px}
+.p-anti{font-family:var(--mono);font-size:9px;line-height:1.65;color:#817c6e;border-left:2px solid var(--line);padding-left:10px;margin-bottom:18px}
+.p-proof{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:var(--green);line-height:1.6}
+.problem:nth-child(2) .p-proof{border-top-color:#3a3a34;color:#7fc49b}
+@media(max-width:900px){.problem-grid{grid-template-columns:1fr}.problem{min-height:auto}}
+
+.workbench{background:var(--paper-2)}
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.module{border:1px solid var(--line);background:var(--paper);padding:20px;display:grid;grid-template-columns:52px 1fr;gap:14px;min-height:190px;transition:transform .2s,box-shadow .2s}
+.module:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.module-icon{width:52px;height:52px;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:20px;color:var(--signal);background:var(--paper-2)}
+.module h3{font-size:20px;letter-spacing:-.03em;margin:0 0 4px}
+.module .m-sub{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.module p{font-size:12px;line-height:1.65;color:#57554d;margin:0 0 14px}
+.module .cmd{font-family:var(--mono);font-size:9px;color:var(--ink);background:var(--paper-2);border-left:2px solid var(--signal);padding:8px 9px;word-break:break-all}
+.module .out{font-family:var(--mono);font-size:8px;color:var(--muted);margin-top:8px;letter-spacing:.05em}
+@media(max-width:820px){.module-grid{grid-template-columns:1fr}}
+
+.flow{background:var(--ink);color:var(--paper);margin-top:48px;padding:26px 24px;overflow:hidden}
+.flow-head{display:flex;justify-content:space-between;gap:20px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#9a978b;text-transform:uppercase;margin-bottom:26px}
+.flow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow-node{border:1px solid #44443d;padding:10px 12px;font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:#d6d0c0;background:#1d1d19;white-space:nowrap}
+.flow-node.hot{border-color:var(--signal);color:#ff8b65;background:#2a1b14}
+.flow-arrow{font-family:var(--mono);font-size:10px;color:#6f6b5e}
+.flow-note{font-family:var(--mono);font-size:8px;color:#7e7a6d;margin-top:18px;line-height:1.7;border-top:1px solid #33332d;padding-top:12px}
+@media(max-width:720px){.flow{padding:20px 16px}.flow-row{gap:5px}.flow-node{padding:8px 8px;font-size:8px}.flow-arrow{font-size:8px}}
+
+.lab-section{background:#11110f;color:var(--paper);border-top:1px solid #11110f;padding-bottom:70px}
+.lab-section .section-no,.lab-section .section-lead{color:#9a978b}
+.lab-section .section-title{color:var(--paper)}
+.lab-section .kicker{color:#9a978b}
+.lab-section .kicker span{color:#6e6a5d}
+.lab-shell{border:1px solid #3a3a34;background:#171714}
+.lab-toolbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:14px;border-bottom:1px solid #33332d;background:#1c1c18;flex-wrap:wrap}
+.lab-controls{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.control{display:grid;gap:6px}
+.control label{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:#8e8a7c;text-transform:uppercase;display:flex;justify-content:space-between;gap:14px;min-width:112px}
+.control output{color:#e7e1d1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:132px;height:2px;background:#4a4a40;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--signal);border:2px solid #171714;border-radius:50%;cursor:pointer}
+.role-toggles{display:flex;gap:5px;flex-wrap:wrap}
+.role-chip{border:1px solid #46463e;background:transparent;color:#989486;font-family:var(--mono);font-size:8px;letter-spacing:.04em;padding:7px 8px;transition:background .2s,color .2s,border-color .2s}
+.role-chip.on{background:#e9e3d4;color:#161614;border-color:#e9e3d4}
+.lab-actions{display:flex;gap:6px;flex-wrap:wrap}
+.lab-actions .btn{min-height:32px;padding:0 10px;font-size:8px;border-color:#4b4b41;color:#c8c2b2}
+.lab-actions .btn:hover{background:#e9e3d4;color:#161614;border-color:#e9e3d4}
+.lab-actions .btn.primary{background:var(--signal);border-color:var(--signal);color:#fff}
+.lab-actions .btn.primary:hover{background:#f06a3b}
+.lab-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:0}
+.stage{padding:14px;border-right:1px solid #33332d;min-width:0}
+.stage-head{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:#8b8779;margin-bottom:8px}
+#labCanvas{display:block;width:100%;aspect-ratio:16/9;background:#0d0d0b;border:1px solid #34342d;image-rendering:auto}
+.timeline{margin-top:9px;display:grid;gap:5px}
+.timeline-row{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:center}
+.timeline-label{font-family:var(--mono);font-size:8px;color:#8b8779;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timeline-track{height:10px;background:#242420;display:flex;overflow:hidden;border:1px solid #33332d}
+.timeline-seg{height:100%;min-width:1px}
+.stage-foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:7px;letter-spacing:.04em;color:#777365}
+.legend{display:flex;align-items:center;gap:5px}
+.legend i{width:7px;height:7px;display:inline-block;background:currentColor}
+.lab-report{padding:14px;min-width:0;background:#141411}
+.report-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #33332d;padding-bottom:10px}
+.report-head span:first-child{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#8b8779}
+.verdict{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:4px 7px;border:1px solid currentColor;color:var(--green)}
+.verdict.warn{color:var(--amber)}
+.verdict.fail{color:var(--signal-2)}
+.big-metric{display:flex;align-items:flex-end;gap:10px;padding:16px 0 13px;border-bottom:1px solid #2d2d27}
+.big-metric strong{font-family:var(--mono);font-size:48px;line-height:.8;letter-spacing:-.08em;font-weight:500;color:#f1ebda}
+.big-metric span{font-family:var(--mono);font-size:8px;line-height:1.5;color:#8b8779;letter-spacing:.04em;max-width:90px}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2d2d27;margin:12px 0}
+.mini{background:#191916;padding:9px}
+.mini span{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:#7f7b6e;text-transform:uppercase}
+.mini strong{display:block;font-family:var(--mono);font-size:15px;font-weight:500;margin-top:4px;color:#e9e3d4}
+.npc-cards{display:grid;gap:7px;margin-top:12px}
+.npc-card{border:1px solid #33332d;padding:8px 9px;background:#191916}
+.npc-card-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:8px;color:#d6d0c0;margin-bottom:6px}
+.npc-card-top em{font-style:normal;color:#8b8779}
+.npc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.npc-stat{font-family:var(--mono);font-size:7px;color:#7f7b6e}
+.npc-stat b{display:block;font-size:10px;font-weight:500;color:#d6d0c0;margin-top:2px}
+.bar{height:3px;background:#2c2c26;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar i.warn{background:var(--amber)}
+.bar i.bad{background:var(--signal-2)}
+.issue-list{margin-top:11px;display:grid;gap:5px}
+.issue{font-family:var(--mono);font-size:7px;line-height:1.6;padding:6px 7px;border-left:2px solid var(--signal);color:#d7b0a0;background:#211713}
+.issue.ok{border-left-color:var(--green);color:#9fc6ae;background:#141b16}
+.report-note{font-family:var(--mono);font-size:7px;line-height:1.7;color:#716d60;border-top:1px solid #2d2d27;margin-top:12px;padding-top:10px}
+.lab-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #33332d;padding:11px 14px;font-family:var(--mono);font-size:8px;color:#777365;background:#191916}
+.lab-bottom b{color:#c8c1b0;font-weight:500}
+@media(max-width:980px){.lab-grid{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid #33332d}.big-metric strong{font-size:38px}}
+@media(max-width:520px){.lab-toolbar{padding:10px}.control label{min-width:100px}input[type=range]{width:110px}.stage{padding:9px}.lab-report{padding:10px}.lab-bottom{padding:9px}}
+
+
+.decision-section{background:var(--paper)}
+.decision-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:start}
+.decision-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.decision{border-top:2px solid var(--ink);background:rgba(239,237,229,.55);padding:14px 14px 15px;min-height:210px;display:flex;flex-direction:column}
+.decision:nth-child(3n+2){background:var(--paper-2)}
+.d-no{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--signal);display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.d-no span{color:var(--muted-2)}
+.decision h3{font-size:17px;line-height:1.2;letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
+.d-naive,.d-move{font-family:var(--mono);font-size:8px;line-height:1.65;margin:0 0 7px;color:var(--muted)}
+.d-naive b,.d-move b{font-weight:500;color:var(--signal);letter-spacing:.04em}
+.d-move b{color:var(--ink)}
+.d-cost{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;font-family:var(--mono);font-size:7px;line-height:1.7;color:var(--muted-2)}
+.d-cost b{font-weight:500;color:var(--green)}
+.unknowns{background:var(--ink);color:var(--paper);padding:16px;border:1px solid var(--ink);position:sticky;top:78px}
+.unknowns h4{margin:0 0 12px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:#d8d3c4;text-transform:uppercase;font-weight:500}
+.unknown{border-top:1px solid #3a3a34;padding:9px 0;font-family:var(--mono);font-size:8px;line-height:1.65;color:#a8a496}
+.unknown b{display:block;color:#f0e8d6;font-weight:500;margin-bottom:3px;letter-spacing:.03em}
+.unknown:last-child{border-bottom:1px solid #3a3a34}
+.unknowns .u-foot{font-family:var(--mono);font-size:7px;color:#777365;line-height:1.7;margin-top:10px}
+@media(max-width:980px){.decision-grid{grid-template-columns:1fr}.unknowns{position:static}.decision-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.decision-cards{grid-template-columns:1fr}.decision{min-height:auto}}
+
+.probe-section{background:var(--paper-2)}
+.probe-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.code-window{background:var(--ink);border:1px solid var(--ink);color:#d8d3c4;overflow:hidden}
+.code-tabs{display:flex;border-bottom:1px solid #34342d;background:#1e1e1a;overflow:auto}
+.code-tab{font-family:var(--mono);font-size:8px;letter-spacing:.05em;padding:9px 11px;color:#8c887b;border-right:1px solid #34342d;white-space:nowrap}
+.code-tab.active{color:#f1ebda;background:#161614;border-bottom:1px solid var(--signal)}
+.code-body{padding:17px 18px;font-family:var(--mono);font-size:10px;line-height:1.75;overflow:auto;white-space:pre}
+.code-body .k{color:#ff8a62}.code-body .s{color:#9fc6ae}.code-body .c{color:#777365}.code-body .n{color:#e3bd74}
+.probe-side{display:grid;gap:12px}
+.report-card{border:1px solid var(--line);background:var(--paper);padding:16px}
+.report-card h4{margin:0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:500}
+.seed-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:9px}
+.seed-table th{text-align:left;font-weight:400;color:var(--muted);font-size:7px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding:0 0 7px}
+.seed-table td{padding:7px 0;border-bottom:1px solid #dedacd;color:#35342f}
+.seed-table tr:last-child td{border-bottom:0}
+.seed-table .hash{color:var(--green)}
+.seed-table .same{color:var(--signal)}
+.gate-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.gate-chip{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:7px;letter-spacing:.02em;color:#49483f;border:1px solid #d5d0c2;padding:6px}
+.gate-chip::before{content:"✓";color:var(--green);font-size:9px}
+.probe-note{font-family:var(--mono);font-size:8px;line-height:1.7;color:var(--muted);border-left:2px solid var(--signal);padding-left:10px}
+@media(max-width:900px){.probe-grid{grid-template-columns:1fr}}
+
+.gate-section{background:var(--paper)}
+.gate-columns{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.gate-col{background:var(--paper);padding:15px 14px 16px}
+.gate-col-head{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--signal);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.gate-col-head span:last-child{color:var(--muted)}
+.gate-row{display:flex;gap:7px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #dedacd}
+.gate-row:last-child{border-bottom:0}
+.gate-num{font-family:var(--mono);font-size:8px;color:var(--muted-2);min-width:16px;padding-top:1px}
+.gate-name{font-family:var(--mono);font-size:9px;letter-spacing:.02em;color:var(--ink);line-height:1.3}
+.gate-q{display:block;font-family:var(--sans);font-size:9px;line-height:1.45;color:var(--muted);margin-top:3px}
+.gate-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:8px;color:var(--muted);line-height:1.7}
+@media(max-width:900px){.gate-columns{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gate-columns{grid-template-columns:1fr}}
+
+.gx10-section{background:var(--ink);color:var(--paper);border-top:1px solid var(--ink)}
+.gx10-section .section-no,.gx10-section .section-lead{color:#9a978b}
+.gx10-section .section-title{color:var(--paper)}
+.gx10-section .kicker{color:#9a978b}
+.hw-strip{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #3a3a34;border-bottom:1px solid #3a3a34;margin-bottom:30px}
+.hw{padding:16px 12px;border-right:1px solid #3a3a34}
+.hw:last-child{border-right:0}
+.hw strong{display:block;font-family:var(--mono);font-size:24px;letter-spacing:-.06em;font-weight:500;color:#f1ebda}
+.hw span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:#8b8779;margin-top:5px;text-transform:uppercase;line-height:1.5}
+.table-wrap{overflow:auto;border:1px solid #3a3a34}
+.budget-table{width:100%;border-collapse:collapse;min-width:820px;font-family:var(--mono);font-size:9px}
+.budget-table th{text-align:left;font-weight:400;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#8b8779;border-bottom:1px solid #3a3a34;padding:10px 9px;white-space:nowrap}
+.budget-table td{border-bottom:1px solid #2e2e29;padding:11px 9px;color:#c8c1b0;white-space:nowrap}
+.budget-table tr:last-child td{border-bottom:0}
+.budget-table tr.hot td{background:#2a1b14;color:#f1d5c9}
+.budget-table tr.hot td:first-child{color:#ff9a73}
+.budget-table .fit{color:#7fc49b}
+.budget-table .over{color:#ff7a52}
+.budget-table .warn{color:#e3bd74}
+.budget-table .muted{color:#777365}
+
+.gx10-checks{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#3a3a34;border:1px solid #3a3a34;margin-top:18px}
+.gx-check{background:#171714;padding:12px}
+.gx-check span{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.1em;color:var(--signal-2)}
+.gx-check b{display:block;font-size:11px;line-height:1.4;color:#e9e3d4;margin-top:5px;font-weight:600}
+.gx-check em{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:#7fc49b;font-style:normal;margin-top:5px}
+@media(max-width:900px){.gx10-checks{grid-template-columns:1fr 1fr}}
+.budget-note{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.budget-note p{font-family:var(--mono);font-size:8px;line-height:1.8;color:#8b8779;margin:0;border-top:1px solid #3a3a34;padding-top:10px}
+.budget-note b{color:#e9e3d4;font-weight:500}
+@media(max-width:900px){.hw-strip{grid-template-columns:1fr 1fr;border-bottom:0}.hw{border-bottom:1px solid #3a3a34}.hw:nth-child(2n){border-right:0}.budget-note{grid-template-columns:1fr}}
+
+.skill-section{background:var(--paper-2)}
+.skill-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:start}
+.skill-big{font-family:var(--mono);font-size:clamp(84px,12vw,170px);line-height:.8;letter-spacing:-.12em;color:var(--signal);margin:8px 0 18px}
+.skill-copy p{font-size:13px;line-height:1.8;color:#4c4b44;margin:0 0 14px;max-width:430px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0 24px}
+.tag{font-family:var(--mono);font-size:8px;letter-spacing:.04em;border:1px solid var(--line);padding:6px 7px;color:var(--muted);background:var(--paper)}
+.tag.hot{border-color:var(--signal);color:var(--signal)}
+.skill-terminal{background:var(--ink);color:#d8d3c4;border:1px solid var(--ink);padding:18px;box-shadow:8px 8px 0 var(--paper-3)}
+.skill-terminal .term-head{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #34342d;padding-bottom:10px;margin-bottom:13px;font-family:var(--mono);font-size:8px;color:#8b8779;letter-spacing:.08em}
+.skill-terminal pre{margin:0;font-family:var(--mono);font-size:9px;line-height:1.9;white-space:pre-wrap;color:#d8d3c4}
+.skill-terminal .prompt{color:var(--signal-2)}
+.skill-terminal .comment{color:#777365}
+.skill-terminal .ok{color:#7fc49b}
+.skill-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.skill-actions .btn{border-color:var(--ink);color:var(--ink)}
+.skill-actions .btn.primary{border-color:var(--signal);color:#fff}
+.skill-actions .btn:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:900px){.skill-grid{grid-template-columns:1fr;gap:20px}}
+
+.footer{background:var(--ink);color:#a8a496;padding:32px 0 22px;border-top:1px solid #33332d}
+.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-brand{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#eee8d8}
+.footer-brand i{font-style:normal;color:var(--signal-2)}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:8px;letter-spacing:.06em}
+.footer-links a:hover{color:var(--paper)}
+.footer-note{font-family:var(--mono);font-size:7px;line-height:1.8;color:#6e6a5d;margin-top:24px;border-top:1px solid #2f2f29;padding-top:12px;max-width:820px}
+.reveal{opacity:1;transform:none}
+.reveal.in{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="PLAYSMITH WORKBENCH">
+      <span class="brand-mark">PS</span>
+      <span>PLAYSMITH <i>/</i> <span class="brand-long">WORKBENCH</span></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#problems">问题</a>
+      <a href="#workbench">工作台</a>
+      <a href="#lab">行为实验室</a>
+      <a href="#probe">探针</a>
+      <a href="#gates">闸门</a>
+      <a href="#gx10">GX10</a>
+      <a href="#skill">Skill</a>
+      <a href="studio.html">STUDIO</a>
+    </nav>
+    <div class="nav-status"><span class="dot"></span> GX10 TARGET · 128 GB</div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="kicker">GENERAL AI GAME WORKBENCH <span>/ v3.1 / 2026</span></div>
+      <h1>不是一个游戏。<br><em class="accent">是一张桌子。</em><br>把游戏做完。<span class="tiny">FOR CREATORS</span></h1>
+      <p class="lede">给用 AI 做游戏的创作者：先把一句 brief 变成<strong>可失败的契约</strong>，再把 NPC 变成<strong>可测的状态机</strong>，最后用 3 个种子、8 道探针闸门和 16 道交付闸门验收。我们不生成另一个游戏，我们让任何游戏<strong>可被证伪</strong>。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="studio.html">打开 Creator Console <span>→</span></a>
+        <a class="btn" href="#lab">打开行为实验室 <span>↘</span></a>
+        <a class="btn ghost" href="#gates">看 16 道闸门</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>16</strong><span>gates / 4 layers</span></div>
+        <div class="hero-stat"><strong>32</strong><span>executable cards</span></div>
+        <div class="hero-stat"><strong>5</strong><span>probe functions</span></div>
+        <div class="hero-stat"><strong>128</strong><span>GB local budget</span></div>
+      </div>
+    </div>
+
+    <div class="hero-board" aria-label="工作台产物板">
+      <div class="board">
+        <div class="board-top"><span>FIELD KIT / 01</span><span>ALL LOCAL · NO KEY</span></div>
+        <div class="board-title">六个产物，<br>比六段解释<em>更难伪造</em>。</div>
+        <div class="artifact-grid">
+          <div class="artifact">
+            <div class="file">design/game-contract.md</div>
+            <div class="desc">loop · verbs · non-goals · locked numbers</div>
+            <div class="stamp">LOCKED</div>
+          </div>
+          <div class="artifact">
+            <div class="file">design/unknowns.md</div>
+            <div class="desc">known / unknown / assumption / test</div>
+            <div class="stamp">OPEN</div>
+          </div>
+          <div class="artifact">
+            <div class="file">evidence/npc-report.json</div>
+            <div class="desc">stuck · flips · coverage · telegraph</div>
+            <div class="stamp">PASS · 6/6</div>
+          </div>
+          <div class="artifact">
+            <div class="file">evidence/probe-report.json</div>
+            <div class="desc">3 seeds · 1800 steps · trace hash</div>
+            <div class="stamp">PASS · 8/8</div>
+          </div>
+          <div class="artifact">
+            <div class="file">design/repair-ledger.md</div>
+            <div class="desc">hypothesis · patch · score · rollback</div>
+            <div class="stamp">BOUNDED</div>
+          </div>
+          <div class="artifact warn">
+            <div class="file">design/budget.json</div>
+            <div class="desc">weights · KV · headroom · decode</div>
+            <div class="stamp">TARGET</div>
+          </div>
+        </div>
+        <div class="board-foot"><span>NO CLOUD · NO API KEY</span><span>TRACE 9BFB06F7</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>CONTRACT</span><i>→</i><span>BEHAVIOR</span><i>→</i><span>PROBE</span><i>→</i><span>GATE</span><i>→</i><span>REPAIR</span><i>→</i><span>REPLAY</span><i>→</i><span>HANDOFF</span><i>→</i><span>CONTRACT</span><i>→</i><span>BEHAVIOR</span><i>→</i><span>PROBE</span><i>→</i><span>GATE</span><i>→</i><span>REPAIR</span><i>→</i><span>REPLAY</span><i>→</i><span>HANDOFF</span><i>→</i>
+  </div>
+</div>
+
+<section class="section" id="problems">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">01 / WHY</div>
+      <div>
+        <h2 class="section-title">AI 做游戏，缺的不是代码。</h2>
+        <p class="section-lead">缺的是三个能让代码落地的中间层：一句 brief 和第一行代码之间的契约，一个 NPC 和一段动画之间的行为，一次“我觉得能玩”和一次真实验收之间的证据。</p>
+      </div>
+    </div>
+    <div class="problem-grid">
+      <article class="problem reveal">
+        <div class="p-index"><span>PROBLEM / 01</span><span>CREATION</span></div>
+        <h3 class="p-title">一句 brief，<br>直接跳进代码。</h3>
+        <p class="p-body">模型会立刻开始写菜单、写设置、写一个 3D 引擎，或者把“塔防”悄悄做成“竞技场”。不是它不会写，是没人先规定这局游戏在哪里结束。</p>
+        <div class="p-anti">ANTI-PATTERN<br>先写系统，再想循环；先做画面，再想第一个动词。</div>
+        <div class="p-proof">→ Game Contract：一句话 / 一个循环 / 三个非目标 / 三个锁死的数字</div>
+      </article>
+      <article class="problem reveal">
+        <div class="p-index"><span>PROBLEM / 02</span><span>NPC</span></div>
+        <h3 class="p-title">会动，<br>不等于会行为。</h3>
+        <p class="p-body">永远知道你在哪，贴脸就掉血，状态机只跑 chase。画面里它在追你，数据里它没有感知、没有记忆、没有前摇，也没有一个能复现的状态时间线。</p>
+        <div class="p-anti">ANTI-PATTERN<br>用动画证明 AI；用难度掩盖不公平；用“手感”解释卡住。</div>
+        <div class="p-proof">→ Behavior Lab：感知 / 前摇 / 卡住 / 抖动 / 覆盖率 / 同种子轨迹</div>
+      </article>
+      <article class="problem reveal">
+        <div class="p-index"><span>PROBLEM / 03</span><span>TEST</span></div>
+        <h3 class="p-title">截图，<br>不是测试。</h3>
+        <p class="p-body">“我看了一遍，能玩”不是证据。换一个种子就崩、同种子轨迹不同、分数永远不变，这些问题不会出现在一张漂亮的封面上。</p>
+        <div class="p-anti">ANTI-PATTERN<br>只测 happy path；只点鼠标；只信控制台没有红字。</div>
+        <div class="p-proof">→ Five-function probe：3 seeds × 1800 steps / NaN / 静止 / 哈希 / 8 gates</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section workbench" id="workbench">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">02 / WORKBENCH</div>
+      <div>
+        <h2 class="section-title">四张桌子，<br>一条能留下证据的流水线。</h2>
+        <p class="section-lead">不是四个孤立工具。每个工具的输出都是下一个工具的输入；每个输出都能被另一个人独立复跑。你把 brief 放进去，拿到的不是“完成”，是一组可检查的中间物。</p>
+      </div>
+    </div>
+    <div class="module-grid">
+      <article class="module reveal">
+        <div class="module-icon">{ }</div>
+        <div>
+          <h3>CONTRACT</h3>
+          <div class="m-sub">brief → game-contract.md</div>
+          <p>把一句自然语言变成能失败的设计契约：循环、动词、非目标、锁定数字、探针钩子、验收闸门。它不写游戏，它规定游戏必须回答什么。</p>
+          <div class="cmd">node scripts/game-contract.mjs --brief "三人小队守一波波怪" --engine three</div>
+          <div class="out">OUT → design/game-contract.md</div>
+        </div>
+      </article>
+      <article class="module reveal">
+        <div class="module-icon">◎</div>
+        <div>
+          <h3>BEHAVIOR</h3>
+          <div class="m-sub">npc-spec.json → npc-report.json</div>
+          <p>在美术之前，把 NPC 放进无渲染的确定性模拟器：巡逻、追击、前摇、攻击、搜索、记忆、视线阻挡、滑动碰撞。先证明它能行为，再让它好看。</p>
+          <div class="cmd">node scripts/npc-sim.mjs --spec fixtures/npc-spec.json --seconds 60</div>
+          <div class="out">OUT → stuck / flips / coverage / telegraph / traceHash</div>
+        </div>
+      </article>
+      <article class="module reveal">
+        <div class="module-icon">▣</div>
+        <div>
+          <h3>PROBE</h3>
+          <div class="m-sub">any engine → probe-report.json</div>
+          <p>任何 HTML / Canvas / Three.js / Phaser 游戏，只要暴露五个函数，就能被无头驱动：多 seed、固定步长、错误、NaN、静止、同种子哈希、进度信号。</p>
+          <div class="cmd">node scripts/probe.mjs --html game.html --out evidence/probe-report.json</div>
+          <div class="out">OUT → 3 seeds / 1800 steps / 8 gates</div>
+        </div>
+      </article>
+      <article class="module reveal">
+        <div class="module-icon">≋</div>
+        <div>
+          <h3>BUDGET</h3>
+          <div class="m-sub">GX10 → model / context / headroom</div>
+          <p>先算内存，再选模型。128 GB 统一内存不是“什么都能跑”，273 GB/s 也不是“什么都能快”。把权重、KV、上下文和剩余显存放在一张表里。</p>
+          <div class="cmd">node scripts/gx10-budget.mjs --model qwen3-32b --quant int4 --context 65536 --kv int8</div>
+          <div class="out">OUT → FIT / TIGHT / OVER + decode estimate</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="flow" aria-label="工作台流程">
+      <div class="flow-head"><span>THE LINE / ONE PASS</span><span>EVERY NODE LEAVES A FILE</span></div>
+      <div class="flow-row">
+        <span class="flow-node hot">BRIEF</span><span class="flow-arrow">→</span>
+        <span class="flow-node hot">CONTRACT</span><span class="flow-arrow">→</span>
+        <span class="flow-node">SKELETON</span><span class="flow-arrow">→</span>
+        <span class="flow-node">SLICE</span><span class="flow-arrow">→</span>
+        <span class="flow-node">BEHAVIOR</span><span class="flow-arrow">→</span>
+        <span class="flow-node">PROBE</span><span class="flow-arrow">→</span>
+        <span class="flow-node">GATE</span><span class="flow-arrow">→</span>
+        <span class="flow-node">REPAIR</span><span class="flow-arrow">→</span>
+        <span class="flow-node">REPLAY</span>
+      </div>
+      <div class="flow-note">BUDGET 在左边持续供能；UNKNOWNS 在右边持续记录。每轮只允许一个假设、一个参数补丁、一次同种子复跑；超过 4 轮没有提升，就写矛盾，不再打补丁。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section decision-section" id="decisions">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">03 / DECISION TRACE</div>
+      <div>
+        <h2 class="section-title">我们把“想”写成<br><span style="color:var(--signal)">可回滚的决定</span>。</h2>
+        <p class="section-lead">不是一段更长的隐藏思维链。是六个改变产品方向的决定：每个都写清反方、代价和证据。想得更多，不是把日志写长，是让更多假设先被杀死。</p>
+      </div>
+    </div>
+
+    <div class="decision-grid">
+      <div class="decision-cards">
+        <article class="decision">
+          <div class="d-no"><span>DECISION / 01</span><span>PRODUCT</span></div>
+          <h3>不做另一个游戏，<br>做一张桌子。</h3>
+          <p class="d-naive"><b>NAIVE</b> 做一个更炫的 3D demo，用画面证明能力。</p>
+          <p class="d-move"><b>MOVE</b> 四张桌子：契约、行为、探针、预算。任何游戏都能放上来。</p>
+          <div class="d-cost"><b>COST</b> 没有现成玩法可炫 · <b>EVIDENCE</b> 4 modules / 32 cards</div>
+        </article>
+        <article class="decision">
+          <div class="d-no"><span>DECISION / 02</span><span>ORDER</span></div>
+          <h3>先写契约，<br>再写第一行代码。</h3>
+          <p class="d-naive"><b>NAIVE</b> 先开 index.html，边写边想，最后补 README。</p>
+          <p class="d-move"><b>MOVE</b> 先锁一句话、一个循环、三个非目标、三个数字，再让模型写代码。</p>
+          <div class="d-cost"><b>COST</b> 多一个必须先写的文件 · <b>EVIDENCE</b> game-contract.md</div>
+        </article>
+        <article class="decision">
+          <div class="d-no"><span>DECISION / 03</span><span>NPC</span></div>
+          <h3>先把 NPC 放进<br>无渲染模拟器。</h3>
+          <p class="d-naive"><b>NAIVE</b> 先做动画、特效、血条；看起来像在追人就算 AI。</p>
+          <p class="d-move"><b>MOVE</b> 感知、前摇、卡住、抖动、覆盖率先跑 60 秒；数字过了再进引擎。</p>
+          <div class="d-cost"><b>COST</b> 画面不参与第一轮判断 · <b>EVIDENCE</b> 60s PASS / 9bfb06f7</div>
+        </article>
+        <article class="decision">
+          <div class="d-no"><span>DECISION / 04</span><span>TEST</span></div>
+          <h3>用状态测试，<br>不用截图测试。</h3>
+          <p class="d-naive"><b>NAIVE</b> Playwright 截几张图，肉眼对比，就算回归。</p>
+          <p class="d-move"><b>MOVE</b> 五函数探针：3 seeds × 1800 步，NaN、静止、哈希、进度信号。</p>
+          <div class="d-cost"><b>COST</b> 引擎必须暴露状态 · <b>EVIDENCE</b> 3 seeds / 8 gates</div>
+        </article>
+        <article class="decision">
+          <div class="d-no"><span>DECISION / 05</span><span>HARDWARE</span></div>
+          <h3>先算内存，<br>再选模型。</h3>
+          <p class="d-naive"><b>NAIVE</b> 128 GB 听起来什么都能跑，直接上 200B。</p>
+          <p class="d-move"><b>MOVE</b> 32B INT4 / 64k 是推荐位：27.9 GB，余 100 GB，decode ≈8.4 tok/s。</p>
+          <div class="d-cost"><b>COST</b> 27B 不是最强 · <b>EVIDENCE</b> 27.9 GB / 8.4 tok/s</div>
+        </article>
+        <article class="decision">
+          <div class="d-no"><span>DECISION / 06</span><span>PROCESS</span></div>
+          <h3>拆 16 道门，<br>不写空泛口号。</h3>
+          <p class="d-naive"><b>NAIVE</b> 一张流程图，每步都写“验证”，但没有一个能失败。</p>
+          <p class="d-move"><b>MOVE</b> 四层 × 四门，每门绑定产物；P0 停下，P1 记账，失败可回滚。</p>
+          <div class="d-cost"><b>COST</b> 更多失败点 · <b>EVIDENCE</b> probe 8/8 + NPC 6/6</div>
+        </article>
+      </div>
+
+      <aside class="unknowns">
+        <h4>UNKNOWNS / 还没解决的事</h4>
+        <div class="unknown"><b>GX10 没有实机</b>所有性能数字是 TARGET，不是 MEASURED。页面明确区分；实机到位后先跑 decode 与热降频。</div>
+        <div class="unknown"><b>Playwright 是可选依赖</b>没有 Chromium 时，NPC 与预算仍可跑；探针需要安装，不能假装零依赖。</div>
+        <div class="unknown"><b>“好玩”不能自动判定</b>探针只能证明可运行、可复现、有信号；乐趣要人看，或另写脚本策略。</div>
+        <div class="u-foot">把未知写出来，不是减分。把未知写成已知，才是。</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section lab-section" id="lab">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">04 / BEHAVIOR LAB</div>
+      <div>
+        <h2 class="section-title">不是一段 NPC 动画。<br>是可重跑的时间线。</h2>
+        <p class="section-lead">下面不是预录视频。调视距、前摇、速度，浏览器会用同一套确定性核心重新跑 60 秒；画布、指标、状态时间线、诊断一起变。先让 NPC 可测，再让它可爱。</p>
+      </div>
+    </div>
+
+    <div class="lab-shell">
+      <div class="lab-toolbar">
+        <div class="lab-controls">
+          <div class="control">
+            <label for="range">视距 <output id="rangeOut">基线</output></label>
+            <input id="range" type="range" min="180" max="420" step="10" value="280">
+          </div>
+          <div class="control">
+            <label for="telegraph">攻击前摇 <output id="telegraphOut">基线</output></label>
+            <input id="telegraph" type="range" min="0.10" max="0.80" step="0.01" value="0.45">
+          </div>
+          <div class="control">
+            <label for="speed">移动速度 <output id="speedOut">基线</output></label>
+            <input id="speed" type="range" min="60" max="160" step="1" value="100">
+          </div>
+          <div class="control">
+            <label>参战角色</label>
+            <div class="role-toggles" id="roles">
+              <button class="role-chip on" data-role="guard" aria-pressed="true">GUARD</button>
+              <button class="role-chip on" data-role="ambusher" aria-pressed="true">AMBUSHER</button>
+              <button class="role-chip on" data-role="support" aria-pressed="true">SUPPORT</button>
+            </div>
+          </div>
+        </div>
+        <div class="lab-actions">
+          <button class="btn primary" id="runBtn">应用参数</button>
+          <button class="btn" id="baseBtn">恢复基线</button>
+          <button class="btn" id="playBtn">暂停</button>
+          <button class="btn" id="exportBtn">导出 spec</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="stage">
+          <div class="stage-head"><span>LIVE / DETERMINISTIC / 60S</span><span id="frameLabel">t = 0.0s</span></div>
+          <canvas id="labCanvas" width="960" height="540" aria-label="NPC 行为模拟画布"></canvas>
+          <div class="timeline" id="timeline" aria-label="NPC 状态时间线"></div>
+          <div class="stage-foot">
+            <span class="legend" style="color:#8b8b7a"><i></i>PATROL</span>
+            <span class="legend" style="color:#e3bd74"><i></i>CHASE</span>
+            <span class="legend" style="color:#ff5a2f"><i></i>WINDUP</span>
+            <span class="legend" style="color:#6b8cff"><i></i>SEARCH</span>
+            <span class="legend" style="color:#f0d7c8"><i></i>PLAYER</span>
+            <span class="legend" style="color:#d54a1f"><i></i>BLOCKER</span>
+          </div>
+        </div>
+
+        <aside class="lab-report">
+          <div class="report-head"><span>RUN REPORT / 60S</span><span class="verdict" id="verdict">PASS</span></div>
+          <div class="big-metric"><strong id="damage">56</strong><span>玩家伤害<br>60 秒模拟</span></div>
+          <div class="mini-grid">
+            <div class="mini"><span>PLAYER HP</span><strong id="hp">44</strong></div>
+            <div class="mini"><span>TRACE HASH</span><strong id="hash">9bfb06f7</strong></div>
+            <div class="mini"><span>NPC COUNT</span><strong id="npcCount">3</strong></div>
+            <div class="mini"><span>P0 / P1</span><strong id="issueCount">0 / 0</strong></div>
+          </div>
+          <div class="npc-cards" id="npcCards"></div>
+          <div class="issue-list" id="issues"></div>
+          <div class="report-note">同种子、同输入 → 同轨迹。这里每一帧都来自 <span style="color:#c8c1b0">simulate(spec)</span>，不是 CSS 动画。改参数后旧结论立即失效。</div>
+        </aside>
+      </div>
+
+      <div class="lab-bottom">
+        <span><b>REAL RESULT</b> · 60s · 3 NPC · playerDamage 56 · trace 9bfb06f7</span>
+        <span>基线 = fixture 原参数 · 拖动滑杆后改为全局覆盖 · fixed dt = 1/60</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section probe-section" id="probe">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">05 / PROBE</div>
+      <div>
+        <h2 class="section-title">任何引擎，<br>只要五个函数。</h2>
+        <p class="section-lead">探针不读像素，它读状态。游戏暴露 reset / step / snapshot / metrics，就能被 3 个种子、1800 步、固定 1/60 秒驱动。截图证明它曾经好看；轨迹证明它还能再跑一次。</p>
+      </div>
+    </div>
+
+    <div class="probe-grid">
+      <div class="code-window">
+        <div class="code-tabs"><span class="code-tab active">adapter.js</span><span class="code-tab">probe-report.json</span><span class="code-tab">gate.mjs</span></div>
+        <div class="code-body"><span class="c">// the only integration contract</span>
+<span class="k">window</span>.<span class="n">__PS_PROBE__</span> = {
+  <span class="n">version</span>: <span class="s">"playsmith.probe/1"</span>,
+
+  <span class="n">reset</span>(seed) {
+    <span class="c">// deterministic initial state</span>
+    <span class="c">// return a JSON snapshot</span>
+  },
+
+  <span class="n">step</span>(action) {
+    <span class="c">// advance exactly 1/60s</span>
+    <span class="c">// not requestAnimationFrame delta</span>
+    <span class="c">// return a JSON snapshot</span>
+  },
+
+  <span class="n">snapshot</span>() {
+    <span class="c">// t, x, y, hp, score, entities</span>
+  },
+
+  <span class="n">metrics</span>() {
+    <span class="c">// score, hp, deaths, progress</span>
+  }
+};</div>
+      </div>
+
+      <div class="probe-side">
+        <div class="report-card">
+          <h4>PROBE REPORT / SAME FIXTURE, THREE SEEDS</h4>
+          <table class="seed-table">
+            <thead><tr><th>seed</th><th>steps</th><th>score</th><th>hp</th><th>trace hash</th></tr></thead>
+            <tbody><tr><td>1</td><td>1800</td><td>440</td><td>100</td><td class="hash">91e1989a</td></tr><tr><td>2</td><td>1800</td><td>440</td><td>100</td><td class="hash">70d4b696</td></tr><tr><td>3</td><td>1800</td><td>430</td><td>100</td><td class="hash">8dee5776</td></tr><tr><td>1 <span class="muted">(repeat)</span></td><td>1800</td><td>440</td><td>100</td><td class="same">91e1989a</td></tr></tbody>
+          </table>
+          <div style="font-family:var(--mono);font-size:8px;color:var(--muted);line-height:1.7;margin-top:8px">repeat seed 1 → <span style="color:var(--green)">91e1989a</span> · 0 pageerror · 0 console.error · 0 NaN</div>
+        </div>
+        <div class="report-card">
+          <h4>EIGHT GATES / ALL MEASURED</h4>
+          <div class="gate-chips">
+            <span class="gate-chip">PROBE_API</span><span class="gate-chip">NO_PAGE_ERROR</span>
+            <span class="gate-chip">NO_NAN</span><span class="gate-chip">NO_STUCK</span>
+            <span class="gate-chip">DETERMINISTIC</span><span class="gate-chip">NO_CONSOLE_ERROR</span>
+            <span class="gate-chip">SEEDS_COMPLETE</span><span class="gate-chip">SCORE_SIGNAL</span>
+          </div>
+          <div style="font-family:var(--mono);font-size:8px;color:var(--green);margin-top:10px;letter-spacing:.04em">VERDICT · PASS 8/8</div>
+        </div>
+        <div class="probe-note">默认策略是确定性的 wander / fire，不是人类。它负责找崩溃、NaN、卡死、非确定性；乐趣与公平仍要人看，或另写脚本策略。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gate-section" id="gates">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">06 / 16 GATES</div>
+      <div>
+        <h2 class="section-title">四层，十六道门。<br>不能失败的不是门。</h2>
+        <p class="section-lead">常见工作流只告诉你“先发现再构建”。我们把它拆成 16 个能单独失败、单独修复的闸门。每道门都绑定一个产物；没有产物，就没有通过。</p>
+      </div>
+    </div>
+
+    <div class="gate-columns">
+      <div class="gate-col">
+        <div class="gate-col-head"><span>A / FRAME</span><span>04</span></div>
+        <div class="gate-row"><span class="gate-num">01</span><div><span class="gate-name">INTENT</span><span class="gate-q">玩家在什么压力下做什么？一局何时结束？</span></div></div>
+        <div class="gate-row"><span class="gate-num">02</span><div><span class="gate-name">SCOPE</span><span class="gate-q">类型 / 引擎 / 三个非目标；不支持就写 adapter required。</span></div></div>
+        <div class="gate-row"><span class="gate-num">03</span><div><span class="gate-name">EVIDENCE</span><span class="gate-q">先定义“完成”的证据，再写第一行代码。</span></div></div>
+        <div class="gate-row"><span class="gate-num">04</span><div><span class="gate-name">BUDGET</span><span class="gate-q">模型、上下文、内存、时间；GX10 保留 8GB 余量。</span></div></div>
+      </div>
+      <div class="gate-col">
+        <div class="gate-col-head"><span>B / BUILD</span><span>04</span></div>
+        <div class="gate-row"><span class="gate-num">05</span><div><span class="gate-name">RETRIEVE</span><span class="gate-q">先查引擎、库、字体、探针；不要手写 3D 数学。</span></div></div>
+        <div class="gate-row"><span class="gate-num">06</span><div><span class="gate-name">CONTRACT</span><span class="gate-q">循环、动词、数字、模块归属、探针钩子全部锁定。</span></div></div>
+        <div class="gate-row"><span class="gate-num">07</span><div><span class="gate-name">SKELETON</span><span class="gate-q">1/60 固定步、reset、input、snapshot 先跑通。</span></div></div>
+        <div class="gate-row"><span class="gate-num">08</span><div><span class="gate-name">SLICE</span><span class="gate-q">一个动词、一个失败态、一个成功态；不是三个菜单。</span></div></div>
+      </div>
+      <div class="gate-col">
+        <div class="gate-col-head"><span>C / VERIFY</span><span>04</span></div>
+        <div class="gate-row"><span class="gate-num">09</span><div><span class="gate-name">PROBE</span><span class="gate-q">3 seeds × 1800 steps；错误、NaN、卡死、哈希。</span></div></div>
+        <div class="gate-row"><span class="gate-num">10</span><div><span class="gate-name">NPC</span><span class="gate-q">感知 / 前摇 / 卡住 / 抖动 / 覆盖率 / 记忆。</span></div></div>
+        <div class="gate-row"><span class="gate-num">11</span><div><span class="gate-name">COUNTERFACTUAL</span><span class="gate-q">baseline / no-repair / random / oracle，修复真的赢了吗？</span></div></div>
+        <div class="gate-row"><span class="gate-num">12</span><div><span class="gate-name">GATE</span><span class="gate-q">P0 必须为零；P1 必须写进 known issues，不许消失。</span></div></div>
+      </div>
+      <div class="gate-col">
+        <div class="gate-col-head"><span>D / SHIP</span><span>04</span></div>
+        <div class="gate-row"><span class="gate-num">13</span><div><span class="gate-name">REPAIR</span><span class="gate-q">一个假设、一个参数补丁、最多 4 轮、失败回滚。</span></div></div>
+        <div class="gate-row"><span class="gate-num">14</span><div><span class="gate-name">REPLAY</span><span class="gate-q">原种子 + 新种子 + 玩家真实入口；截图与哈希。</span></div></div>
+        <div class="gate-row"><span class="gate-num">15</span><div><span class="gate-name">CLAIM</span><span class="gate-q">README 每句话都要有 evidence 路径。</span></div></div>
+        <div class="gate-row"><span class="gate-num">16</span><div><span class="gate-name">HANDOFF</span><span class="gate-q">契约、证据、已知问题、下一轮预算；下个 agent 能接手。</span></div></div>
+      </div>
+    </div>
+    <div class="gate-foot">
+      <span>NOT A GATE：截图 / 手感 / “模型说完成了” / 没有测量</span>
+      <span>THIS IS A GATE：一个可复跑的数字 + 一个能回滚的补丁</span>
+    </div>
+  </div>
+</section>
+
+<section class="section gx10-section" id="gx10">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">07 / GX10 BUDGET</div>
+      <div>
+        <h2 class="section-title">先选模型，<br>再选玩法。</h2>
+        <p class="section-lead">ASUS Ascent GX10 的 128 GB 统一内存和 273 GB/s 带宽，决定了什么样的模型能留在本地。下面的数字是 pre-flight 估算，不是实机跑分；每一条都标了 TARGET。</p>
+      </div>
+    </div>
+
+    <div class="hw-strip">
+      <div class="hw"><strong>128 GB</strong><span>LPDDR5x unified</span></div>
+      <div class="hw"><strong>273 GB/s</strong><span>memory bandwidth</span></div>
+      <div class="hw"><strong>1 PFLOP</strong><span>FP4 AI performance</span></div>
+      <div class="hw"><strong>20</strong><span>Arm CPU cores</span></div>
+      <div class="hw"><strong>240 W</strong><span>system peak / 140 W SoC</span></div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="budget-table">
+        <thead><tr><th>MODEL</th><th>QUANT</th><th>CTX</th><th>WEIGHTS</th><th>KV</th><th>TOTAL</th><th>HEADROOM</th><th>DECODE EST.</th><th>FIT</th></tr></thead>
+        <tbody><tr><td>Qwen3 8B</td><td>INT4</td><td>32k</td><td>4.4</td><td>2.4</td><td>8.4</td><td>119.6</td><td>33.6 tok/s</td><td class="fit">FIT</td></tr><tr class="hot"><td>Qwen3 32B</td><td>INT4</td><td>64k</td><td>17.7</td><td>8.6</td><td>27.9</td><td>100.1</td><td>8.4 tok/s</td><td class="fit">FIT</td></tr><tr><td>Qwen3 32B</td><td>INT8</td><td>64k</td><td>35.4</td><td>8.6</td><td>45.6</td><td>82.4</td><td>4.3 tok/s</td><td class="fit">FIT</td></tr><tr><td>Llama 3.3 70B</td><td>INT4</td><td>32k</td><td>38.1</td><td>5.4</td><td>45.1</td><td>82.9</td><td>4.1 tok/s</td><td class="fit">FIT</td></tr><tr><td>Dense 200B (reference)</td><td>INT4</td><td>8k</td><td>108.0</td><td>1.6</td><td>111.2</td><td>16.8</td><td>1.5 tok/s</td><td class="fit">FIT</td></tr><tr><td>Qwen3 235B-A22B</td><td>INT4</td><td>32k</td><td>126.9</td><td>3.1</td><td>131.7</td><td>-3.6</td><td>1.2 tok/s</td><td class="over">OVER</td></tr></tbody>
+      </table>
+    </div>
+    <div class="budget-note">
+      <p><b>为什么 32B / INT4 / 64k 是推荐位：</b>权重 17.7 GB + KV 8.6 GB + 运行时约 1.6 GB ≈ 27.9 GB，留 100 GB 余量；273 GB/s 下 decode 约 8.4 tok/s。够一个短回合 agent 循环，不够“200B 满上下文聊天”。</p>
+      <p><b>为什么 200B 不是默认：</b>Dense 200B / INT4 / 8k 已占 111.2 GB，只剩 16.8 GB；decode 约 1.5 tok/s。它能跑，但一次审计会吃掉你的迭代时间。大模型是审计工具，不是日常编辑器。</p>
+    </div>
+    <div class="gx10-checks">
+      <div class="gx-check"><span>CHECK / 01</span><b>27B–32B INT4 / 64k fits with ≥8 GB headroom</b><em>TARGET · 100.1 GB</em></div>
+      <div class="gx-check"><span>CHECK / 02</span><b>32B INT4 decode ≥8 tok/s at 64k</b><em>TARGET · 8.4 EST.</em></div>
+      <div class="gx-check"><span>CHECK / 03</span><b>brief → contract → probe → gate ≤10 min</b><em>TARGET · LOCAL LOOP</em></div>
+      <div class="gx-check"><span>CHECK / 04</span><b>same seed → same trace on GX10 and dev</b><em>TARGET · 9BFB06F7</em></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:8px;color:#8b8779">
+      <span style="border:1px solid #3a3a34;padding:6px 8px">TARGET ≠ MEASURED</span>
+      <span style="border:1px solid #3a3a34;padding:6px 8px">HEADROOM RULE ≥ 8 GB</span>
+      <span style="border:1px solid #3a3a34;padding:6px 8px">DECODE = BANDWIDTH-BOUND ESTIMATE</span>
+    </div>
+  </div>
+</section>
+
+<section class="section skill-section" id="skill">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-no">08 / TAKE IT</div>
+      <div>
+        <h2 class="section-title">不是一个教程。<br>是一个能装进工作流的 Skill。</h2>
+        <p class="section-lead">16 道闸门、32 张执行卡、4 本账、6 个脚本。它可以被任何支持本地 CLI 的 agent 读取；没有云 API、没有密钥、没有必须联网的步骤。GX10 上跑本地模型，VM 上先 dry-run。</p>
+      </div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill-copy">
+        <div class="skill-big">32</div>
+        <p><strong>32 张卡不是知识库，是 32 个能执行的检查。</strong>每张卡都有问题、反模式、探针和修复方向。模型可以检索它，但不能用“我知道”代替“我跑过”。</p>
+        <div class="skill-tags">
+          <span class="tag hot">16 gates</span><span class="tag">32 cards</span><span class="tag">4 ledgers</span><span class="tag">6 CLIs</span><span class="tag">engine-agnostic</span><span class="tag">file:// ready</span><span class="tag">GX10 target</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted)">三张示例卡：<span class="mono">scope.adapter</span> 先问引擎能不能暴露状态；<span class="mono">npc.telegraph</span> 先问伤害有没有前摇；<span class="mono">probe.determinism</span> 先问同种子还是不是同一条轨迹。</p>
+        <div class="skill-actions">
+          <a class="btn primary" href="playsmith-workbench.skill" download>下载 .skill 包</a>
+          <a class="btn" href="../skills/playsmith-workbench/SKILL.md">读 SKILL.md</a>
+          <a class="btn ghost" href="README.md">README</a>
+        </div>
+        <div style="border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-family:var(--mono);font-size:8px;line-height:1.8;color:var(--muted)">ORIGINALITY / 本工作台从零实现；不包含竞品源码、文案、卡片或资产。竞品只做公开能力边界参考。</div>
+      </div>
+
+      <div class="skill-terminal">
+        <div class="term-head"><span>PLAYSMITH / LOCAL SESSION</span><span>NO CLOUD</span></div>
+        <pre><span class="prompt">$</span> node scripts/gx10-budget.mjs --model qwen3-32b --quant int4 --context 65536 --kv int8
+<span class="ok">FIT</span> · total 27.9 GB · headroom 100.1 GB · decode ≈ 8.4 tok/s
+
+<span class="prompt">$</span> node scripts/game-contract.mjs --brief "三人小队守一波波怪" --engine three
+<span class="ok">wrote</span> design/game-contract.md
+
+<span class="prompt">$</span> node scripts/npc-sim.mjs --spec fixtures/npc-spec.json --seconds 60
+<span class="ok">PASS</span> · playerDamage 56 · trace 9bfb06f7
+
+<span class="prompt">$</span> node scripts/probe.mjs --html game.html --out evidence/probe-report.json
+<span class="ok">PASS</span> · 3 seeds · 1800 steps · 8/8 gates
+
+<span class="prompt">$</span> node scripts/gate.mjs --report evidence/probe-report.json
+<span class="ok">PASS</span> · 8/8 · no P0 · no P1
+
+<span class="comment"># same seed, same trace. every claim has a file.</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">PLAYSMITH <i>/</i> WORKBENCH</div>
+        <div style="font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:#777365;margin-top:7px">GENERAL AI GAME CREATION · v2.0 · 2026</div>
+      </div>
+      <div class="footer-links">
+        <a href="#problems">问题</a><a href="#workbench">工作台</a><a href="#lab">实验室</a><a href="#probe">探针</a><a href="#gates">闸门</a><a href="#gx10">GX10</a><a href="#skill">Skill</a>
+      </div>
+    </div>
+    <div class="footer-note">GX10 规格来自公开产品页；所有性能数字为 pre-flight estimate / TARGET，不是实机实测。页面与工具链为本次参赛原创实现。No competitor source, copy, cards, or assets are included.</div>
+  </div>
+</footer>
+
+<script>
+/**
+ * PLAYSMITH NPC behavior simulator.
+ * Pure, deterministic, engine-agnostic. No DOM, no canvas, no dependencies.
+ *
+ * The point is not to prove an NPC is "smart". The point is to make behavior
+ * measurable before it is pretty: stuck, oscillation, state collapse, unfair
+ * telegraphs, passive opening, determinism.
+ */
+const VERSION = "1.0.0";
+const DT = 1 / 60;
+
+function simulate(spec) {
+  const world = spec.world || {};
+  const W = world.width || 960;
+  const H = world.height || 540;
+  const obstacles = (world.obstacles || []).map((o) => ({ x: o.x, y: o.y, w: o.w, h: o.h }));
+  const playerSpec = spec.player || {};
+  const path = playerSpec.path || defaultPath(W, H);
+  const player = {
+    x: path[0][0], y: path[0][1], r: playerSpec.radius || 10,
+    speed: playerSpec.speed || 120, hp: playerSpec.hp || 100, maxHp: playerSpec.hp || 100,
+    path, seg: 0, pathT: 0,
+  };
+  const npcs = (spec.npcs || defaultNpcs(W, H)).map((n, i) => ({
+    ...n,
+    id: n.id || `npc-${i}`,
+    x: n.x, y: n.y, r: n.r || 12, hp: n.hp || 100,
+    speed: n.speed || 90,
+    perception: { range: 260, fov: 150, memory: 2.5, ...(n.perception || {}) },
+    attack: { range: 44, damage: 8, cooldown: 1.2, telegraph: 0.42, ...(n.attack || {}) },
+    state: "patrol", prevState: "patrol", stateT: 0, cooldown: 0, windup: 0,
+    lastSeen: null, memoryT: 0, patrolI: 0, waypoints: n.waypoints || patrolPoints(n, W, H),
+    stuck: 0, movedWindow: 0, windowT: 0, elapsed: 0, attacks: 0, damage: 0,
+    stateTime: {}, transitions: 0, telegraphs: [], unfair: 0,
+    lastX: n.x, lastY: n.y, trace: [],
+  }));
+  const duration = Number(spec.duration || 60);
+  const ticks = Math.round(duration / DT);
+  const trace = [];
+
+  for (let t = 0; t < ticks; t++) {
+    const time = t * DT;
+    movePlayer(player, DT);
+    for (const n of npcs) stepNpc(n, player, obstacles, DT, time, W, H);
+    // Damage resolution: attacks apply on the windup->attack transition only.
+    if (t % 5 === 0) {
+      trace.push({
+        t: round(time, 2),
+        player: { x: round(player.x, 1), y: round(player.y, 1), hp: round(player.hp, 1) },
+        npcs: npcs.map((n) => ({
+          id: n.id, state: n.state, x: round(n.x, 1), y: round(n.y, 1), hp: round(n.hp, 1),
+        })),
+      });
+    }
+  }
+
+  const metrics = {
+    version: VERSION,
+    duration,
+    ticks,
+    playerHp: round(Math.max(0, player.hp), 1),
+    playerDamage: round(player.maxHp - Math.max(0, player.hp), 1),
+    npcs: npcs.map((n) => {
+      const total = Object.values(n.stateTime).reduce((a, b) => a + b, 0) || 1;
+      const telegraphs = n.telegraphs;
+      return {
+        id: n.id,
+        role: n.role,
+        attacks: n.attacks,
+        damage: round(n.damage, 1),
+        firstAttackAt: n.firstAttackAt == null ? null : round(n.firstAttackAt, 2),
+        stuckRatio: round(n.stuck / Math.max(1, n.elapsed), 3),
+        stateFlips: n.transitions,
+        stateFlipsPerMin: round((n.transitions / duration) * 60, 1),
+        coverage: round(Object.keys(n.stateTime).length / 6, 2),
+        stateTime: Object.fromEntries(Object.entries(n.stateTime).map(([k, v]) => [k, round(v / total, 3)])),
+        telegraphMin: telegraphs.length ? round(Math.min(...telegraphs), 3) : null,
+        telegraphAvg: telegraphs.length ? round(telegraphs.reduce((a, b) => a + b, 0) / telegraphs.length, 3) : null,
+        unfairAttacks: n.unfair,
+      };
+    }),
+    traceHash: hashTrace(trace),
+  };
+  metrics.diagnosis = diagnose(metrics);
+  metrics.trace = trace;
+  return metrics;
+}
+
+function stepNpc(n, player, obstacles, dt, time, W, H) {
+  n.stateT += dt;
+  n.cooldown = Math.max(0, n.cooldown - dt);
+  n.memoryT = Math.max(0, n.memoryT - dt);
+  const see = canSee(n, player, obstacles);
+  if (see) {
+    n.lastSeen = { x: player.x, y: player.y };
+    n.memoryT = n.perception.memory;
+  }
+  switch (n.state) {
+    case "patrol": {
+      const wp = n.waypoints[n.patrolI % n.waypoints.length];
+      const d = dist(n, wp);
+      if (d < 8) n.patrolI++;
+      else moveToward(n, wp[0], wp[1], n.speed * 0.55, obstacles, dt, W, H);
+      if (see) transition(n, "chase");
+      break;
+    }
+    case "chase": {
+      if (n.lastSeen) moveToward(n, n.lastSeen.x, n.lastSeen.y, n.speed, obstacles, dt, W, H);
+      if (see && dist(n, player) <= n.attack.range * 1.25) transition(n, "windup");
+      else if (!see && n.memoryT <= 0) transition(n, "search");
+      break;
+    }
+    case "windup": {
+      n.windup += dt;
+      if (!see) transition(n, "chase");
+      else if (n.windup >= n.attack.telegraph) {
+        n.telegraphs.push(n.attack.telegraph);
+        if (n.attack.telegraph < 0.25) n.unfair++;
+        if (dist(n, player) <= n.attack.range * 1.3) {
+                player.hp = Math.max(0, player.hp - n.attack.damage);
+          n.damage += n.attack.damage;
+          n.attacks++;
+          if (n.firstAttackAt == null) n.firstAttackAt = time;
+        }
+        n.windup = 0;
+        n.cooldown = n.attack.cooldown;
+        transition(n, "chase");
+      }
+      break;
+    }
+    case "search": {
+      if (n.lastSeen) moveToward(n, n.lastSeen.x, n.lastSeen.y, n.speed * 0.8, obstacles, dt, W, H);
+      if (see) transition(n, "chase");
+      else if (n.memoryT <= 0) transition(n, "patrol");
+      break;
+    }
+    default: transition(n, "patrol");
+  }
+  n.stateTime[n.state] = (n.stateTime[n.state] || 0) + dt;
+  // stuck detection: one-second window, ignore stationary attack states
+  n.windowT += dt; n.elapsed += dt;
+  n.movedWindow += Math.hypot(n.x - n.lastX, n.y - n.lastY);
+  n.lastX = n.x; n.lastY = n.y;
+  if (n.windowT >= 1) {
+    const wp = n.waypoints[n.patrolI % n.waypoints.length];
+    const atPost = n.state === "patrol" && Math.hypot(n.x - wp[0], n.y - wp[1]) < 10;
+    if (!atPost && n.state !== "windup" && n.state !== "attack" && n.movedWindow < 3) n.stuck++;
+    n.windowT = 0; n.movedWindow = 0;
+  }
+}
+
+function transition(n, state) {
+  if (n.state === state) return;
+  n.prevState = n.state;
+  n.state = state;
+  n.stateT = 0;
+  n.transitions++;
+  if (state !== "windup") n.windup = 0;
+}
+
+function moveToward(n, tx, ty, speed, obstacles, dt, W, H) {
+  const dx = tx - n.x, dy = ty - n.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const step = speed * dt;
+  n.facing = Math.atan2(dy, dx);
+  const nx = n.x + (dx / d) * step;
+  const ny = n.y + (dy / d) * step;
+  // axis-separated collision gives sliding instead of sticking
+  if (!collides(nx, n.y, n.r, obstacles)) n.x = nx;
+  if (!collides(n.x, ny, n.r, obstacles)) n.y = ny;
+  n.x = clamp(n.x, n.r, (W || 960) - n.r);
+  n.y = clamp(n.y, n.r, (H || 540) - n.r);
+}
+
+function movePlayer(p, dt) {
+  const a = p.path[p.seg % p.path.length];
+  const b = p.path[(p.seg + 1) % p.path.length];
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  p.pathT += (p.speed * dt) / d;
+  if (p.pathT >= 1) {
+    p.pathT = 0;
+    p.seg = (p.seg + 1) % p.path.length;
+    return;
+  }
+  p.x = a[0] + (b[0] - a[0]) * p.pathT;
+  p.y = a[1] + (b[1] - a[1]) * p.pathT;
+}
+
+function canSee(n, player, obstacles) {
+  const dx = player.x - n.x, dy = player.y - n.y;
+  const d = Math.hypot(dx, dy);
+  if (d > n.perception.range) return false;
+  const facing = Math.atan2(dy, dx);
+  // NPC has no explicit facing; use movement/patrol direction as forward, fall back to player direction.
+  const f = n.facing == null ? facing : n.facing;
+  const diff = Math.abs(angleDiff(facing, f));
+  if (diff > (n.perception.fov * Math.PI / 180) / 2) return false;
+  return !obstacles.some((o) => segmentRect(n.x, n.y, player.x, player.y, o));
+}
+
+function collides(x, y, r, obstacles) {
+  return obstacles.some((o) => {
+    const cx = clamp(x, o.x, o.x + o.w);
+    const cy = clamp(y, o.y, o.y + o.h);
+    return Math.hypot(x - cx, y - cy) < r;
+  });
+}
+
+function segmentRect(x1, y1, x2, y2, o) {
+  // Liang-Barsky segment/rect intersection
+  let t0 = 0, t1 = 1;
+  const dx = x2 - x1, dy = y2 - y1;
+  const p = [-dx, dx, -dy, dy];
+  const q = [x1 - o.x, o.x + o.w - x1, y1 - o.y, o.y + o.h - y1];
+  for (let i = 0; i < 4; i++) {
+    if (p[i] === 0) { if (q[i] < 0) return false; }
+    else {
+      const r = q[i] / p[i];
+      if (p[i] < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r);
+      if (t0 > t1) return false;
+    }
+  }
+  return true;
+}
+
+function defaultPath(W, H) {
+  return [[80, H - 70], [W * 0.3, H * 0.35], [W * 0.55, H - 80], [W * 0.75, H * 0.3], [W - 80, H * 0.6], [W * 0.5, H - 60]];
+}
+
+function defaultNpcs(W, H) {
+  return [
+    { id: "guard-01", role: "guard", x: W * 0.2, y: H * 0.5, speed: 92, perception: { range: 280, fov: 170, memory: 2.8 }, attack: { range: 46, damage: 7, cooldown: 1.15, telegraph: 0.45 } },
+    { id: "ambusher-01", role: "ambusher", x: W * 0.72, y: H * 0.25, speed: 125, perception: { range: 220, fov: 120, memory: 1.6 }, attack: { range: 52, damage: 12, cooldown: 1.8, telegraph: 0.32 } },
+    { id: "support-01", role: "support", x: W * 0.55, y: H * 0.75, speed: 78, perception: { range: 320, fov: 220, memory: 4 }, attack: { range: 38, damage: 4, cooldown: 2.2, telegraph: 0.7 } },
+  ];
+}
+
+function patrolPoints(n, W, H) {
+  if (n.role === "ambusher") return [[W * 0.72, H * 0.25], [W * 0.82, H * 0.55], [W * 0.6, H * 0.4]];
+  if (n.role === "support") return [[W * 0.55, H * 0.75], [W * 0.4, H * 0.82], [W * 0.72, H * 0.78]];
+  return [[W * 0.2, H * 0.5], [W * 0.3, H * 0.25], [W * 0.12, H * 0.7]];
+}
+
+function diagnose(m) {
+  const issues = [];
+  const agg = m.npcs.reduce((a, n) => {
+    a.stuck += n.stuckRatio; a.flips += n.stateFlipsPerMin; a.coverage += n.coverage; a.unfair += n.unfairAttacks;
+    if (n.firstAttackAt != null) a.first.push(n.firstAttackAt);
+    return a;
+  }, { stuck: 0, flips: 0, coverage: 0, unfair: 0, first: [] });
+  const n = m.npcs.length || 1;
+  const worstStuck = Math.max(0, ...m.npcs.map((x) => x.stuckRatio));
+  const worstFlips = Math.max(0, ...m.npcs.map((x) => x.stateFlipsPerMin));
+  const minCoverage = Math.min(1, ...m.npcs.map((x) => x.coverage));
+  if (worstStuck > 0.12) issues.push({ code: "NPC_STUCK", severity: "P0", message: `有 NPC 每秒位移不足 3px 的窗口达到 ${(worstStuck * 100).toFixed(1)}%。先查碰撞、路径点和阻挡，不要先调速度。` });
+  if (worstFlips > 100) issues.push({ code: "NPC_OSCILLATION", severity: "P1", message: `有 NPC 状态切换达到 ${worstFlips.toFixed(0)} 次/分钟。增加滞回、冷却或感知记忆，不要让状态在边界抖动。` });
+  if (minCoverage < 0.5) issues.push({ code: "STATE_COLLAPSE", severity: "P1", message: `有 NPC 只覆盖 ${(minCoverage * 100).toFixed(0)}% 的状态。检查转换条件是否不可达。` });
+  if (agg.unfair > 0) issues.push({ code: "NO_TELEGRAPH", severity: "P0", message: `${agg.unfair} 次攻击的前摇低于 0.25s。玩家没有反应窗口，不是难度，是不公平。` });
+  if (m.playerDamage === 0 && m.duration >= 20) issues.push({ code: "PASSIVE_NPC", severity: "P0", message: "整局没有造成伤害。NPC 不是活着，只是站着。" });
+  if (m.playerDamage > 80) issues.push({ code: "DPS_UNFAIR", severity: "P1", message: "玩家在 60s 内掉了 80+ 血。先校准伤害/冷却，不要靠玩家变强解决。" });
+  return {
+    issues,
+    verdict: issues.some((x) => x.severity === "P0") ? "FAIL" : issues.length ? "WARN" : "PASS",
+    summary: { stuckRatio: round(agg.stuck / n, 3), flipsPerMin: round(agg.flips / n, 1), coverage: round(agg.coverage / n, 2), unfair: agg.unfair, firstAttack: agg.first.length ? round(Math.min(...agg.first), 2) : null },
+  };
+}
+
+function hashTrace(trace) {
+  let h = 2166136261;
+  const s = JSON.stringify(trace);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+function angleDiff(a, b) {
+  let d = a - b;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  return d;
+}
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function round(v, d) { const p = 10 ** d; return Math.round(v * p) / p; }
+
+function summarize(m) {
+  return {
+    verdict: m.diagnosis.verdict,
+    playerDamage: m.playerDamage,
+    issues: m.diagnosis.issues,
+    npcs: m.npcs.map((n) => ({ id: n.id, role: n.role, attacks: n.attacks, stuck: n.stuckRatio, flips: n.stateFlipsPerMin, coverage: n.coverage })),
+  };
+}
+
+</script>
+<script>
+'use strict';
+const BASE_SPEC = {"schema":"playsmith.npc-spec/1","seed":42,"world":{"width":960,"height":540,"obstacles":[{"x":300,"y":150,"w":80,"h":160},{"x":520,"y":300,"w":160,"h":50},{"x":720,"y":110,"w":60,"h":120}]},"player":{"speed":120,"hp":100,"radius":10,"path":[[80,470],[288,189],[528,460],[720,162],[880,324],[480,480]]},"npcs":[{"id":"guard-01","role":"guard","x":190,"y":270,"speed":92,"perception":{"range":280,"fov":170,"memory":2.8},"attack":{"range":46,"damage":7,"cooldown":1.15,"telegraph":0.45}},{"id":"ambusher-01","role":"ambusher","x":690,"y":135,"speed":125,"perception":{"range":220,"fov":120,"memory":1.6},"attack":{"range":52,"damage":12,"cooldown":1.8,"telegraph":0.32}},{"id":"support-01","role":"support","x":528,"y":405,"speed":78,"perception":{"range":320,"fov":220,"memory":4},"attack":{"range":38,"damage":4,"cooldown":2.2,"telegraph":0.7}}]};
+const PROBE_REPORT = {"schema":"playsmith.probe/1","target":"file:///home/user/work/playsmith-general/skill/fixtures/probe-game.html","mode":"headless","seeds":[1,2,3],"steps":1800,"runs":[{"seed":1,"steps":1800,"end":{"t":30,"x":214.22,"y":85,"hp":100,"score":440,"hits":0,"enemies":[[210.5,293.2],[215.7,257.3]]},"traceHash":"91e1989a","stuckFrames":0,"nan":false},{"seed":2,"steps":1800,"end":{"t":30,"x":105.51,"y":13.82,"hp":100,"score":440,"hits":0,"enemies":[[122,188.6],[87.4,246.7]]},"traceHash":"70d4b696","stuckFrames":0,"nan":false},{"seed":3,"steps":1800,"end":{"t":30,"x":120.46,"y":61.54,"hp":100,"score":430,"hits":0,"enemies":[[342.9,116.3],[343,118.4],[362.2,27.2]]},"traceHash":"8dee5776","stuckFrames":0,"nan":false}],"repeatRun":{"seed":1,"traceHash":"91e1989a"},"metrics":{"score":440,"hp":100,"hits":0,"frames":1800,"enemies":2},"checks":{"noPageErrors":true,"noConsoleErrors":true,"noNaN":true,"noStuck":true,"deterministicSameSeed":true,"probeApi":true},"consoleErrors":[],"pageErrors":[],"verdict":"PASS","note":"Default policy is a deterministic wander/fire input, not a human. Use it to find crashes, NaNs, stuck states and non-determinism; pair with a scripted policy for fun/fairness."};
+const PROBE_GATE = {"schema":"playsmith.gate/1","source":"evidence/probe-report.json","verdict":"PASS","passed":8,"total":8,"gates":[{"severity":"P0","id":"PROBE_API","message":"游戏暴露 __PS_PROBE__，可被无头探针驱动","ok":true,"repair":"在入口暴露 reset/step/snapshot/metrics，别让测试只能靠截图。"},{"severity":"P0","id":"NO_PAGE_ERROR","message":"无未捕获异常","ok":true,"repair":"先修第一个 pageerror；不要用 try/catch 吞掉。"},{"severity":"P0","id":"NO_NAN","message":"坐标/血量/分数无 NaN","ok":true,"repair":"从 NaN 的上游状态查：除零、未初始化、缺字段。"},{"severity":"P0","id":"NO_STUCK","message":"默认策略没有 2 秒以上的完全静止","ok":true,"repair":"查碰撞、输入映射、状态机死锁。"},{"severity":"P1","id":"DETERMINISTIC","message":"同种子同输入得到同轨迹","ok":true,"repair":"消除 Math.random、Date.now、帧率依赖；用固定 dt + seed。"},{"severity":"P1","id":"NO_CONSOLE_ERROR","message":"无 console.error / 资源 404","ok":true,"repair":"把缺资源、CORS、着色器编译错误当 P0 处理。"},{"severity":"P1","id":"SEEDS_COMPLETE","message":"所有 seed 都跑完步数","ok":true,"repair":"至少 3 个 seed；不要只跑一局就宣布可玩。"},{"severity":"P1","id":"SCORE_SIGNAL","message":"有可观测的得分/进度信号","ok":true,"repair":"如果所有指标恒定，测试没有触达玩法。"}],"note":"A gate is a floor, not a proof of fun."};
+
+const canvas = document.getElementById('labCanvas');
+const ctx = canvas.getContext('2d');
+const rangeEl = document.getElementById('range');
+const telegraphEl = document.getElementById('telegraph');
+const speedEl = document.getElementById('speed');
+const rangeOut = document.getElementById('rangeOut');
+const telegraphOut = document.getElementById('telegraphOut');
+const speedOut = document.getElementById('speedOut');
+const runBtn = document.getElementById('runBtn');
+const baseBtn = document.getElementById('baseBtn');
+const playBtn = document.getElementById('playBtn');
+const exportBtn = document.getElementById('exportBtn');
+const verdictEl = document.getElementById('verdict');
+const damageEl = document.getElementById('damage');
+const hpEl = document.getElementById('hp');
+const hashEl = document.getElementById('hash');
+const npcCountEl = document.getElementById('npcCount');
+const issueCountEl = document.getElementById('issueCount');
+const npcCardsEl = document.getElementById('npcCards');
+const issuesEl = document.getElementById('issues');
+const timelineEl = document.getElementById('timeline');
+const frameLabel = document.getElementById('frameLabel');
+const roleEls = [...document.querySelectorAll('.role-chip')];
+
+const COLORS = {
+  patrol:'#8b8b7a', chase:'#e3bd74', windup:'#ff5a2f', attack:'#ff5a2f', search:'#6b8cff', player:'#f0d7c8'
+};
+const state = { result:null, spec:null, cursor:0, playing:false, touched:false };
+let debounce = 0;
+let lastTs = 0;
+
+function currentSettings() {
+  const roles = {};
+  roleEls.forEach((el) => { roles[el.dataset.role] = el.classList.contains('on'); });
+  return {
+    range: Number(rangeEl.value),
+    telegraph: Number(telegraphEl.value),
+    speed: Number(speedEl.value) / 100,
+    roles
+  };
+}
+
+function buildSpec() {
+  const s = JSON.parse(JSON.stringify(BASE_SPEC));
+  s.duration = 60;
+  if (!state.touched) return s;
+  const cfg = currentSettings();
+  s.npcs = s.npcs.filter((n) => cfg.roles[n.role]);
+  for (const n of s.npcs) {
+    n.speed = Math.round(n.speed * cfg.speed);
+    n.perception = Object.assign({}, n.perception, { range: cfg.range });
+    n.attack = Object.assign({}, n.attack, { telegraph: Number(cfg.telegraph.toFixed(2)) });
+  }
+  return s;
+}
+
+function syncOutputs() {
+  rangeOut.textContent = state.touched ? rangeEl.value : '基线';
+  telegraphOut.textContent = state.touched ? Number(telegraphEl.value).toFixed(2) + 's' : '基线';
+  speedOut.textContent = state.touched ? speedEl.value + '%' : '基线';
+}
+
+function runSim(autoplay = true) {
+  const spec = buildSpec();
+  const result = simulate(spec);
+  state.spec = spec;
+  state.result = result;
+  state.cursor = 0;
+  state.playing = autoplay && result.trace.length > 1;
+  playBtn.textContent = state.playing ? '暂停' : '播放';
+  renderReport(result);
+  buildTimeline(result);
+  drawFrame(0);
+}
+
+function renderReport(r) {
+  const issues = r.diagnosis.issues || [];
+  const p0 = issues.filter((i) => i.severity === 'P0').length;
+  const p1 = issues.filter((i) => i.severity === 'P1').length;
+  verdictEl.textContent = r.diagnosis.verdict;
+  verdictEl.className = 'verdict ' + (r.diagnosis.verdict === 'FAIL' ? 'fail' : r.diagnosis.verdict === 'WARN' ? 'warn' : '');
+  damageEl.textContent = r.playerDamage;
+  hpEl.textContent = r.playerHp;
+  hashEl.textContent = r.traceHash;
+  npcCountEl.textContent = r.npcs.length;
+  issueCountEl.textContent = p0 + ' / ' + p1;
+
+  npcCardsEl.innerHTML = r.npcs.map((n) => {
+    const stuck = n.stuckRatio;
+    const cov = n.coverage;
+    const stuckCls = stuck > 0.12 ? 'bad' : stuck > 0.06 ? 'warn' : '';
+    const covCls = cov < 0.5 ? 'bad' : '';
+    return '<div class="npc-card">' +
+      '<div class="npc-card-top"><span>' + n.id + '</span><em>' + n.role + '</em></div>' +
+      '<div class="npc-stats">' +
+        '<div class="npc-stat">ATK<b>' + n.attacks + '</b></div>' +
+        '<div class="npc-stat">STUCK<b>' + (stuck * 100).toFixed(1) + '%</b></div>' +
+        '<div class="npc-stat">FLIPS<b>' + n.stateFlipsPerMin.toFixed(0) + '</b></div>' +
+        '<div class="npc-stat">COVER<b>' + (cov * 100).toFixed(0) + '%</b></div>' +
+      '</div>' +
+      '<div class="bar"><i class="' + stuckCls + '" style="width:' + Math.min(100, stuck * 400).toFixed(1) + '%"></i></div>' +
+      '<div class="bar"><i class="' + covCls + '" style="width:' + Math.min(100, cov * 100).toFixed(1) + '%"></i></div>' +
+      '<div style="font-family:var(--mono);font-size:7px;color:#777365;margin-top:5px">telegraph ' + (n.telegraphMin == null ? '—' : n.telegraphMin.toFixed(2) + 's') + ' · first ' + (n.firstAttackAt == null ? '—' : n.firstAttackAt.toFixed(1) + 's') + '</div>' +
+    '</div>';
+  }).join('') || '<div class="issue ok">没有参战 NPC。打开至少一个角色，再跑一次。</div>';
+
+  issuesEl.innerHTML = issues.length
+    ? issues.map((i) => '<div class="issue">' + i.severity + ' · ' + i.code + '<br>' + i.message + '</div>').join('')
+    : '<div class="issue ok">0 P0 · 0 P1。行为层通过；不代表好玩，只代表可测。</div>';
+}
+
+function buildTimeline(r) {
+  if (!r.npcs.length) {
+    timelineEl.innerHTML = '<div style="font-family:var(--mono);font-size:8px;color:#777365">no NPC selected</div>';
+    return;
+  }
+  const frames = r.trace.length;
+  timelineEl.innerHTML = r.npcs.map((n) => {
+    const states = r.trace.map((f) => {
+      const item = f.npcs.find((x) => x.id === n.id);
+      return item ? item.state : 'patrol';
+    });
+    const segs = [];
+    let start = 0;
+    for (let i = 1; i <= states.length; i++) {
+      if (i === states.length || states[i] !== states[start]) {
+        segs.push('<span class="timeline-seg" title="' + states[start] + ' ' + (start / 12).toFixed(1) + 's–' + (i / 12).toFixed(1) + 's" style="width:' + ((i - start) / frames * 100).toFixed(2) + '%;background:' + (COLORS[states[start]] || '#777') + '"></span>');
+        start = i;
+      }
+    }
+    return '<div class="timeline-row"><div class="timeline-label">' + n.id + '</div><div class="timeline-track">' + segs.join('') + '</div></div>';
+  }).join('');
+}
+
+function drawFrame(index) {
+  const r = state.result;
+  if (!r) return;
+  const f = r.trace[Math.max(0, Math.min(index, r.trace.length - 1))];
+  const world = state.spec.world;
+  const W = world.width || 960;
+  const H = world.height || 540;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0d0d0b';
+  ctx.fillRect(0, 0, W, H);
+
+  // grid
+  ctx.strokeStyle = 'rgba(239,237,229,.055)';
+  ctx.lineWidth = 1;
+  for (let x = 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // obstacles
+  for (const o of world.obstacles || []) {
+    ctx.fillStyle = '#24241f';
+    ctx.fillRect(o.x, o.y, o.w, o.h);
+    ctx.strokeStyle = '#4a4a40';
+    ctx.strokeRect(o.x + 0.5, o.y + 0.5, o.w - 1, o.h - 1);
+    ctx.strokeStyle = 'rgba(213,74,31,.4)';
+    ctx.beginPath(); ctx.moveTo(o.x + 5, o.y + 5); ctx.lineTo(o.x + o.w - 5, o.y + o.h - 5); ctx.stroke();
+  }
+
+  // player path
+  const path = state.spec.player.path || [];
+  if (path.length) {
+    ctx.strokeStyle = 'rgba(240,215,200,.22)';
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    path.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    ctx.closePath();
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (const p of path) {
+      ctx.fillStyle = 'rgba(240,215,200,.35)';
+      ctx.fillRect(p[0] - 2, p[1] - 2, 4, 4);
+    }
+  }
+
+  // npcs
+  const specById = {};
+  for (const n of state.spec.npcs) specById[n.id] = n;
+  for (const n of f.npcs) {
+    const color = COLORS[n.state] || '#8b8b7a';
+    const sn = specById[n.id] || {};
+    if (n.state === 'windup') {
+      ctx.strokeStyle = 'rgba(255,90,47,.55)';
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, (sn.attack && sn.attack.range) || 46, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 11, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = '#0d0d0b';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = '#0d0d0b';
+    ctx.font = '7px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText((sn.role || '').slice(0, 3).toUpperCase(), n.x, n.y + 2);
+    ctx.fillStyle = color;
+    ctx.font = '7px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(n.state, n.x + 13, n.y - 8);
+  }
+
+  // player
+  const p = f.player;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+  ctx.fillStyle = COLORS.player;
+  ctx.fill();
+  ctx.strokeStyle = '#d54a1f';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(240,215,200,.85)';
+  ctx.font = '8px ui-monospace, monospace';
+  ctx.fillText('PLAYER', p.x + 13, p.y + 3);
+  // hp bar
+  ctx.fillStyle = '#2c2c26';
+  ctx.fillRect(p.x - 14, p.y - 18, 28, 3);
+  ctx.fillStyle = p.hp > 40 ? '#7fc49b' : '#ff5a2f';
+  ctx.fillRect(p.x - 14, p.y - 18, 28 * Math.max(0, p.hp) / 100, 3);
+
+  // HUD
+  ctx.fillStyle = 'rgba(13,13,11,.82)';
+  ctx.fillRect(14, 12, 188, 24);
+  ctx.fillStyle = '#c8c1b0';
+  ctx.font = '9px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('t=' + f.t.toFixed(1) + 's / HP ' + p.hp, 24, 28);
+  ctx.fillStyle = 'rgba(13,13,11,.82)';
+  ctx.fillRect(W - 178, 12, 164, 24);
+  ctx.fillStyle = '#7fc49b';
+  ctx.font = '9px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('TRACE ' + r.traceHash, W - 24, 28);
+
+  frameLabel.textContent = 't = ' + f.t.toFixed(1) + 's';
+}
+
+function loop(ts) {
+  if (!lastTs) lastTs = ts;
+  const delta = Math.min(50, ts - lastTs);
+  lastTs = ts;
+  if (state.playing && state.result) {
+    const len = state.result.trace.length;
+    state.cursor += delta * 0.048;
+    if (state.cursor >= len - 1) {
+      state.cursor = len - 1;
+      state.playing = false;
+      playBtn.textContent = '重播';
+    }
+    drawFrame(Math.floor(state.cursor));
+  }
+  requestAnimationFrame(loop);
+}
+
+function updateAndRun() {
+  syncOutputs();
+  clearTimeout(debounce);
+  debounce = setTimeout(() => runSim(true), 180);
+}
+
+[rangeEl, telegraphEl, speedEl].forEach((el) => el.addEventListener('input', () => { state.touched = true; updateAndRun(); }));
+roleEls.forEach((el) => el.addEventListener('click', () => {
+  state.touched = true;
+  el.classList.toggle('on');
+  el.setAttribute('aria-pressed', el.classList.contains('on') ? 'true' : 'false');
+  updateAndRun();
+}));
+runBtn.addEventListener('click', () => { state.touched = true; syncOutputs(); runSim(true); });
+baseBtn.addEventListener('click', () => {
+  state.touched = false;
+  rangeEl.value = 280; telegraphEl.value = 0.45; speedEl.value = 100;
+  roleEls.forEach((el) => { el.classList.add('on'); el.setAttribute('aria-pressed', 'true'); });
+  syncOutputs(); runSim(true);
+});
+playBtn.addEventListener('click', () => {
+  if (!state.result) return;
+  if (state.cursor >= state.result.trace.length - 1) state.cursor = 0;
+  state.playing = !state.playing;
+  playBtn.textContent = state.playing ? '暂停' : '播放';
+});
+exportBtn.addEventListener('click', () => {
+  if (!state.spec) return;
+  const blob = new Blob([JSON.stringify(state.spec, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'npc-spec.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2500);
+});
+
+// reveal
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+syncOutputs();
+runSim(true);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

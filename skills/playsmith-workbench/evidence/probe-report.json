@@ -1,0 +1,115 @@
+{
+  "schema": "playsmith.probe/1",
+  "target": "file:///home/user/work/playsmith-general/skill/fixtures/probe-game.html",
+  "mode": "headless",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "steps": 1800,
+  "runs": [
+    {
+      "seed": 1,
+      "steps": 1800,
+      "end": {
+        "t": 30,
+        "x": 214.22,
+        "y": 85,
+        "hp": 100,
+        "score": 440,
+        "hits": 0,
+        "enemies": [
+          [
+            210.5,
+            293.2
+          ],
+          [
+            215.7,
+            257.3
+          ]
+        ]
+      },
+      "traceHash": "91e1989a",
+      "stuckFrames": 0,
+      "nan": false
+    },
+    {
+      "seed": 2,
+      "steps": 1800,
+      "end": {
+        "t": 30,
+        "x": 105.51,
+        "y": 13.82,
+        "hp": 100,
+        "score": 440,
+        "hits": 0,
+        "enemies": [
+          [
+            122,
+            188.6
+          ],
+          [
+            87.4,
+            246.7
+          ]
+        ]
+      },
+      "traceHash": "70d4b696",
+      "stuckFrames": 0,
+      "nan": false
+    },
+    {
+      "seed": 3,
+      "steps": 1800,
+      "end": {
+        "t": 30,
+        "x": 120.46,
+        "y": 61.54,
+        "hp": 100,
+        "score": 430,
+        "hits": 0,
+        "enemies": [
+          [
+            342.9,
+            116.3
+          ],
+          [
+            343,
+            118.4
+          ],
+          [
+            362.2,
+            27.2
+          ]
+        ]
+      },
+      "traceHash": "8dee5776",
+      "stuckFrames": 0,
+      "nan": false
+    }
+  ],
+  "repeatRun": {
+    "seed": 1,
+    "traceHash": "91e1989a"
+  },
+  "metrics": {
+    "score": 440,
+    "hp": 100,
+    "hits": 0,
+    "frames": 1800,
+    "enemies": 2
+  },
+  "checks": {
+    "noPageErrors": true,
+    "noConsoleErrors": true,
+    "noNaN": true,
+    "noStuck": true,
+    "deterministicSameSeed": true,
+    "probeApi": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "verdict": "PASS",
+  "note": "Default policy is a deterministic wander/fire input, not a human. Use it to find crashes, NaNs, stuck states and non-determinism; pair with a scripted policy for fun/fairness."
+}

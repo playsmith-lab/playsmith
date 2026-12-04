@@ -1,0 +1,52 @@
+{
+  "schema": "playsmith.gate/1",
+  "source": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-6\\PLAYSMITH-v3.1\\evidence\\workbench\\npc-report.json",
+  "verdict": "PASS",
+  "passed": 6,
+  "total": 6,
+  "gates": [
+    {
+      "severity": "P0",
+      "id": "NO_P0_ISSUE",
+      "message": "没有 NPC 行为 P0",
+      "ok": true,
+      "repair": "通过"
+    },
+    {
+      "severity": "P1",
+      "id": "NO_P1_ISSUE",
+      "message": "没有 NPC 行为 P1",
+      "ok": true,
+      "repair": "通过"
+    },
+    {
+      "severity": "P0",
+      "id": "TRACE_PRESENT",
+      "message": "有可复现轨迹",
+      "ok": true,
+      "repair": "运行 npc-sim 并保留 traceHash。"
+    },
+    {
+      "severity": "P1",
+      "id": "HAS_ATTACK",
+      "message": "至少一次有效攻击",
+      "ok": true,
+      "repair": "先确认感知/追击/攻击转换可达。"
+    },
+    {
+      "severity": "P1",
+      "id": "FAIR_TELEGRAPH",
+      "message": "所有攻击前摇 ≥ 0.25s",
+      "ok": true,
+      "repair": "给玩家反应窗口；难度不等于偷袭。"
+    },
+    {
+      "severity": "P1",
+      "id": "STATE_COVERAGE",
+      "message": "每个 NPC 覆盖 ≥ 3 个状态",
+      "ok": true,
+      "repair": "检查不可达状态；删掉死状态或补转换。"
+    }
+  ],
+  "note": "A gate is a floor, not a proof of fun."
+}

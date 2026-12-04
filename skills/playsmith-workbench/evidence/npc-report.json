@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "duration": 60,
+  "ticks": 3600,
+  "playerHp": 44,
+  "playerDamage": 56,
+  "npcs": [
+    {
+      "id": "guard-01",
+      "role": "guard",
+      "attacks": 4,
+      "damage": 28,
+      "firstAttackAt": 1.28,
+      "stuckRatio": 0.05,
+      "stateFlips": 28,
+      "stateFlipsPerMin": 28,
+      "coverage": 0.67,
+      "stateTime": {
+        "chase": 0.456,
+        "windup": 0.062,
+        "search": 0.001,
+        "patrol": 0.481
+      },
+      "telegraphMin": 0.45,
+      "telegraphAvg": 0.45,
+      "unfairAttacks": 0
+    },
+    {
+      "id": "ambusher-01",
+      "role": "ambusher",
+      "attacks": 2,
+      "damage": 24,
+      "firstAttackAt": 26.05,
+      "stuckRatio": 0.017,
+      "stateFlips": 23,
+      "stateFlipsPerMin": 23,
+      "coverage": 0.67,
+      "stateTime": {
+        "patrol": 0.871,
+        "chase": 0.098,
+        "windup": 0.03,
+        "search": 0.001
+      },
+      "telegraphMin": 0.32,
+      "telegraphAvg": 0.32,
+      "unfairAttacks": 0
+    },
+    {
+      "id": "support-01",
+      "role": "support",
+      "attacks": 1,
+      "damage": 4,
+      "firstAttackAt": 6.47,
+      "stuckRatio": 0.1,
+      "stateFlips": 13,
+      "stateFlipsPerMin": 13,
+      "coverage": 0.67,
+      "stateTime": {
+        "patrol": 0.299,
+        "chase": 0.669,
+        "windup": 0.031,
+        "search": 0.001
+      },
+      "telegraphMin": 0.7,
+      "telegraphAvg": 0.7,
+      "unfairAttacks": 0
+    }
+  ],
+  "traceHash": "9bfb06f7",
+  "diagnosis": {
+    "issues": [],
+    "verdict": "PASS",
+    "summary": {
+      "stuckRatio": 0.056,
+      "flipsPerMin": 21.3,
+      "coverage": 0.67,
+      "unfair": 0,
+      "firstAttack": 1.28
+    }
+  }
+}

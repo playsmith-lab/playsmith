@@ -1,0 +1,236 @@
+{
+  "schema": "playsmith.repair/1",
+  "target": "skills/playsmith-workbench/fixtures/npc-spec.json",
+  "method": "deterministic NPC simulation + one bounded numeric patch per round + rollback on regression",
+  "specHash": "d4810512",
+  "brokenSpecHash": "3cc66a90",
+  "finalSpecHash": "d5450f56",
+  "initial": {
+    "value": -216.6,
+    "p0": 1,
+    "p1": 1,
+    "verdict": "FAIL",
+    "playerDamage": 100,
+    "stuckRatio": 0.033,
+    "coverage": 0.61,
+    "unfair": 26,
+    "issues": [
+      "P0:NO_TELEGRAPH",
+      "P1:DPS_UNFAIR"
+    ]
+  },
+  "final": {
+    "value": 100,
+    "p0": 0,
+    "p1": 0,
+    "verdict": "PASS",
+    "playerDamage": 56,
+    "stuckRatio": 0.028,
+    "coverage": 0.61,
+    "unfair": 0,
+    "issues": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "hypothesis": "guard 的 0.10s 前摇没有反应窗口；把前摇抬到 0.26s，先消掉 P0。",
+      "patch": "apply(s) { s.npcs.find((n) => n.id === \"guard-01\").attack.telegraph = 0.26; }",
+      "before": {
+        "value": -216.6,
+        "p0": 1,
+        "p1": 1,
+        "verdict": "FAIL",
+        "playerDamage": 100,
+        "stuckRatio": 0.033,
+        "coverage": 0.61,
+        "unfair": 26,
+        "issues": [
+          "P0:NO_TELEGRAPH",
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "after": {
+        "value": 78.4,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 100,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "accepted": true,
+      "reason": "score -216.6 → 78.4，保留。"
+    },
+    {
+      "round": 2,
+      "hypothesis": "support 的移动速度 20 会制造卡住；恢复到 fixture 的 78。",
+      "patch": "apply(s) { s.npcs.find((n) => n.id === \"support-01\").speed = 78; }",
+      "before": {
+        "value": 78.4,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 100,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "after": {
+        "value": 78.4,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 100,
+        "stuckRatio": 0.061,
+        "coverage": 0.67,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "accepted": false,
+      "reason": "score 78.4 → 78.4，没有提升，回滚。"
+    },
+    {
+      "round": 3,
+      "hypothesis": "ambusher 的视距 70 让它整局看不到玩家；恢复到 220，恢复状态覆盖。",
+      "patch": "apply(s) { s.npcs.find((n) => n.id === \"ambusher-01\").perception.range = 220; }",
+      "before": {
+        "value": 78.4,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 100,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "after": {
+        "value": 78.4,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 100,
+        "stuckRatio": 0.022,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "accepted": false,
+      "reason": "score 78.4 → 78.4，没有提升，回滚。"
+    },
+    {
+      "round": 4,
+      "hypothesis": "guard 的伤害 14 把 60 秒 DPS 推得太高；恢复到 7。",
+      "patch": "apply(s) { s.npcs.find((n) => n.id === \"guard-01\").attack.damage = 7; }",
+      "before": {
+        "value": 78.4,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 100,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "after": {
+        "value": 84.8,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 84,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "accepted": true,
+      "reason": "score 78.4 → 84.8，保留。"
+    },
+    {
+      "round": 5,
+      "hypothesis": "反例：把 support 伤害从 4 抬到 20，看“更刺激”是不是真的更好。",
+      "patch": "apply(s) { s.npcs.find((n) => n.id === \"support-01\").attack.damage = 20; }",
+      "before": {
+        "value": 84.8,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 84,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "after": {
+        "value": 78.4,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 100,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "accepted": false,
+      "reason": "score 84.8 → 78.4，没有提升，回滚。"
+    },
+    {
+      "round": 6,
+      "hypothesis": "0.26s 只够消掉 P0；恢复到 fixture 的 0.45s，把 60 秒承伤拉回 56 的基线带。",
+      "patch": "apply(s) { s.npcs.find((n) => n.id === \"guard-01\").attack.telegraph = 0.45; }",
+      "before": {
+        "value": 84.8,
+        "p0": 0,
+        "p1": 1,
+        "verdict": "WARN",
+        "playerDamage": 84,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": [
+          "P1:DPS_UNFAIR"
+        ]
+      },
+      "after": {
+        "value": 100,
+        "p0": 0,
+        "p1": 0,
+        "verdict": "PASS",
+        "playerDamage": 56,
+        "stuckRatio": 0.028,
+        "coverage": 0.61,
+        "unfair": 0,
+        "issues": []
+      },
+      "accepted": true,
+      "reason": "score 84.8 → 100，保留。"
+    }
+  ],
+  "accepted": 3,
+  "rejected": 3,
+  "verdict": "PASS",
+  "note": "This is a repair-policy demo, not an LLM coding agent. It proves the loop can reject a patch; it does not prove an arbitrary model can write one."
+}

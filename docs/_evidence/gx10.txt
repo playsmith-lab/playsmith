@@ -1,0 +1,14 @@
+
+PLAYSMITH GX10 BUDGET PROBE
+target: 128 GB unified / 273 GB/s / 1000 TFLOP FP4
+
+model                 quant  ctx     weights   KV     total   headroom  decode   fit
+--------------------  -----  ------  -------  -----  ------  --------  ------  -----
+Qwen3 8B              int4   32k         4.4    2.4     8.4     119.6    33.6  FIT
+Qwen3 32B             int4   64k        17.7    8.6    27.9     100.1     8.4  FIT
+Qwen3 32B             int8   64k        35.4    8.6    45.6      82.4     4.3  FIT
+Llama 3.3 70B         int4   32k        38.1    5.4    45.1      82.9     4.1  FIT
+Dense 200B (reference)  int4   8k        108.0    1.6   111.2      16.8     1.5  FIT
+
+decode is a conservative bandwidth-bound estimate, not a tokens/s promise.
+rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.

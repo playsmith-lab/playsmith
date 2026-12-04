@@ -1,0 +1,4 @@
+{"templates":3,"passed":18,"total":18,"allPass":true}
+PASS 塔防 6/6 (23ms)
+PASS 平台跳跃 6/6 (5ms)
+PASS 弹幕 6/6 (37ms)

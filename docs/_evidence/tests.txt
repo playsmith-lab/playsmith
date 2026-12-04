@@ -1,0 +1,124 @@
+[PHYSICS] 9 局 · 断言 36 条 · 失败 0 条
+[PHYSICS] PASS：物理与命中链路不变量全部成立
+[TEST] PASS · 物理不变量
+[GATES][selftest] 拦住 · 老手存活 400s（出 90–200s 带） -> 闸门 07 FAIL
+[GATES][selftest] 拦住 · 平均命中率 5%（低于 30%） -> 闸门 09 FAIL
+[GATES][selftest] 拦住 · 1 秒掉血 100（超上限 40） -> 闸门 10 FAIL
+[GATES][selftest] 拦住 · 控制台有 error -> 闸门 03 FAIL
+[GATES][selftest] 拦住 · 同种子指纹分叉 -> 闸门 06 FAIL
+[GATES][selftest] 反向用例 5/5 拦住
+# 验收报告 · selftest-0001
+
+- 试玩局数：3
+- 结果：10 PASS / 0 FAIL / 0 证据不足
+- 判定：交付
+
+| # | 闸门 | 结论 | 证据 |
+| --- | --- | --- | --- |
+| 01 | 编译通过 | PASS | genre=arena, hash=selftest-0001 |
+| 02 | 首屏非空 | PASS | 最短单局 96s |
+| 03 | 控制台无 error | PASS | 0/3 局有 error |
+| 04 | 核心交互可完成 | PASS | 3/3 局产生击杀 |
+| 05 | 无软锁 | PASS | 0 局软锁 |
+| 06 | 同种子可复现 | PASS | 0 组同种子指纹分叉 |
+| 07 | 难度带内 | PASS | 老手平均存活 180s（带 90–200s） |
+| 08 | 成长曲线不塌 | PASS | 按 kills ≥ wave−1 的粗判据 |
+| 09 | TTK 与命中率达标 | PASS | 平均命中率 42.7%（带 30–75%） |
+| 10 | 1 秒爆发公平 | PASS | 最大 1 秒掉血 22（上限 40） |
+
+缺字段的项写 SKIP，不代表通过。补齐 trace 后重跑。
+[TEST] PASS · arena 闸门自检（含 5 条反向用例）
+[GATES-TD] 4 PASS / 0 FAIL / 0 SKIP -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\evidence\td-verdict.md
+PASS TD-01 波次推进（无卡波）
+PASS TD-02 漏怪扣命（扣得动、有下限、不回血）
+PASS TD-03 经济 / 成长曲线（不塌、不爆）
+PASS TD-04 防御开火生效（塔建得起来、打得中）
+[TEST] PASS · 塔防 4 项闸门
+PASS arena 十条闸门自检（exit 0）
+      | 09 | TTK 与命中率达标 | PASS | 平均命中率 42.7%（带 30–75%） | | | 10 | 1 秒爆发公平 | PASS | 最大 1 秒掉血 22（上限 40） | |  | 缺字段的项写 SKIP，不代表通过。补齐 trace 后重跑。
+PASS 审计层 A01–A04 自检（exit 0）
+      PASS A01 种子独立性 — 各画像不同指纹数 rookie:3/3，veteran:3/3，chaos:3/3 | PASS A02 画像区分度 — seed 11:3 种，seed 42:3 种，seed 77:3 种（至少 2 种） | PASS A03 承伤下限 — 最小 1 秒掉血 6（下限 3），最大 27 | PASS A04 击杀密度 — 最小 击杀/波 6.80、均值 14.92（下限 5）
+PASS 塔防四条闸门（exit 0）
+      PASS TD-01 波次推进（无卡波） | PASS TD-02 漏怪扣命（扣得动、有下限、不回血） | PASS TD-03 经济 / 成长曲线（不塌、不爆） | PASS TD-04 防御开火生效（塔建得起来、打得中）
+SKIP 平台跳跃闸门（若存在）（exit —）
+      组件不存在，跳过（不计入 FAIL）
+PASS 规格静态校验（examples/specs 全量）（exit 0）
+      PASS [TITLE] title=沼泽巢穴 |   结论: PASS |  | 规格校验: 13 PASS / 0 FAIL（共 13 份）
+
+自检汇总：4 PASS / 0 FAIL / 1 SKIP（共 5 项）
+[TEST] PASS · 技能自检
+{"templates":3,"passed":18,"total":18,"allPass":true}
+PASS 塔防 6/6 (26ms)
+PASS 平台跳跃 6/6 (7ms)
+PASS 弹幕 6/6 (47ms)
+[TEST] PASS · 三模板行为探针
+
+PLAYSMITH BEHAVIOR COVERAGE
+steps 1800 / sample every 10
+
+template             states  transitions  repeat  floor  result
+-------------------  ------  -----------  ------  -----  ------
+塔防                       31           32   0.828     18  PASS
+平台                       46           45   0.744     18  PASS
+弹幕                       38           56   0.789     18  PASS
+
+[TEST] PASS · 三模板状态覆盖
+PASS 塔防   seed=1  1800 步 phase=play hash=EA58F0D4
+PASS 塔防   seed=7  1800 步 phase=play hash=8589A55C
+PASS 平台跳跃 seed=1  1800 步 phase=win hash=36A7F593
+PASS 平台跳跃 seed=7  1800 步 phase=win hash=A8908EA3
+PASS 弹幕   seed=1  1800 步 phase=play hash=8A3C48E7
+PASS 弹幕   seed=7  1800 步 phase=play hash=17519791
+[headless-check] 6/6 通过（3 个模板 × 2 个种子，无浏览器）
+[TEST] PASS · 三模板 × 双种子冒烟 6/6
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\arena.md
+[TEST] PASS · Workbench 合同 arena
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\td.md
+[TEST] PASS · Workbench 合同塔防
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\plat.md
+[TEST] PASS · Workbench 合同平台
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\npc.json
+
+PLAYSMITH NPC SIM · 60s · 3600 ticks
+verdict: PASS | player damage 56 | trace 9bfb06f7
+  guard-01       guard     attacks=4  stuck=0.05 flips=28/min coverage=0.67
+  ambusher-01    ambusher  attacks=2  stuck=0.017 flips=23/min coverage=0.67
+  support-01     support   attacks=1  stuck=0.1 flips=13/min coverage=0.67
+
+no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.
+[TEST] PASS · Workbench NPC 模拟 60s
+
+PLAYSMITH GX10 BUDGET PROBE
+target: 128 GB unified / 273 GB/s / 1000 TFLOP FP4
+
+model                 quant  ctx     weights   KV     total   headroom  decode   fit
+--------------------  -----  ------  -------  -----  ------  --------  ------  -----
+Qwen3 32B             int4   64k        17.7    8.6    27.9     100.1     8.4  FIT
+
+decode is a conservative bandwidth-bound estimate, not a tokens/s promise.
+rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.
+
+verdict: FIT  |  headroom 100.1 GB  |  decode ~8.4 tok/s
+note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
+[TEST] PASS · Workbench GX10 单模型预算
+
+PLAYSMITH GATE · playsmith.probe/1 · PASS  8/8
+  ✓ [P0] PROBE_API          游戏暴露 __PS_PROBE__，可被无头探针驱动
+  ✓ [P0] NO_PAGE_ERROR      无未捕获异常
+  ✓ [P0] NO_NAN             坐标/血量/分数无 NaN
+  ✓ [P0] NO_STUCK           默认策略没有 2 秒以上的完全静止
+  ✓ [P1] DETERMINISTIC      同种子同输入得到同轨迹
+  ✓ [P1] NO_CONSOLE_ERROR   无 console.error / 资源 404
+  ✓ [P1] SEEDS_COMPLETE     所有 seed 都跑完步数
+  ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号
+[TEST] PASS · Workbench 探针闸门 8/8
+
+PLAYSMITH GATE · undefined · PASS  6/6
+  ✓ [P0] NO_P0_ISSUE        没有 NPC 行为 P0
+  ✓ [P1] NO_P1_ISSUE        没有 NPC 行为 P1
+  ✓ [P0] TRACE_PRESENT      有可复现轨迹
+  ✓ [P1] HAS_ATTACK         至少一次有效攻击
+  ✓ [P1] FAIR_TELEGRAPH     所有攻击前摇 ≥ 0.25s
+  ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态
+[TEST] PASS · Workbench NPC 闸门 6/6
+[TEST] 14/14 组通过，跳过 0 组

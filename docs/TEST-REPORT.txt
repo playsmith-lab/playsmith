@@ -1,0 +1,307 @@
+PLAYSMITH 4.0 · 验收原始记录
+================================
+
+日期：2026-12-04
+环境：Windows / PowerShell 7.6.4 / Node v22.23.2
+包版本：playsmith 4.0.0
+说明：以下每一节都是本轮实际跑出的原始输出，不是从 README 抄的。
+      没有物理 GX10；第 9 节是预检，不是真机跑分。
+
+## 1. npm run verify（8 项全量验收）
+
+```text
+
+> playsmith@4.0.0 verify
+> node scripts/verify-all.mjs
+
+
+PLAYSMITH 离线验收汇总
+临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Mgpjf4（跑完自动清理）
+
+#  验收项                                    结果    退出码  耗时       摘要                                                                                                  
+-  -------------------------------------  ----  ---  -------  ----------------------------------------------------------------------------------------------------
+1  竞技场 27 局 + 10 项闸门                      PASS  0    20196ms  [RUNNER] verdict -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Mgpjf4\run\verdict.md
+2  可复现性（同参数指纹一致 / 换 brief 指纹不同）           PASS  0    49202ms  [VERIFY] 证据 -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Mgpjf4\verify\verify.json 
+3  塔防 4 项闸门                               PASS  0    749ms    PASS TD-04 防御开火生效（塔建得起来、打得中）                                                                        
+4  行为探针（塔防 / 平台 / 弹幕）                     PASS  0    372ms    PASS 弹幕 6/6 (39ms)                                                                                  
+5  状态覆盖探针                                 PASS  0    268ms    弹幕                       38           56   0.789     18  PASS                                       
+6  模型实测台离线自检（不算模型成绩）                      PASS  0    20180ms  }                                                                                                   
+7  Workbench 合同 + NPC + GX10 + 闸门 + 模板路由  PASS  0    3533ms   合计：14 PASS / 0 FAIL                                                                                 
+8  GAZE 症状卡路由自检                           PASS  0    127ms    自测结果：5/5 通过                                                                                         
+
+合计：8 PASS / 0 FAIL / 0 SKIP
+
+```
+
+## 2. npm test（14 组单元/集成测试）
+
+```text
+[PHYSICS] 9 局 · 断言 36 条 · 失败 0 条
+[PHYSICS] PASS：物理与命中链路不变量全部成立
+[TEST] PASS · 物理不变量
+[GATES][selftest] 拦住 · 老手存活 400s（出 90–200s 带） -> 闸门 07 FAIL
+[GATES][selftest] 拦住 · 平均命中率 5%（低于 30%） -> 闸门 09 FAIL
+[GATES][selftest] 拦住 · 1 秒掉血 100（超上限 40） -> 闸门 10 FAIL
+[GATES][selftest] 拦住 · 控制台有 error -> 闸门 03 FAIL
+[GATES][selftest] 拦住 · 同种子指纹分叉 -> 闸门 06 FAIL
+[GATES][selftest] 反向用例 5/5 拦住
+# 验收报告 · selftest-0001
+
+- 试玩局数：3
+- 结果：10 PASS / 0 FAIL / 0 证据不足
+- 判定：交付
+
+| # | 闸门 | 结论 | 证据 |
+| --- | --- | --- | --- |
+| 01 | 编译通过 | PASS | genre=arena, hash=selftest-0001 |
+| 02 | 首屏非空 | PASS | 最短单局 96s |
+| 03 | 控制台无 error | PASS | 0/3 局有 error |
+| 04 | 核心交互可完成 | PASS | 3/3 局产生击杀 |
+| 05 | 无软锁 | PASS | 0 局软锁 |
+| 06 | 同种子可复现 | PASS | 0 组同种子指纹分叉 |
+| 07 | 难度带内 | PASS | 老手平均存活 180s（带 90–200s） |
+| 08 | 成长曲线不塌 | PASS | 按 kills ≥ wave−1 的粗判据 |
+| 09 | TTK 与命中率达标 | PASS | 平均命中率 42.7%（带 30–75%） |
+| 10 | 1 秒爆发公平 | PASS | 最大 1 秒掉血 22（上限 40） |
+
+缺字段的项写 SKIP，不代表通过。补齐 trace 后重跑。
+[TEST] PASS · arena 闸门自检（含 5 条反向用例）
+[GATES-TD] 4 PASS / 0 FAIL / 0 SKIP -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\evidence\td-verdict.md
+PASS TD-01 波次推进（无卡波）
+PASS TD-02 漏怪扣命（扣得动、有下限、不回血）
+PASS TD-03 经济 / 成长曲线（不塌、不爆）
+PASS TD-04 防御开火生效（塔建得起来、打得中）
+[TEST] PASS · 塔防 4 项闸门
+PASS arena 十条闸门自检（exit 0）
+      | 09 | TTK 与命中率达标 | PASS | 平均命中率 42.7%（带 30–75%） | | | 10 | 1 秒爆发公平 | PASS | 最大 1 秒掉血 22（上限 40） | |  | 缺字段的项写 SKIP，不代表通过。补齐 trace 后重跑。
+PASS 审计层 A01–A04 自检（exit 0）
+      PASS A01 种子独立性 — 各画像不同指纹数 rookie:3/3，veteran:3/3，chaos:3/3 | PASS A02 画像区分度 — seed 11:3 种，seed 42:3 种，seed 77:3 种（至少 2 种） | PASS A03 承伤下限 — 最小 1 秒掉血 6（下限 3），最大 27 | PASS A04 击杀密度 — 最小 击杀/波 6.80、均值 14.92（下限 5）
+PASS 塔防四条闸门（exit 0）
+      PASS TD-01 波次推进（无卡波） | PASS TD-02 漏怪扣命（扣得动、有下限、不回血） | PASS TD-03 经济 / 成长曲线（不塌、不爆） | PASS TD-04 防御开火生效（塔建得起来、打得中）
+SKIP 平台跳跃闸门（若存在）（exit —）
+      组件不存在，跳过（不计入 FAIL）
+PASS 规格静态校验（examples/specs 全量）（exit 0）
+      PASS [TITLE] title=沼泽巢穴 |   结论: PASS |  | 规格校验: 13 PASS / 0 FAIL（共 13 份）
+
+自检汇总：4 PASS / 0 FAIL / 1 SKIP（共 5 项）
+[TEST] PASS · 技能自检
+{"templates":3,"passed":18,"total":18,"allPass":true}
+PASS 塔防 6/6 (26ms)
+PASS 平台跳跃 6/6 (7ms)
+PASS 弹幕 6/6 (47ms)
+[TEST] PASS · 三模板行为探针
+
+PLAYSMITH BEHAVIOR COVERAGE
+steps 1800 / sample every 10
+
+template             states  transitions  repeat  floor  result
+-------------------  ------  -----------  ------  -----  ------
+塔防                       31           32   0.828     18  PASS
+平台                       46           45   0.744     18  PASS
+弹幕                       38           56   0.789     18  PASS
+
+[TEST] PASS · 三模板状态覆盖
+PASS 塔防   seed=1  1800 步 phase=play hash=EA58F0D4
+PASS 塔防   seed=7  1800 步 phase=play hash=8589A55C
+PASS 平台跳跃 seed=1  1800 步 phase=win hash=36A7F593
+PASS 平台跳跃 seed=7  1800 步 phase=win hash=A8908EA3
+PASS 弹幕   seed=1  1800 步 phase=play hash=8A3C48E7
+PASS 弹幕   seed=7  1800 步 phase=play hash=17519791
+[headless-check] 6/6 通过（3 个模板 × 2 个种子，无浏览器）
+[TEST] PASS · 三模板 × 双种子冒烟 6/6
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\arena.md
+[TEST] PASS · Workbench 合同 arena
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\td.md
+[TEST] PASS · Workbench 合同塔防
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\plat.md
+[TEST] PASS · Workbench 合同平台
+wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\npc.json
+
+PLAYSMITH NPC SIM · 60s · 3600 ticks
+verdict: PASS | player damage 56 | trace 9bfb06f7
+  guard-01       guard     attacks=4  stuck=0.05 flips=28/min coverage=0.67
+  ambusher-01    ambusher  attacks=2  stuck=0.017 flips=23/min coverage=0.67
+  support-01     support   attacks=1  stuck=0.1 flips=13/min coverage=0.67
+
+no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.
+[TEST] PASS · Workbench NPC 模拟 60s
+
+PLAYSMITH GX10 BUDGET PROBE
+target: 128 GB unified / 273 GB/s / 1000 TFLOP FP4
+
+model                 quant  ctx     weights   KV     total   headroom  decode   fit
+--------------------  -----  ------  -------  -----  ------  --------  ------  -----
+Qwen3 32B             int4   64k        17.7    8.6    27.9     100.1     8.4  FIT
+
+decode is a conservative bandwidth-bound estimate, not a tokens/s promise.
+rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.
+
+verdict: FIT  |  headroom 100.1 GB  |  decode ~8.4 tok/s
+note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
+[TEST] PASS · Workbench GX10 单模型预算
+
+PLAYSMITH GATE · playsmith.probe/1 · PASS  8/8
+  ✓ [P0] PROBE_API          游戏暴露 __PS_PROBE__，可被无头探针驱动
+  ✓ [P0] NO_PAGE_ERROR      无未捕获异常
+  ✓ [P0] NO_NAN             坐标/血量/分数无 NaN
+  ✓ [P0] NO_STUCK           默认策略没有 2 秒以上的完全静止
+  ✓ [P1] DETERMINISTIC      同种子同输入得到同轨迹
+  ✓ [P1] NO_CONSOLE_ERROR   无 console.error / 资源 404
+  ✓ [P1] SEEDS_COMPLETE     所有 seed 都跑完步数
+  ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号
+[TEST] PASS · Workbench 探针闸门 8/8
+
+PLAYSMITH GATE · undefined · PASS  6/6
+  ✓ [P0] NO_P0_ISSUE        没有 NPC 行为 P0
+  ✓ [P1] NO_P1_ISSUE        没有 NPC 行为 P1
+  ✓ [P0] TRACE_PRESENT      有可复现轨迹
+  ✓ [P1] HAS_ATTACK         至少一次有效攻击
+  ✓ [P1] FAIR_TELEGRAPH     所有攻击前摇 ≥ 0.25s
+  ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态
+[TEST] PASS · Workbench NPC 闸门 6/6
+[TEST] 14/14 组通过，跳过 0 组
+
+```
+
+## 3. 竞技场 27 局 + 10 项闸门
+
+```text
+[RUNNER] brief: (内置 final 规格 · neon-requiem)
+[RUNNER] specHash 92938d38 · 27 局 · 种子 [11, 42, 77, 104, 135, 166, 197, 228, 259]
+[GATES] 10 PASS / 0 FAIL / 0 SKIP -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-run\verdict.md
+[RUNNER] trace -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-run\trace.json
+[RUNNER] verdict -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-run\verdict.md
+
+```
+
+## 4. 塔防 4 项专属闸门
+
+```text
+[GATES-TD] 4 PASS / 0 FAIL / 0 SKIP -> C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-9\PLAYSMITH-4.0\dist\evidence-td.md
+PASS TD-01 波次推进（无卡波）
+PASS TD-02 漏怪扣命（扣得动、有下限、不回血）
+PASS TD-03 经济 / 成长曲线（不塌、不爆）
+PASS TD-04 防御开火生效（塔建得起来、打得中）
+
+```
+
+## 5. 三模板行为探针（18/18）
+
+```text
+{"templates":3,"passed":18,"total":18,"allPass":true}
+PASS 塔防 6/6 (23ms)
+PASS 平台跳跃 6/6 (5ms)
+PASS 弹幕 6/6 (37ms)
+
+```
+
+## 6. 状态覆盖探针
+
+```text
+
+PLAYSMITH BEHAVIOR COVERAGE
+steps 1800 / sample every 10
+
+template             states  transitions  repeat  floor  result
+-------------------  ------  -----------  ------  -----  ------
+塔防                       31           32   0.828     18  PASS
+平台                       46           45   0.744     18  PASS
+弹幕                       38           56   0.789     18  PASS
+
+
+```
+
+## 7. 无浏览器 headless（6/6）
+
+```text
+PASS 塔防   seed=1  1800 步 phase=play hash=EA58F0D4
+PASS 塔防   seed=7  1800 步 phase=play hash=8589A55C
+PASS 平台跳跃 seed=1  1800 步 phase=win hash=36A7F593
+PASS 平台跳跃 seed=7  1800 步 phase=win hash=A8908EA3
+PASS 弹幕   seed=1  1800 步 phase=play hash=8A3C48E7
+PASS 弹幕   seed=7  1800 步 phase=play hash=17519791
+[headless-check] 6/6 通过（3 个模板 × 2 个种子，无浏览器）
+
+```
+
+## 8. Workbench 14 项验收
+
+```text
+
+PLAYSMITH WORKBENCH 验收汇总
+临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO（跑完自动清理）
+
+#   验收项                                结果    耗时      末行                                                                                                                                     
+--  ---------------------------------  ----  ------  ---------------------------------------------------------------------------------------------------------------------------------------
+1   contract: 一命弹幕竞技场，敌人会分…            PASS  130ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\arena.md                                                           
+2   contract: 双线交叉塔防：4 波、减…            PASS  127ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\td.md                                                              
+3   contract: 平台跳跃：重力、落地判定…            PASS  132ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\plat.md                                                            
+4   contract: unknown genre 不冒充 arena  PASS  133ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-KjxTbO\rpg.md                                                             
+5   NPC 模拟 60s / 3 NPC / PASS          PASS  203ms   no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.                                                            
+6   GX10 单模型预算 32B INT4 64k FIT        PASS  126ms   note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
+7   GX10 全表 5 行                        PASS  125ms   rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.                                                          
+8   探针闸门 8/8 PASS                      PASS  128ms     ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号                                                                                               
+9   NPC 闸门 6/6 PASS                    PASS  127ms     ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态                                                                                          
+10  32 张可执行卡                           PASS  119ms   cards=32                                                                                                                               
+11  路由: 塔防 → 合同 + 模板 + 4 闸门            PASS  1063ms  note: 本包提供的是可玩 tower-defense 模板 + 通用探针，不是“按这句话生成了一套新 tower-defense 关卡”；brief 里的数值由合同锁，模板参数化尚未接入，别把模板说成生成器。                             
+12  路由: 平台跳跃 → 合同 + 模板                 PASS  268ms   note: 本包提供的是可玩 platformer 模板 + 通用探针，不是“按这句话生成了一套新 platformer 关卡”；brief 里的数值由合同锁，模板参数化尚未接入，别把模板说成生成器。                                   
+13  路由: 未知品类 → 只出合同，不映射 arena          PASS  270ms   note: 当前参考运行时没有该品类适配器；合同已写明 adapter-required，禁止映射成 arena 充数。                                                                           
+14  路由: arena → 走原 compile 路径          PASS  268ms   note: arena 走原有 compile.mjs；核心运行时与 10 项闸门不动。                                                                                           
+
+合计：14 PASS / 0 FAIL
+
+```
+
+## 9. GX10 预算预检（不是真机）
+
+```text
+
+PLAYSMITH GX10 BUDGET PROBE
+target: 128 GB unified / 273 GB/s / 1000 TFLOP FP4
+
+model                 quant  ctx     weights   KV     total   headroom  decode   fit
+--------------------  -----  ------  -------  -----  ------  --------  ------  -----
+Qwen3 8B              int4   32k         4.4    2.4     8.4     119.6    33.6  FIT
+Qwen3 32B             int4   64k        17.7    8.6    27.9     100.1     8.4  FIT
+Qwen3 32B             int8   64k        35.4    8.6    45.6      82.4     4.3  FIT
+Llama 3.3 70B         int4   32k        38.1    5.4    45.1      82.9     4.1  FIT
+Dense 200B (reference)  int4   8k        108.0    1.6   111.2      16.8     1.5  FIT
+
+decode is a conservative bandwidth-bound estimate, not a tokens/s promise.
+rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.
+
+```
+
+## 10. 通用五函数探针（3 种子）
+
+```text
+
+PLAYSMITH PROBE · file:///C:/Users/Administrator/Doubao/chats/2026-12-04/new-chat-9/PLAYSMITH-4.0/skills/playsmith-workbench/fixtures/probe-game.html
+  seed 1: score=440 hp=100 stuck=0 hash=91e1989a
+  seed 2: score=440 hp=100 stuck=0 hash=70d4b696
+  seed 3: score=430 hp=100 stuck=0 hash=8dee5776
+  errors=0/0 nan=false deterministic=true
+  verdict: PASS  → dist\evidence-probe.json
+
+```
+## 11. 四类 brief 路由（摘要）
+
+| brief | 判定品类 | 状态 | 产物 |
+|---|---|---|---|
+| 双线交叉塔防：4 波、减速与输出两种塔、漏怪扣命、单局 150 秒 | tower-defense | template-verified | 合同 + towerline.html + TD 4 PASS |
+| 平台跳跃：重力、落地判定、三段跳、尖刺即死 | platformer | template-ready | 合同 + skyline-run.html |
+| 一命弹幕竞技场：敌人会分… | arena | compiled-ready | 合同 + compile.mjs 命令 |
+| 做一个联机 RPG，带剧情分支 | unknown | contract-only | 合同 + adapter-required，不映射 arena |
+
+完整 route.json 在 `dist/route-td/`、`dist/route-plat/`、`dist/route-arena/`、`dist/route-rpg/`。
+
+## 12. 结论
+
+- 全量验收：8 PASS / 0 FAIL / 0 SKIP
+- 测试：14/14 组通过，跳过 0 组
+- Workbench：14 PASS / 0 FAIL
+- 三模板行为探针：18/18 PASS
+- 无浏览器 headless：6/6 PASS
+- 通用探针：3 种子 PASS，deterministic=true
+- 塔防：4/4 PASS
+- 已知边界：compile.mjs 仍只生成 arena；0.5B 在环仍 0/5；GX10 无真机；视觉仍极简几何。

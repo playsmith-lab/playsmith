@@ -1,0 +1,25 @@
+{
+  "profile": "asus-ascent-gx10",
+  "model": {
+    "id": "qwen3-32b",
+    "label": "Qwen3 32B",
+    "params": 32.8,
+    "layers": 64,
+    "kvHeads": 8,
+    "headDim": 128,
+    "tier": "build"
+  },
+  "quant": "int4",
+  "kv": "int8",
+  "context": 65536,
+  "weightsGB": 17.71,
+  "kvPerTokenKB": 128,
+  "kvGB": 8.59,
+  "runtimeGB": 1.6,
+  "totalGB": 27.9,
+  "headroomGB": 100.1,
+  "decodeTokS": 8.4,
+  "prefillTokS": 1829,
+  "fit": "FIT",
+  "warning": "Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision."
+}

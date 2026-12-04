@@ -1,0 +1,7 @@
+PASS 塔防   seed=1  1800 步 phase=play hash=EA58F0D4
+PASS 塔防   seed=7  1800 步 phase=play hash=8589A55C
+PASS 平台跳跃 seed=1  1800 步 phase=win hash=36A7F593
+PASS 平台跳跃 seed=7  1800 步 phase=win hash=A8908EA3
+PASS 弹幕   seed=1  1800 步 phase=play hash=8A3C48E7
+PASS 弹幕   seed=7  1800 步 phase=play hash=17519791
+[headless-check] 6/6 通过（3 个模板 × 2 个种子，无浏览器）

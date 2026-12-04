@@ -1,0 +1,36 @@
+{
+  "schema": "playsmith.npc-spec/1",
+  "seed": 42,
+  "world": {
+    "width": 960,
+    "height": 540,
+    "obstacles": [
+      { "x": 300, "y": 150, "w": 80, "h": 160 },
+      { "x": 520, "y": 300, "w": 160, "h": 50 },
+      { "x": 720, "y": 110, "w": 60, "h": 120 }
+    ]
+  },
+  "player": {
+    "speed": 120,
+    "hp": 100,
+    "radius": 10,
+    "path": [[80, 470], [288, 189], [528, 460], [720, 162], [880, 324], [480, 480]]
+  },
+  "npcs": [
+    {
+      "id": "guard-01", "role": "guard", "x": 190, "y": 270, "speed": 92,
+      "perception": { "range": 280, "fov": 170, "memory": 2.8 },
+      "attack": { "range": 46, "damage": 7, "cooldown": 1.15, "telegraph": 0.45 }
+    },
+    {
+      "id": "ambusher-01", "role": "ambusher", "x": 690, "y": 135, "speed": 125,
+      "perception": { "range": 220, "fov": 120, "memory": 1.6 },
+      "attack": { "range": 52, "damage": 12, "cooldown": 1.8, "telegraph": 0.32 }
+    },
+    {
+      "id": "support-01", "role": "support", "x": 528, "y": 405, "speed": 78,
+      "perception": { "range": 320, "fov": 220, "memory": 4 },
+      "attack": { "range": 38, "damage": 4, "cooldown": 2.2, "telegraph": 0.7 }
+    }
+  ]
+}

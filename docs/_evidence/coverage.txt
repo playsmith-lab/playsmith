@@ -1,0 +1,10 @@
+
+PLAYSMITH BEHAVIOR COVERAGE
+steps 1800 / sample every 10
+
+template             states  transitions  repeat  floor  result
+-------------------  ------  -----------  ------  -----  ------
+塔防                       31           32   0.828     18  PASS
+平台                       46           45   0.744     18  PASS
+弹幕                       38           56   0.789     18  PASS
+
