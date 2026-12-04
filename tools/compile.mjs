@@ -36,6 +36,11 @@ import {
   specHash as parkourSpecHash,
 } from "../skills/playsmith-3.0/lib/parkour-runtime.mjs";
 import { renderParkourHtml } from "./parkour-page.mjs";
+import {
+  briefToSpec as bhBriefToSpec,
+  specHash as bhSpecHash,
+} from "../skills/playsmith-3.0/lib/bullet-hell-runtime.mjs";
+import { renderBulletHellHtml } from "./bullet-hell-page.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, "..");
@@ -214,6 +219,56 @@ if (route && route.genre === "platformer") {
           specHash: hash,
           spec: OUT,
           html: HTML,
+          htmlBytes: Buffer.byteLength(html, "utf8"),
+          verify,
+        },
+        null,
+        2,
+      ),
+    );
+  }
+  process.exit(verify && verify.exitCode !== 0 ? 1 : 0);
+}
+
+if (route && route.genre === "bullet-hell") {
+  spec = bhBriefToSpec(BRIEF, { seed: SEED });
+  source = "brief:bullet-hell";
+  const hash = bhSpecHash(spec);
+  // --out 给 .html 时，spec 落到同目录 .spec.json；给 .json 时 html 用 --html（默认 game.html）。
+  const outIsHtml = /\.html?$/i.test(OUT);
+  const specPath = outIsHtml ? OUT.replace(/\.html?$/i, ".spec.json") : OUT;
+  const htmlPath = outIsHtml ? OUT : HTML;
+  mkdirSync(dirname(specPath), { recursive: true });
+  writeFileSync(specPath, JSON.stringify(spec, null, 2) + "\n", "utf8");
+  const html = renderBulletHellHtml(spec, { seed: SEED, adapter: route.adapter });
+  writeFileSync(htmlPath, html, "utf8");
+
+  let verify = null;
+  if (has("verify")) {
+    const gates = resolve(ROOT, "skills/playsmith-3.0/scripts/gates-bh.mjs");
+    const outMd = resolve(dirname(specPath), "..", "evidence", "bh-verdict.md");
+    const res = spawnSync(process.execPath, [gates, "--brief", BRIEF, "--out", outMd], { stdio: "inherit" });
+    verify = { exitCode: res.status ?? 1, verdict: outMd };
+  }
+  console.log(`[compile] route  ${route.genre} → ${route.adapter}（${route.reason}）`);
+  console.log(`[compile] spec  ${specPath}  hash=${hash}`);
+  console.log(
+    `[compile] level  时长 ${spec.meta.duration}s · Boss ${spec.boss.at}s · 玩家 HP ${spec.player.hp} · 击杀阈值由闸门判定`,
+  );
+  console.log(`[compile] html  ${htmlPath}  ${(Buffer.byteLength(html, "utf8") / 1024).toFixed(1)} KB（单文件，双击可玩）`);
+  console.log(`[compile] verify ${verify ? (verify.exitCode === 0 ? "PASS" : "FAIL") : "not_run（加 --verify 才跑）"}`);
+  if (has("json")) {
+    console.log(
+      JSON.stringify(
+        {
+          tool: "compile",
+          version: "4.1.0",
+          brief: BRIEF,
+          source,
+          route: { genre: route.genre, adapter: route.adapter, confidence: route.confidence },
+          specHash: hash,
+          spec: specPath,
+          html: htmlPath,
           htmlBytes: Buffer.byteLength(html, "utf8"),
           verify,
         },

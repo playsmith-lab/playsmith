@@ -93,6 +93,12 @@ const steps = [
     timeout: 180_000,
   },
   {
+    id: "bullet-hell",
+    name: "弹幕生存 7 项闸门（品类落地 / 5 种子存活 / 击杀 / 有限值 / Boss / 确定性 / 时长）",
+    cmd: process.execPath,
+    args: [join(SKILL, "gates-bh.mjs"), "--out", join(tmp, "bh.md")],
+  },
+  {
     id: "probe",
     name: "行为探针（塔防 / 平台 / 弹幕）",
     cmd: process.execPath,

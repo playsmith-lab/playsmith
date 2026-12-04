@@ -1,0 +1,1248 @@
+{
+  "schema": "playsmith.model-loop.local-n5-constrained/2",
+  "generatedAt": "2026-12-04T12:28:20.862Z",
+  "arm": "constrained",
+  "grammar": "json-schema",
+  "repairRetries": 1,
+  "model": {
+    "name": "Qwen2.5-0.5B-Instruct",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "bytes": 491400032,
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "quant": "Q4_K_M",
+    "runtime": "node-llama-cpp 3.14.2",
+    "device": "local CPU",
+    "contextSize": 2048
+  },
+  "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+  "n": 5,
+  "seeds": [
+    11,
+    42,
+    77,
+    104,
+    135
+  ],
+  "sampling": {
+    "temperature": 0.4,
+    "topK": 40,
+    "topP": 0.9,
+    "maxTokens": 520
+  },
+  "grammarSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 12
+      },
+      "genre": {
+        "enum": [
+          "tower-defense",
+          "action-arena",
+          "shooter",
+          "platformer",
+          "survival"
+        ]
+      },
+      "loop": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "maxLength": 30
+        }
+      },
+      "verbs": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 5,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        }
+      },
+      "metrics": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "nonGoals": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "string"
+        }
+      },
+      "firstMinute": {
+        "type": "string",
+        "minLength": 30,
+        "maxLength": 80
+      }
+    }
+  },
+  "passed": 0,
+  "parseRate": "5/5",
+  "verdict": "FAIL",
+  "taxonomy": {
+    "genre_mismatch": 4,
+    "title_invalid": 4,
+    "metric_invalid": 12,
+    "verb_invalid": 6
+  },
+  "repairTriggeredCount": 5,
+  "repairRecovered": 0,
+  "totalMs": 395278,
+  "results": [
+    {
+      "seed": 11,
+      "status": "ok",
+      "ms": 79075,
+      "raw": "{\n    \"title\": \"塔防12\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"玩家选择塔型\",\n        \"玩家选择漏怪模式\",\n        \"玩家选择单局时间\",\n        \"玩家选择3分钟时间\"\n    ],\n    \"verbs\": [\n        \"选择塔型\",\n        \"使用塔\",\n        \"选择漏怪\",\n        \"选择模式\",\n        \"选择单局\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔型\",\n            \"target\": \"塔型\",\n            \"why\": \"选择塔型\"\n        },\n        {\n            \"name\": \"漏怪\",\n            \"target\": \"漏怪\",\n            \"why\": \"选择漏怪\"\n        },\n        {\n            \"name\": \"模式\",\n            \"target\": \"模式\",\n            \"why\": \"选择漏怪模式\"\n        },\n        {\n            \"name\": \"单局\",\n            \"target\": \"单局\",\n            \"why\": \"选择单局时间\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家选择塔型\",\n        \"玩家选择漏怪模式\",\n        \"玩家选择单局时间\",\n        \"玩家选择3分钟时间\"\n    ],\n    \"firstMinute\": \"玩家选择塔型，玩家选择漏怪模式，玩家选择单局时间，玩家选择3分钟时间\"\n}",
+      "parsed": {
+        "title": "塔防12",
+        "genre": "action-arena",
+        "loop": [
+          "玩家选择塔型",
+          "玩家选择漏怪模式",
+          "玩家选择单局时间",
+          "玩家选择3分钟时间"
+        ],
+        "verbs": [
+          "选择塔型",
+          "使用塔",
+          "选择漏怪",
+          "选择模式",
+          "选择单局"
+        ],
+        "metrics": [
+          {
+            "name": "塔型",
+            "target": "塔型",
+            "why": "选择塔型"
+          },
+          {
+            "name": "漏怪",
+            "target": "漏怪",
+            "why": "选择漏怪"
+          },
+          {
+            "name": "模式",
+            "target": "模式",
+            "why": "选择漏怪模式"
+          },
+          {
+            "name": "单局",
+            "target": "单局",
+            "why": "选择单局时间"
+          }
+        ],
+        "nonGoals": [
+          "玩家选择塔型",
+          "玩家选择漏怪模式",
+          "玩家选择单局时间",
+          "玩家选择3分钟时间"
+        ],
+        "firstMinute": "玩家选择塔型，玩家选择漏怪模式，玩家选择单局时间，玩家选择3分钟时间"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"action-arena\""
+        },
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防12\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"塔型\",\"target\":\"塔型\",\"why\":\"选择塔型\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"漏怪\",\"target\":\"漏怪\",\"why\":\"选择漏怪\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"模式\",\"target\":\"模式\",\"why\":\"选择漏怪模式\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[3]={\"name\":\"单局\",\"target\":\"单局\",\"why\":\"选择单局时间\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 47773,
+          "raw": "{\n    \"title\": \"塔防12\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家选择塔型\",\n        \"玩家选择漏怪模式\",\n        \"玩家选择单局时间\",\n        \"玩家选择3分钟时间\"\n    ],\n    \"verbs\": [\n        \"选择塔型\",\n        \"use塔\",\n        \"选择漏怪\",\n        \"选择模式\",\n        \"选择单局\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔型\",\n            \"target\": \"塔型\",\n            \"why\": \"选择塔型\"\n        },\n        {\n            \"name\": \"漏怪\",\n            \"target\": \"漏怪\",\n            \"why\": \"选择漏怪\"\n        },\n        {\n            \"name\": \"模式\",\n            \"target\": \"模式\",\n            \"why\": \"选择漏怪模式\"\n        },\n        {\n            \"name\": \"单局\",\n            \"target\": \"单局\",\n            \"why\": \"选择单局时间\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家选择塔型\",\n        \"玩家选择漏怪模式\",\n        \"玩家选择单局时间\",\n        \"玩家选择3分钟时间\"\n    ],\n    \"firstMinute\": \"玩家选择塔型，玩家选择漏怪模式，玩家选择单局时间，玩家选择3分钟时间\"\n}",
+          "parsed": {
+            "title": "塔防12",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家选择塔型",
+              "玩家选择漏怪模式",
+              "玩家选择单局时间",
+              "玩家选择3分钟时间"
+            ],
+            "verbs": [
+              "选择塔型",
+              "use塔",
+              "选择漏怪",
+              "选择模式",
+              "选择单局"
+            ],
+            "metrics": [
+              {
+                "name": "塔型",
+                "target": "塔型",
+                "why": "选择塔型"
+              },
+              {
+                "name": "漏怪",
+                "target": "漏怪",
+                "why": "选择漏怪"
+              },
+              {
+                "name": "模式",
+                "target": "模式",
+                "why": "选择漏怪模式"
+              },
+              {
+                "name": "单局",
+                "target": "单局",
+                "why": "选择单局时间"
+              }
+            ],
+            "nonGoals": [
+              "玩家选择塔型",
+              "玩家选择漏怪模式",
+              "玩家选择单局时间",
+              "玩家选择3分钟时间"
+            ],
+            "firstMinute": "玩家选择塔型，玩家选择漏怪模式，玩家选择单局时间，玩家选择3分钟时间"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防12\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"塔型\",\"target\":\"塔型\",\"why\":\"选择塔型\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"漏怪\",\"target\":\"漏怪\",\"why\":\"选择漏怪\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"模式\",\"target\":\"模式\",\"why\":\"选择漏怪模式\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"单局\",\"target\":\"单局\",\"why\":\"选择单局时间\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 31302,
+          "raw": "{\n    \"title\": \"塔防12\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"玩家选择塔型\",\n        \"玩家选择漏怪模式\",\n        \"玩家选择单局时间\",\n        \"玩家选择3分钟时间\"\n    ],\n    \"verbs\": [\n        \"选择塔型\",\n        \"使用塔\",\n        \"选择漏怪\",\n        \"选择模式\",\n        \"选择单局\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔型\",\n            \"target\": \"塔型\",\n            \"why\": \"选择塔型\"\n        },\n        {\n            \"name\": \"漏怪\",\n            \"target\": \"漏怪\",\n            \"why\": \"选择漏怪\"\n        },\n        {\n            \"name\": \"模式\",\n            \"target\": \"模式\",\n            \"why\": \"选择漏怪模式\"\n        },\n        {\n            \"name\": \"单局\",\n            \"target\": \"单局\",\n            \"why\": \"选择单局时间\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家选择塔型\",\n        \"玩家选择漏怪模式\",\n        \"玩家选择单局时间\",\n        \"玩家选择3分钟时间\"\n    ],\n    \"firstMinute\": \"玩家选择塔型，玩家选择漏怪模式，玩家选择单局时间，玩家选择3分钟时间\"\n}",
+          "parsed": {
+            "title": "塔防12",
+            "genre": "action-arena",
+            "loop": [
+              "玩家选择塔型",
+              "玩家选择漏怪模式",
+              "玩家选择单局时间",
+              "玩家选择3分钟时间"
+            ],
+            "verbs": [
+              "选择塔型",
+              "使用塔",
+              "选择漏怪",
+              "选择模式",
+              "选择单局"
+            ],
+            "metrics": [
+              {
+                "name": "塔型",
+                "target": "塔型",
+                "why": "选择塔型"
+              },
+              {
+                "name": "漏怪",
+                "target": "漏怪",
+                "why": "选择漏怪"
+              },
+              {
+                "name": "模式",
+                "target": "模式",
+                "why": "选择漏怪模式"
+              },
+              {
+                "name": "单局",
+                "target": "单局",
+                "why": "选择单局时间"
+              }
+            ],
+            "nonGoals": [
+              "玩家选择塔型",
+              "玩家选择漏怪模式",
+              "玩家选择单局时间",
+              "玩家选择3分钟时间"
+            ],
+            "firstMinute": "玩家选择塔型，玩家选择漏怪模式，玩家选择单局时间，玩家选择3分钟时间"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防12\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"塔型\",\"target\":\"塔型\",\"why\":\"选择塔型\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"漏怪\",\"target\":\"漏怪\",\"why\":\"选择漏怪\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"模式\",\"target\":\"模式\",\"why\":\"选择漏怪模式\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"单局\",\"target\":\"单局\",\"why\":\"选择单局时间\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "status": "ok",
+      "ms": 68851,
+      "raw": "{\n    \"title\": \"塔防3-5\",\n    \"genre\": \"action-arena\",\n    \"loop\": [ \"选择塔类型\", \"选择玩家角色\", \"选择敌人角色\", \"选择敌人数量\" ],\n    \"verbs\": [ \"选择塔\", \"选择玩家\", \"选择敌人\", \"选择敌人\" ],\n    \"metrics\": [ { \"name\": \"塔防3\", \"target\": \"塔\", \"why\": \"选择塔类型\" }, { \"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"选择玩家角色\" }, { \"name\": \"塔防3\", \"target\": \"敌人\", \"why\": \"选择敌人角色\" }, { \"name\": \"塔防3\", \"target\": \"敌人数量\", \"why\": \"选择敌人数量\" } ],\n    \"nonGoals\": [ \"选择塔类型\", \"选择玩家角色\", \"选择敌人角色\", \"选择敌人数量\" ],\n    \"firstMinute\": \"玩家选择塔类型、玩家选择玩家角色、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人\" }",
+      "parsed": {
+        "title": "塔防3-5",
+        "genre": "action-arena",
+        "loop": [
+          "选择塔类型",
+          "选择玩家角色",
+          "选择敌人角色",
+          "选择敌人数量"
+        ],
+        "verbs": [
+          "选择塔",
+          "选择玩家",
+          "选择敌人",
+          "选择敌人"
+        ],
+        "metrics": [
+          {
+            "name": "塔防3",
+            "target": "塔",
+            "why": "选择塔类型"
+          },
+          {
+            "name": "塔防3",
+            "target": "玩家",
+            "why": "选择玩家角色"
+          },
+          {
+            "name": "塔防3",
+            "target": "敌人",
+            "why": "选择敌人角色"
+          },
+          {
+            "name": "塔防3",
+            "target": "敌人数量",
+            "why": "选择敌人数量"
+          }
+        ],
+        "nonGoals": [
+          "选择塔类型",
+          "选择玩家角色",
+          "选择敌人角色",
+          "选择敌人数量"
+        ],
+        "firstMinute": "玩家选择塔类型、玩家选择玩家角色、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"action-arena\""
+        },
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防3-5\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"塔防3\",\"target\":\"塔\",\"why\":\"选择塔类型\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"选择玩家角色\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"塔防3\",\"target\":\"敌人\",\"why\":\"选择敌人角色\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[3]={\"name\":\"塔防3\",\"target\":\"敌人数量\",\"why\":\"选择敌人数量\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 27975,
+          "raw": "{\n    \"title\": \"塔防3-5\",\n    \"genre\": \"action-arena\",\n    \"loop\": [ \"选择塔类型\", \"选择玩家角色\", \"选择敌人角色\", \"选择敌人数量\" ],\n    \"verbs\": [ \"选择塔\", \"选择玩家\", \"选择敌人\", \"选择敌人\" ],\n    \"metrics\": [ { \"name\": \"塔防3\", \"target\": \"塔\", \"why\": \"选择塔类型\" }, { \"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"选择玩家角色\" }, { \"name\": \"塔防3\", \"target\": \"敌人\", \"why\": \"选择敌人角色\" }, { \"name\": \"塔防3\", \"target\": \"敌人数量\", \"why\": \"选择敌人数量\" } ],\n    \"nonGoals\": [ \"选择塔类型\", \"选择玩家角色\", \"选择敌人角色\", \"选择敌人数量\" ],\n    \"firstMinute\": \"玩家选择塔类型、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、\"\n}",
+          "parsed": {
+            "title": "塔防3-5",
+            "genre": "action-arena",
+            "loop": [
+              "选择塔类型",
+              "选择玩家角色",
+              "选择敌人角色",
+              "选择敌人数量"
+            ],
+            "verbs": [
+              "选择塔",
+              "选择玩家",
+              "选择敌人",
+              "选择敌人"
+            ],
+            "metrics": [
+              {
+                "name": "塔防3",
+                "target": "塔",
+                "why": "选择塔类型"
+              },
+              {
+                "name": "塔防3",
+                "target": "玩家",
+                "why": "选择玩家角色"
+              },
+              {
+                "name": "塔防3",
+                "target": "敌人",
+                "why": "选择敌人角色"
+              },
+              {
+                "name": "塔防3",
+                "target": "敌人数量",
+                "why": "选择敌人数量"
+              }
+            ],
+            "nonGoals": [
+              "选择塔类型",
+              "选择玩家角色",
+              "选择敌人角色",
+              "选择敌人数量"
+            ],
+            "firstMinute": "玩家选择塔类型、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防3-5\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"塔防3\",\"target\":\"塔\",\"why\":\"选择塔类型\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"选择玩家角色\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"塔防3\",\"target\":\"敌人\",\"why\":\"选择敌人角色\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"塔防3\",\"target\":\"敌人数量\",\"why\":\"选择敌人数量\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 40875,
+          "raw": "{\n    \"title\": \"塔防3-5\",\n    \"genre\": \"action-arena\",\n    \"loop\": [ \"选择塔类型\", \"选择玩家角色\", \"选择敌人角色\", \"选择敌人数量\" ],\n    \"verbs\": [ \"选择塔\", \"选择玩家\", \"选择敌人\", \"选择敌人\" ],\n    \"metrics\": [ { \"name\": \"塔防3\", \"target\": \"塔\", \"why\": \"选择塔类型\" }, { \"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"选择玩家角色\" }, { \"name\": \"塔防3\", \"target\": \"敌人\", \"why\": \"选择敌人角色\" }, { \"name\": \"塔防3\", \"target\": \"敌人数量\", \"why\": \"选择敌人数量\" } ],\n    \"nonGoals\": [ \"选择塔类型\", \"选择玩家角色\", \"选择敌人角色\", \"选择敌人数量\" ],\n    \"firstMinute\": \"玩家选择塔类型、玩家选择玩家角色、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人\" }",
+          "parsed": {
+            "title": "塔防3-5",
+            "genre": "action-arena",
+            "loop": [
+              "选择塔类型",
+              "选择玩家角色",
+              "选择敌人角色",
+              "选择敌人数量"
+            ],
+            "verbs": [
+              "选择塔",
+              "选择玩家",
+              "选择敌人",
+              "选择敌人"
+            ],
+            "metrics": [
+              {
+                "name": "塔防3",
+                "target": "塔",
+                "why": "选择塔类型"
+              },
+              {
+                "name": "塔防3",
+                "target": "玩家",
+                "why": "选择玩家角色"
+              },
+              {
+                "name": "塔防3",
+                "target": "敌人",
+                "why": "选择敌人角色"
+              },
+              {
+                "name": "塔防3",
+                "target": "敌人数量",
+                "why": "选择敌人数量"
+              }
+            ],
+            "nonGoals": [
+              "选择塔类型",
+              "选择玩家角色",
+              "选择敌人角色",
+              "选择敌人数量"
+            ],
+            "firstMinute": "玩家选择塔类型、玩家选择玩家角色、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人数量，然后选择塔、玩家选择敌人角色、玩家选择敌人"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防3-5\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"塔防3\",\"target\":\"塔\",\"why\":\"选择塔类型\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"选择玩家角色\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"塔防3\",\"target\":\"敌人\",\"why\":\"选择敌人角色\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"塔防3\",\"target\":\"敌人数量\",\"why\":\"选择敌人数量\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 77,
+      "status": "ok",
+      "ms": 71947,
+      "raw": "{\n    \"title\": \"塔防12\",\n    \"genre\": \"shooter\",\n    \"loop\": [\"1-2\", \"3-4\", \"5-6\", \"7-8\"],\n    \"verbs\": [\"play\", \"exp\", \"exp\", \"exp\"],\n    \"metrics\": [\n        {\"name\": \"塔防1\", \"target\": \"1-2\", \"why\": \"1-2 个玩家同时进行\"},\n        {\"name\": \"塔防2\", \"target\": \"3-4\", \"why\": \"3-4 个玩家同时进行\"},\n        {\"name\": \"塔防3\", \"target\": \"5-6\", \"why\": \"5-6 个玩家同时进行\"},\n        {\"name\": \"塔防4\", \"target\": \"7-8\", \"why\": \"7-8 个玩家同时进行\"}\n    ],\n    \"nonGoals\": [\"play\", \"exp\", \"exp\", \"exp\"],\n    \"firstMinute\": \"玩家在第一分钟内进行 1-2 个玩家同时进行的塔防游戏。每局 3 分钟。\"\n}",
+      "parsed": {
+        "title": "塔防12",
+        "genre": "shooter",
+        "loop": [
+          "1-2",
+          "3-4",
+          "5-6",
+          "7-8"
+        ],
+        "verbs": [
+          "play",
+          "exp",
+          "exp",
+          "exp"
+        ],
+        "metrics": [
+          {
+            "name": "塔防1",
+            "target": "1-2",
+            "why": "1-2 个玩家同时进行"
+          },
+          {
+            "name": "塔防2",
+            "target": "3-4",
+            "why": "3-4 个玩家同时进行"
+          },
+          {
+            "name": "塔防3",
+            "target": "5-6",
+            "why": "5-6 个玩家同时进行"
+          },
+          {
+            "name": "塔防4",
+            "target": "7-8",
+            "why": "7-8 个玩家同时进行"
+          }
+        ],
+        "nonGoals": [
+          "play",
+          "exp",
+          "exp",
+          "exp"
+        ],
+        "firstMinute": "玩家在第一分钟内进行 1-2 个玩家同时进行的塔防游戏。每局 3 分钟。"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"shooter\""
+        },
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防12\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[0]=\"play\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[1]=\"exp\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[2]=\"exp\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[3]=\"exp\""
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 38344,
+          "raw": "{\n    \"title\": \"塔防12\",\n    \"genre\": \"shooter\",\n    \"loop\": [\"1-2\", \"3-4\", \"5-6\", \"7-8\"],\n    \"verbs\": [\"play\", \"exp\", \"exp\", \"exp\", \"exp\"],\n    \"metrics\": [\n        {\"name\": \"塔防1\", \"target\": \"1-2\", \"why\": \"1-2 个玩家同时进行\"},\n        {\"name\": \"塔防2\", \"target\": \"3-4\", \"why\": \"3-4 个玩家同时进行\"},\n        {\"name\": \"塔防3\", \"target\": \"5-6\", \"why\": \"5-6 个玩家同时进行\"},\n        {\"name\": \"塔防4\", \"target\": \"7-8\", \"why\": \"7-8 个玩家同时进行\"}\n    ],\n    \"nonGoals\": [\"play\", \"exp\", \"exp\", \"exp\"],\n    \"firstMinute\": \"玩家在第一分钟内进行 1-2 个玩家同时进行的塔防游戏。每局 3 分钟。\"\n}",
+          "parsed": {
+            "title": "塔防12",
+            "genre": "shooter",
+            "loop": [
+              "1-2",
+              "3-4",
+              "5-6",
+              "7-8"
+            ],
+            "verbs": [
+              "play",
+              "exp",
+              "exp",
+              "exp",
+              "exp"
+            ],
+            "metrics": [
+              {
+                "name": "塔防1",
+                "target": "1-2",
+                "why": "1-2 个玩家同时进行"
+              },
+              {
+                "name": "塔防2",
+                "target": "3-4",
+                "why": "3-4 个玩家同时进行"
+              },
+              {
+                "name": "塔防3",
+                "target": "5-6",
+                "why": "5-6 个玩家同时进行"
+              },
+              {
+                "name": "塔防4",
+                "target": "7-8",
+                "why": "7-8 个玩家同时进行"
+              }
+            ],
+            "nonGoals": [
+              "play",
+              "exp",
+              "exp",
+              "exp"
+            ],
+            "firstMinute": "玩家在第一分钟内进行 1-2 个玩家同时进行的塔防游戏。每局 3 分钟。"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"shooter\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防12\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[0]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"exp\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"exp\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[3]=\"exp\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[4]=\"exp\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 33603,
+          "raw": "{\n    \"title\": \"塔防12\",\n    \"genre\": \"shooter\",\n    \"loop\": [\"1-2\", \"3-4\", \"5-6\", \"7-8\"],\n    \"verbs\": [\"play\", \"exp\", \"exp\", \"exp\"],\n    \"metrics\": [\n        {\"name\": \"塔防1\", \"target\": \"1-2\", \"why\": \"1-2 个玩家同时进行\"},\n        {\"name\": \"塔防2\", \"target\": \"3-4\", \"why\": \"3-4 个玩家同时进行\"},\n        {\"name\": \"塔防3\", \"target\": \"5-6\", \"why\": \"5-6 个玩家同时进行\"},\n        {\"name\": \"塔防4\", \"target\": \"7-8\", \"why\": \"7-8 个玩家同时进行\"}\n    ],\n    \"nonGoals\": [\"play\", \"exp\", \"exp\", \"exp\"],\n    \"firstMinute\": \"玩家在第一分钟内进行 1-2 个玩家同时进行的塔防游戏。每局 3 分钟。\"\n}",
+          "parsed": {
+            "title": "塔防12",
+            "genre": "shooter",
+            "loop": [
+              "1-2",
+              "3-4",
+              "5-6",
+              "7-8"
+            ],
+            "verbs": [
+              "play",
+              "exp",
+              "exp",
+              "exp"
+            ],
+            "metrics": [
+              {
+                "name": "塔防1",
+                "target": "1-2",
+                "why": "1-2 个玩家同时进行"
+              },
+              {
+                "name": "塔防2",
+                "target": "3-4",
+                "why": "3-4 个玩家同时进行"
+              },
+              {
+                "name": "塔防3",
+                "target": "5-6",
+                "why": "5-6 个玩家同时进行"
+              },
+              {
+                "name": "塔防4",
+                "target": "7-8",
+                "why": "7-8 个玩家同时进行"
+              }
+            ],
+            "nonGoals": [
+              "play",
+              "exp",
+              "exp",
+              "exp"
+            ],
+            "firstMinute": "玩家在第一分钟内进行 1-2 个玩家同时进行的塔防游戏。每局 3 分钟。"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"shooter\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防12\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[0]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"exp\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"exp\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[3]=\"exp\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 104,
+      "status": "ok",
+      "ms": 68313,
+      "raw": "{\n    \"title\": \"塔防5-4\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"1. 战斗模式：单人模式\",\n        \"\",\n        \"2. 战斗模式：多人模式\",\n        \"\"\n    ],\n    \"verbs\": [\n        \"1. 战\",\n        \"2. 战\",\n        \"3. 战\",\n        \"4. 战\",\n        \"5. 战\"\n    ],\n    \"metrics\": [\n        {\"name\": \"战斗\", \"target\": \"玩家\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"敌人\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"地图\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"陷阱\", \"why\": \"玩家进行战斗\"}\n    ],\n    \"nonGoals\": [\n        \"1. 战斗失败\",\n        \"\"\n    ],\n    \"firstMinute\": \"30-80 字, 玩家在战斗开始时进行第一分钟的具体动作。例如：玩家1进行第一分钟的战斗。\"\n}",
+      "parsed": {
+        "title": "塔防5-4",
+        "genre": "action-arena",
+        "loop": [
+          "1. 战斗模式：单人模式",
+          "",
+          "2. 战斗模式：多人模式",
+          ""
+        ],
+        "verbs": [
+          "1. 战",
+          "2. 战",
+          "3. 战",
+          "4. 战",
+          "5. 战"
+        ],
+        "metrics": [
+          {
+            "name": "战斗",
+            "target": "玩家",
+            "why": "玩家进行战斗"
+          },
+          {
+            "name": "战斗",
+            "target": "敌人",
+            "why": "玩家进行战斗"
+          },
+          {
+            "name": "战斗",
+            "target": "地图",
+            "why": "玩家进行战斗"
+          },
+          {
+            "name": "战斗",
+            "target": "陷阱",
+            "why": "玩家进行战斗"
+          }
+        ],
+        "nonGoals": [
+          "1. 战斗失败",
+          ""
+        ],
+        "firstMinute": "30-80 字, 玩家在战斗开始时进行第一分钟的具体动作。例如：玩家1进行第一分钟的战斗。"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"action-arena\""
+        },
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防5-4\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"战斗\",\"target\":\"玩家\",\"why\":\"玩家进行战斗\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"战斗\",\"target\":\"敌人\",\"why\":\"玩家进行战斗\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"战斗\",\"target\":\"地图\",\"why\":\"玩家进行战斗\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[3]={\"name\":\"战斗\",\"target\":\"陷阱\",\"why\":\"玩家进行战斗\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 38005,
+          "raw": "{\n    \"title\": \"塔防3-4\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"1. 战斗模式：单人模式\",\n        \"\",\n        \"2. 战斗模式：多人模式\",\n        \"\"\n    ],\n    \"verbs\": [\n        \"1. 战\",\n        \"2. 战\",\n        \"3. 战\",\n        \"4. 战\",\n        \"5. 战\"],\n    \"metrics\": [\n        {\"name\": \"战斗\", \"target\": \"玩家\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"敌人\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"地图\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"陷阱\", \"why\": \"玩家进行战斗\"}\n    ],\n    \"nonGoals\": [\n        \"1. 战斗失败\",\n        \"\"\n    ],\n    \"firstMinute\": \"30-80 字, 玩家在战斗开始时进行第一分钟的具体动作。例如：玩家1进行第一分钟的战斗。\"\n}",
+          "parsed": {
+            "title": "塔防3-4",
+            "genre": "action-arena",
+            "loop": [
+              "1. 战斗模式：单人模式",
+              "",
+              "2. 战斗模式：多人模式",
+              ""
+            ],
+            "verbs": [
+              "1. 战",
+              "2. 战",
+              "3. 战",
+              "4. 战",
+              "5. 战"
+            ],
+            "metrics": [
+              {
+                "name": "战斗",
+                "target": "玩家",
+                "why": "玩家进行战斗"
+              },
+              {
+                "name": "战斗",
+                "target": "敌人",
+                "why": "玩家进行战斗"
+              },
+              {
+                "name": "战斗",
+                "target": "地图",
+                "why": "玩家进行战斗"
+              },
+              {
+                "name": "战斗",
+                "target": "陷阱",
+                "why": "玩家进行战斗"
+              }
+            ],
+            "nonGoals": [
+              "1. 战斗失败",
+              ""
+            ],
+            "firstMinute": "30-80 字, 玩家在战斗开始时进行第一分钟的具体动作。例如：玩家1进行第一分钟的战斗。"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防3-4\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"战斗\",\"target\":\"玩家\",\"why\":\"玩家进行战斗\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"战斗\",\"target\":\"敌人\",\"why\":\"玩家进行战斗\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"战斗\",\"target\":\"地图\",\"why\":\"玩家进行战斗\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"战斗\",\"target\":\"陷阱\",\"why\":\"玩家进行战斗\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 30308,
+          "raw": "{\n    \"title\": \"塔防5-4\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"1. 战斗模式：单人模式\",\n        \"\",\n        \"2. 战斗模式：多人模式\",\n        \"\"\n    ],\n    \"verbs\": [\n        \"1. 战\",\n        \"2. 战\",\n        \"3. 战\",\n        \"4. 战\",\n        \"5. 战\"\n    ],\n    \"metrics\": [\n        {\"name\": \"战斗\", \"target\": \"玩家\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"敌人\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"地图\", \"why\": \"玩家进行战斗\"},\n        {\"name\": \"战斗\", \"target\": \"陷阱\", \"why\": \"玩家进行战斗\"}\n    ],\n    \"nonGoals\": [\n        \"1. 战斗失败\",\n        \"\"\n    ],\n    \"firstMinute\": \"30-80 字, 玩家在战斗开始时进行第一分钟的具体动作。例如：玩家1进行第一分钟的战斗。\"\n}",
+          "parsed": {
+            "title": "塔防5-4",
+            "genre": "action-arena",
+            "loop": [
+              "1. 战斗模式：单人模式",
+              "",
+              "2. 战斗模式：多人模式",
+              ""
+            ],
+            "verbs": [
+              "1. 战",
+              "2. 战",
+              "3. 战",
+              "4. 战",
+              "5. 战"
+            ],
+            "metrics": [
+              {
+                "name": "战斗",
+                "target": "玩家",
+                "why": "玩家进行战斗"
+              },
+              {
+                "name": "战斗",
+                "target": "敌人",
+                "why": "玩家进行战斗"
+              },
+              {
+                "name": "战斗",
+                "target": "地图",
+                "why": "玩家进行战斗"
+              },
+              {
+                "name": "战斗",
+                "target": "陷阱",
+                "why": "玩家进行战斗"
+              }
+            ],
+            "nonGoals": [
+              "1. 战斗失败",
+              ""
+            ],
+            "firstMinute": "30-80 字, 玩家在战斗开始时进行第一分钟的具体动作。例如：玩家1进行第一分钟的战斗。"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防5-4\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"战斗\",\"target\":\"玩家\",\"why\":\"玩家进行战斗\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"战斗\",\"target\":\"敌人\",\"why\":\"玩家进行战斗\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"战斗\",\"target\":\"地图\",\"why\":\"玩家进行战斗\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"战斗\",\"target\":\"陷阱\",\"why\":\"玩家进行战斗\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 135,
+      "status": "ok",
+      "ms": 107092,
+      "raw": "{\n    \"title\": \"塔防5-12 个汉字\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"1-2 个\",\n        \"2-3 个\",\n        \"3-4 个\"\n    ],\n    \"verbs\": [\n        \"单局 3\",\n        \"3-4 \",\n        \"3-4 \"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防5-12 个汉字\",\n            \"target\": \"4-12 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"单局 3 个汉字\",\n            \"target\": \"3 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"3-4 个汉字\",\n            \"target\": \"4 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"3-4 个汉字\",\n            \"target\": \"4 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        }\n    ],\n    \"nonGoals\": [\n        \"1-2 个\",\n        \"2-3 个\",\n        \"3-4 个\"\n    ],\n    \"firstMinute\": \"30-80 字，1-2 个，2-3 个，3-4 个，4 个汉字\"\n}",
+      "parsed": {
+        "title": "塔防5-12 个汉字",
+        "genre": "tower-defense",
+        "loop": [
+          "1-2 个",
+          "2-3 个",
+          "3-4 个"
+        ],
+        "verbs": [
+          "单局 3",
+          "3-4 ",
+          "3-4 "
+        ],
+        "metrics": [
+          {
+            "name": "塔防5-12 个汉字",
+            "target": "4-12 个汉字",
+            "why": "1-2 个，2-3 个，3-4 个"
+          },
+          {
+            "name": "单局 3 个汉字",
+            "target": "3 个汉字",
+            "why": "1-2 个，2-3 个，3-4 个"
+          },
+          {
+            "name": "3-4 个汉字",
+            "target": "4 个汉字",
+            "why": "1-2 个，2-3 个，3-4 个"
+          },
+          {
+            "name": "3-4 个汉字",
+            "target": "4 个汉字",
+            "why": "1-2 个，2-3 个，3-4 个"
+          }
+        ],
+        "nonGoals": [
+          "1-2 个",
+          "2-3 个",
+          "3-4 个"
+        ],
+        "firstMinute": "30-80 字，1-2 个，2-3 个，3-4 个，4 个汉字"
+      },
+      "errors": [
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[1]=\"3-4 \""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[2]=\"3-4 \""
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 60474,
+          "raw": "{\n    \"title\": \"塔防5-12 个汉字\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"1-2 个\",\n        \"2-3 个\",\n        \"3-4 个\"\n    ],\n    \"verbs\": [\n        \"单局 3\",\n        \"3-4 \",\n        \"3-4 \"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防5-12 个汉字\",\n            \"target\": \"4-12 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"单局 3 个汉字\",\n            \"target\": \"3 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"3-4 个汉字\",\n            \"target\": \"4 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"3-4 个汉字\",\n            \"target\": \"4 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        }\n    ],\n    \"nonGoals\": [\n        \"1-2 个\",\n        \"2-3 个\",\n        \"3-4 个\"\n    ],\n    \"firstMinute\": \"30-80 字，1-2 个，2-3 个，3-4 个，4 个汉字\"\n}",
+          "parsed": {
+            "title": "塔防5-12 个汉字",
+            "genre": "tower-defense",
+            "loop": [
+              "1-2 个",
+              "2-3 个",
+              "3-4 个"
+            ],
+            "verbs": [
+              "单局 3",
+              "3-4 ",
+              "3-4 "
+            ],
+            "metrics": [
+              {
+                "name": "塔防5-12 个汉字",
+                "target": "4-12 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              },
+              {
+                "name": "单局 3 个汉字",
+                "target": "3 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              },
+              {
+                "name": "3-4 个汉字",
+                "target": "4 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              },
+              {
+                "name": "3-4 个汉字",
+                "target": "4 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              }
+            ],
+            "nonGoals": [
+              "1-2 个",
+              "2-3 个",
+              "3-4 个"
+            ],
+            "firstMinute": "30-80 字，1-2 个，2-3 个，3-4 个，4 个汉字"
+          },
+          "errors": [
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"3-4 \""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"3-4 \""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 46618,
+          "raw": "{\n    \"title\": \"塔防5-12 个汉字\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"1-2 个\",\n        \"2-3 个\",\n        \"3-4 个\"\n    ],\n    \"verbs\": [\n        \"单局 3\",\n        \"3-4 \",\n        \"3-4 \"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防5-12 个汉字\",\n            \"target\": \"4-12 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"单局 3 个汉字\",\n            \"target\": \"3 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"3-4 个汉字\",\n            \"target\": \"4 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        },\n        {\n            \"name\": \"3-4 个汉字\",\n            \"target\": \"4 个汉字\",\n            \"why\": \"1-2 个，2-3 个，3-4 个\"\n        }\n    ],\n    \"nonGoals\": [\n        \"1-2 个\",\n        \"2-3 个\",\n        \"3-4 个\"\n    ],\n    \"firstMinute\": \"30-80 字，1-2 个，2-3 个，3-4 个，4 个汉字\"\n}",
+          "parsed": {
+            "title": "塔防5-12 个汉字",
+            "genre": "tower-defense",
+            "loop": [
+              "1-2 个",
+              "2-3 个",
+              "3-4 个"
+            ],
+            "verbs": [
+              "单局 3",
+              "3-4 ",
+              "3-4 "
+            ],
+            "metrics": [
+              {
+                "name": "塔防5-12 个汉字",
+                "target": "4-12 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              },
+              {
+                "name": "单局 3 个汉字",
+                "target": "3 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              },
+              {
+                "name": "3-4 个汉字",
+                "target": "4 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              },
+              {
+                "name": "3-4 个汉字",
+                "target": "4 个汉字",
+                "why": "1-2 个，2-3 个，3-4 个"
+              }
+            ],
+            "nonGoals": [
+              "1-2 个",
+              "2-3 个",
+              "3-4 个"
+            ],
+            "firstMinute": "30-80 字，1-2 个，2-3 个，3-4 个，4 个汉字"
+          },
+          "errors": [
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"3-4 \""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"3-4 \""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

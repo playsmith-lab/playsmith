@@ -1,7 +1,7 @@
 {
   "name": "playsmith",
   "version": "4.1.0",
-  "description": "一句话 → 品类路由 → 声明式规格 → 多画像试玩 → 硬闸门 → 单文件游戏；arena 与跑酷两条真运行时，塔防/平台/弹幕模板 + 合同 + 探针，另带 Workbench、Creator Console 与 GX10 预算。",
+  "description": "一句话 → 品类路由 → 声明式规格 → 多画像试玩 → 硬闸门 → 单文件游戏；arena、跑酷、弹幕三条真运行时，塔防模板 + 合同 + 探针，另带 Workbench、Creator Console 与 GX10 预算。",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -34,6 +34,13 @@
     "studio:selftest": "node scripts/studio-selftest.mjs",
     "verify:workbench": "node scripts/verify-workbench.mjs",
     "release:check": "node scripts/release-check.mjs",
+    "playables:gate": "node playables/gates.mjs",
+    "smoke:runtime": "node runtime-smoke/gate.mjs",
+    "playables:check": "node playables/gates.mjs && node playables/gate-04.mjs && node runtime-smoke/gate.mjs",
+    "bh:page": "node tools/bullet-hell-page.mjs",
+    "bh:gate": "node skills/playsmith-3.0/scripts/gates-bh.mjs",
+    "bh:verdict": "node playables/gate-04.mjs",
+    "brief": "node tools/brief-to-playable.mjs",
     "test": "node tests/run-tests.mjs"
   },
   "dependencies": {},

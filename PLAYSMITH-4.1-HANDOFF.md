@@ -179,7 +179,7 @@ playsmith-4.1/
 4. 解包到临时目录，删 / 不装 `node_modules`，复跑 `npm test` 与 `npm run verify:workbench`。
 5. 用新包重建页面（页面内嵌 base64），再跑页面审计。
 
-当前包：1.94MB、490 个条目（含合流评审、交接单、验收原始记录、v9.0 手记、`references/scoring.md`；最终以 `BUILD-4.1.json` 为准）。
+当前包：2.93MB、559 个条目（含合流评审、交接单、验收原始记录、v9.0 手记、`references/scoring.md`；最终以 `BUILD-4.1.json` 为准）。
 
 ---
 

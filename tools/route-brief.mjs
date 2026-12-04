@@ -49,7 +49,7 @@ export function detectGenre(brief) {
   const s = String(brief);
   if (/塔防|防线|炮塔|减速塔|漏怪|tower\s*defen[cs]e/i.test(s)) return "tower-defense";
   if (/平台跳跃|跑酷|重力|落地判定|platformer|skyline/i.test(s)) return "platformer";
-  if (/弹幕地狱|环形弹幕|bullet\s*hell|orbit\s*bullet/i.test(s)) return "bullet-hell";
+  if (/弹幕地狱|弹幕生存|扇形弹幕|环形弹幕|弹幕\s*boss|bullet\s*hell|bullet-hell|orbit\s*bullet/i.test(s)) return "bullet-hell";
   if (/竞技场|割草|生存|一命|arena|roguelike|wave/i.test(s)) return "arena";
   return "unknown";
 }
@@ -78,11 +78,10 @@ if (contractRun.status !== 0) {
 
 const TEMPLATE_BY_GENRE = {
   "tower-defense": "towerline.html",
-  "bullet-hell": "orbit-bullet.html",
 };
 
 /** 有真运行时的品类：走 compile.mjs，不拿模板冒充生成。 */
-const COMPILED_GENRES = new Set(["arena", "platformer"]);
+const COMPILED_GENRES = new Set(["arena", "platformer", "bullet-hell"]);
 
 let status = "contract-only";
 let template = null;
@@ -92,18 +91,24 @@ let notes = [];
 
 if (COMPILED_GENRES.has(GENRE)) {
   status = "compiled-ready";
-  html = join(OUT, GENRE === "platformer" ? "parkour.html" : "game.html");
-  const specName = GENRE === "platformer" ? "parkour-spec.json" : "spec.json";
+  const htmlName = GENRE === "platformer" ? "parkour.html" : GENRE === "bullet-hell" ? "bh.html" : "game.html";
+  const specName = GENRE === "platformer" ? "parkour-spec.json" : GENRE === "bullet-hell" ? "bh-spec.json" : "spec.json";
+  html = join(OUT, htmlName);
   commands.push(
     `node tools/compile.mjs --brief ${JSON.stringify(BRIEF)} --out ${join(OUT, specName)} --html ${html}${has("verify") ? " --verify" : ""}`
   );
   notes.push(
     GENRE === "platformer"
       ? "platformer 走 parkour-runtime：同一份运行时既生成 HTML，也被 8 条跑酷闸门 import；不是 skyline 模板换皮。"
-      : "arena 走原有 compile.mjs；核心运行时与 10 项闸门不动。"
+      : GENRE === "bullet-hell"
+        ? "bullet-hell 走 bullet-hell-runtime：同一份运行时既生成 HTML，也被 gates-bh.mjs 与浏览器闸门 import；不是 orbit-bullet 模板换皮。"
+        : "arena 走原有 compile.mjs；核心运行时与 10 项闸门不动。"
   );
   if (GENRE === "platformer") {
     commands.push(`node skills/playsmith-3.0/scripts/gates-parkour.mjs --brief ${JSON.stringify(BRIEF)} --out ${join(OUT, "parkour-verdict.md")}`);
+  }
+  if (GENRE === "bullet-hell") {
+    commands.push(`node skills/playsmith-3.0/scripts/gates-bh.mjs --brief ${JSON.stringify(BRIEF)} --out ${join(OUT, "bh-verdict.md")}`);
   }
   // 跑酷 8 门里有两门（品类落地 / 加速带）默认 brief 要求加速带与无人机；
   // brief 没要加速带时，不拿一套不适用的闸门判它失败，只标 compiled。
@@ -125,6 +130,14 @@ if (COMPILED_GENRES.has(GENRE)) {
       notes.push(
         "brief 未要求加速带/跳板：跑酷 8 门里的 PK-01/PK-03 不适用，因此只标 compiled，不冒充 8/8。"
       );
+    } else if (r.status === 0 && GENRE === "bullet-hell") {
+      const gates = join(ROOT, "skills/playsmith-3.0/scripts/gates-bh.mjs");
+      const g = spawnSync(
+        process.execPath,
+        [gates, "--brief", BRIEF, "--out", join(OUT, "bh-verdict.md")],
+        { cwd: ROOT, stdio: "inherit" }
+      );
+      status = g.status === 0 ? "compiled-verified" : "bh-failed";
     }
   }
 } else if (TEMPLATE_BY_GENRE[GENRE]) {

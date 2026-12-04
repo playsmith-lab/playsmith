@@ -1,0 +1,36 @@
+{
+  "schema": "playsmith.brief-to-playable/1",
+  "generatedAt": "2026-12-04T11:02:55.609Z",
+  "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命",
+  "route": "tower-defense",
+  "file": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\02-circuit-siege-brief.html",
+  "bytes": 31636,
+  "seed": 42,
+  "gate": {
+    "pass": true,
+    "mode": "browser",
+    "state": {
+      "t": 128.42,
+      "tick": 7705,
+      "phase": "won",
+      "wave": 8,
+      "lives": 12,
+      "gold": 447,
+      "score": 11625,
+      "enemies": 0,
+      "towers": 10,
+      "kills": 156,
+      "speed": 3,
+      "hash": "EBC6208B",
+      "seed": 1
+    },
+    "checks": {
+      "finish": true,
+      "waves": true,
+      "alive": true,
+      "noErrors": true
+    },
+    "errors": [],
+    "screenshot": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\02-circuit-siege-brief.png"
+  }
+}

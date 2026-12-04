@@ -1,0 +1,65 @@
+{
+  "schema": "playsmith.package-unpack-check/1",
+  "generatedAt": "2026-12-04T21:26:00+08:00",
+  "package": {
+    "path": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\playsmith-4.1.skill",
+    "topLevelFolder": "playsmith-4.1/",
+    "entries": 559,
+    "bytes": "见包外 package-4.1-manifest.json（包内不自引用）",
+    "sha256": "见包外 package-4.1-manifest.json（包内不自引用）",
+    "excluded": [
+      "node_modules",
+      ".git",
+      "page/",
+      "dist/",
+      "playables/screenshots/",
+      "PNG > 100KB"
+    ],
+    "leakCheck": "0 entries matching node_modules/.git/page/dist/screenshots",
+    "hashReconcile": { "checked": 559, "diff": 0, "missing": 0, "extra": 0 }
+  },
+  "unpackDir": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\_unpack-4.1.1-final\\playsmith-4.1",
+  "note": "解包初始不含 node_modules；浏览器闸门所需 playwright-core 1.65.2 从仓库 node_modules 外部临时补入解包目录用于本次复跑；技能包本身不捆绑 node_modules，补入件不回写包内。",
+  "runs": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "elapsedMs": 20601,
+      "verdict": "22/22 组通过，跳过 0 组",
+      "nodeModules": "absent",
+      "log": "_unpack-4.1.1/logs/test-4.1.1.log"
+    },
+    {
+      "command": "npm run verify:workbench",
+      "exitCode": 0,
+      "elapsedMs": 8280,
+      "verdict": "17 PASS / 0 FAIL",
+      "nodeModules": "absent",
+      "log": "_unpack-4.1.1/logs/verify-workbench-4.1.1.log"
+    },
+    {
+      "command": "node skills/playsmith-3.0/scripts/gates-bh.mjs",
+      "exitCode": 0,
+      "elapsedMs": 264,
+      "verdict": "7 PASS / 0 FAIL",
+      "nodeModules": "absent",
+      "log": "_unpack-4.1.1/logs/gates-bh-4.1.1.log"
+    },
+    {
+      "command": "node playables/gates.mjs",
+      "exitCode": 0,
+      "elapsedMs": 19365,
+      "verdict": "4 PASS / 0 FAIL",
+      "nodeModules": "external playwright-core only",
+      "log": "_unpack-4.1.1/logs/playables-gates-4.1.1.log"
+    },
+    {
+      "command": "node playables/gate-04.mjs",
+      "exitCode": 0,
+      "elapsedMs": 9366,
+      "verdict": "10/10 ALL PASS",
+      "nodeModules": "external playwright-core only",
+      "log": "_unpack-4.1.1/logs/gate-04-4.1.1.log"
+    }
+  ]
+}

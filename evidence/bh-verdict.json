@@ -1,0 +1,135 @@
+{
+  "schema": "playsmith.bh-verdict/1",
+  "generatedAt": "2026-12-04T13:19:16.861Z",
+  "engine": "node:vm 纯逻辑运行时（无浏览器、无 DOM）",
+  "brief": "弹幕生存：45 秒内在霓虹竞技场躲满屏弹幕，自动开火清怪，第 28 秒 Boss 压场",
+  "specHash": "266b504d",
+  "spec": {
+    "genre": "bullet-hell",
+    "duration": 45,
+    "seed": 42,
+    "bossAt": 28,
+    "playerHp": 100
+  },
+  "seeds": [
+    11,
+    42,
+    77,
+    104,
+    135
+  ],
+  "runs": [
+    {
+      "seed": 11,
+      "phase": "won",
+      "time": 45.02,
+      "hp": 88,
+      "kills": 46,
+      "shots": 271,
+      "hits": 109,
+      "score": 16740,
+      "hash": "1081986a"
+    },
+    {
+      "seed": 42,
+      "phase": "won",
+      "time": 45.02,
+      "hp": 94,
+      "kills": 44,
+      "shots": 271,
+      "hits": 111,
+      "score": 21760,
+      "hash": "649f1b0a"
+    },
+    {
+      "seed": 77,
+      "phase": "won",
+      "time": 45.02,
+      "hp": 88,
+      "kills": 44,
+      "shots": 271,
+      "hits": 128,
+      "score": 13980,
+      "hash": "a3f23f1d"
+    },
+    {
+      "seed": 104,
+      "phase": "won",
+      "time": 45.02,
+      "hp": 98,
+      "kills": 46,
+      "shots": 271,
+      "hits": 109,
+      "score": 20520,
+      "hash": "3a13c6c0"
+    },
+    {
+      "seed": 135,
+      "phase": "won",
+      "time": 45.02,
+      "hp": 76,
+      "kills": 45,
+      "shots": 271,
+      "hits": 104,
+      "score": 19520,
+      "hash": "1f22c49c"
+    }
+  ],
+  "deterministic": {
+    "sameSeed": [
+      "649f1b0a",
+      "649f1b0a",
+      "649f1b0a"
+    ],
+    "sameSeedEqual": true,
+    "otherSeed": "3a13c6c0",
+    "differentSeedDiffers": true
+  },
+  "gates": [
+    {
+      "id": "BH-01",
+      "name": "品类落地（弹幕生存，不被压成跑酷/塔防/竞技场）",
+      "pass": true,
+      "detail": "genre=bullet-hell；时长 45s；Boss 血量 520；开火速率 0.15s；specHash=266b504d"
+    },
+    {
+      "id": "BH-02",
+      "name": "AI 存活满时长（5 种子全 win，HP > 0）",
+      "pass": true,
+      "detail": "seed 11: won t=45.02s hp=88；seed 42: won t=45.02s hp=94；seed 77: won t=45.02s hp=88；seed 104: won t=45.02s hp=98；seed 135: won t=45.02s hp=76"
+    },
+    {
+      "id": "BH-03",
+      "name": "击杀达标（每局 kills ≥ 30）",
+      "pass": true,
+      "detail": "击杀 46/44/44/46/45（阈值 30）；命中 109/111/128/109/104；子弹 271/271/271/271/271"
+    },
+    {
+      "id": "BH-04",
+      "name": "数值有限（坐标/血量/分数无 NaN、无 Infinity）",
+      "pass": true,
+      "detail": "seed 11: (125,114) hp=88 score=16740；seed 42: (1134,694) hp=94 score=21760；seed 77: (1254,201) hp=88 score=13980；seed 104: (1009,527) hp=98 score=20520；seed 135: (1086,694) hp=76 score=19520"
+    },
+    {
+      "id": "BH-05",
+      "name": "阶段变化（Boss 按时出场，压场阶段有弹幕）",
+      "pass": true,
+      "detail": "Boss 出场=true；Boss 时点 28s；压场阶段场上敌弹 14 发；终局 phase=won"
+    },
+    {
+      "id": "BH-06",
+      "name": "确定性（同种子三次同指纹 / 换种子换指纹）",
+      "pass": true,
+      "detail": "seed42 三次 649f1b0a/649f1b0a/649f1b0a；seed104 3a13c6c0"
+    },
+    {
+      "id": "BH-07",
+      "name": "单局时长合法（30–60s，目标约 45s）",
+      "pass": true,
+      "detail": "终局用时 45.02/45.02/45.02/45.02/45.02s（区间 [30, 60]）"
+    }
+  ],
+  "pass": 7,
+  "total": 7,
+  "allPass": true
+}

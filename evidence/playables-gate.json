@@ -1,0 +1,190 @@
+{
+  "schema": "playsmith.playables-gate/1",
+  "generatedAt": "2026-12-04T13:21:45.499Z",
+  "engine": "Chromium headless + SwiftShader",
+  "viewport": "1280x720",
+  "cases": [
+    {
+      "id": "platformer",
+      "title": "NEON RAIN RUN",
+      "runtime": "Canvas 2D",
+      "file": "playables/01-neon-rain-run.html",
+      "state": {
+        "t": 33.92,
+        "phase": "win",
+        "x": 11884,
+        "y": 417,
+        "hp": 100,
+        "coins": 14,
+        "score": 352,
+        "boosts": 4,
+        "impacts": 8,
+        "hash": "6e771141",
+        "seed": 42,
+        "status": "win",
+        "length": 12000
+      },
+      "determinism": {
+        "seed": 42,
+        "hashes": [
+          "6e771141",
+          "6e771141"
+        ],
+        "equal": true
+      },
+      "checks": {
+        "完成 30–60 秒单局": true,
+        "到达终点": true,
+        "无掉血/无卡死": true,
+        "hash 8 位存在（仅格式校验，不作复现证明）": true,
+        "无 console/page error": true,
+        "截图非空": true,
+        "同种子两次独立加载 hash 一致": true
+      },
+      "errors": [],
+      "secondPageErrors": [],
+      "screenshot": "playables\\screenshots\\platformer.png",
+      "pass": true
+    },
+    {
+      "id": "tower-defense",
+      "title": "CIRCUIT SIEGE",
+      "runtime": "Canvas 2D",
+      "file": "playables/02-circuit-siege.html",
+      "state": {
+        "t": 128.42,
+        "tick": 7705,
+        "phase": "won",
+        "wave": 8,
+        "lives": 12,
+        "gold": 447,
+        "score": 11625,
+        "enemies": 0,
+        "towers": 10,
+        "kills": 156,
+        "speed": 3,
+        "hash": "EBC6208B",
+        "seed": 1
+      },
+      "determinism": {
+        "seed": 1,
+        "hashes": [
+          "EBC6208B",
+          "EBC6208B"
+        ],
+        "equal": true
+      },
+      "checks": {
+        "8 波清空": true,
+        "生存": true,
+        "有塔/有击杀": true,
+        "30–60 秒自动演示": true,
+        "hash 8 位存在（仅格式校验，不作复现证明）": true,
+        "无 console/page error": true,
+        "截图非空": true,
+        "同种子两次独立加载 hash 一致": true
+      },
+      "errors": [],
+      "secondPageErrors": [],
+      "screenshot": "playables\\screenshots\\tower-defense.png",
+      "pass": true
+    },
+    {
+      "id": "3d-arena",
+      "title": "VOID ARENA 3D",
+      "runtime": "WebGL 1.0",
+      "file": "playables/03-void-arena.html",
+      "state": {
+        "phase": "won",
+        "time": 0,
+        "t": 45,
+        "hp": 88,
+        "score": 23090,
+        "kills": 39,
+        "shots": 190,
+        "hits": 127,
+        "enemies": 2,
+        "boss": true,
+        "x": -1.051,
+        "z": -6.109,
+        "hash": "6e511b2e",
+        "seed": 42,
+        "ticks": 2700
+      },
+      "determinism": {
+        "seed": 42,
+        "hashes": [
+          "6e511b2e",
+          "6e511b2e"
+        ],
+        "equal": true
+      },
+      "checks": {
+        "45 秒生存": true,
+        "有击杀/有命中": true,
+        "存活": true,
+        "无 NaN": true,
+        "hash 8 位存在（仅格式校验，不作复现证明）": true,
+        "无 console/page error": true,
+        "截图非空": true,
+        "同种子两次独立加载 hash 一致": true
+      },
+      "errors": [],
+      "secondPageErrors": [],
+      "screenshot": "playables\\screenshots\\3d-arena.png",
+      "pass": true
+    },
+    {
+      "id": "bullet-hell",
+      "title": "NEON BARRAGE",
+      "runtime": "Canvas 2D",
+      "file": "playables/04-bullet-hell.html",
+      "state": {
+        "phase": "won",
+        "t": 45.017,
+        "hp": 94,
+        "maxHp": 100,
+        "score": 21760,
+        "kills": 44,
+        "shots": 271,
+        "hits": 111,
+        "combo": 8,
+        "enemies": 10,
+        "ebullets": 14,
+        "x": 1133.72,
+        "y": 694,
+        "aim": -2.55,
+        "boss": true,
+        "seed": 42,
+        "hash": "649f1b0a",
+        "ticks": 2701
+      },
+      "determinism": {
+        "seed": 42,
+        "hashes": [
+          "649f1b0a",
+          "649f1b0a"
+        ],
+        "equal": true
+      },
+      "checks": {
+        "45s 生存完成（phase=won, t≥44.9）": true,
+        "击杀 ≥ 30": true,
+        "存活 HP > 0": true,
+        "坐标/血量/分数有限": true,
+        "hash 8 位存在（仅格式校验，不作复现证明）": true,
+        "无 console/page error": true,
+        "截图非空": true,
+        "同种子两次独立加载 hash 一致": true
+      },
+      "errors": [],
+      "secondPageErrors": [],
+      "screenshot": "playables\\screenshots\\bullet-hell.png",
+      "pass": true
+    }
+  ],
+  "pass": 4,
+  "total": 4,
+  "determinismAllEqual": true,
+  "reproducibilityNote": "每个成品用两个全新页面、同一 seed 各跑一次，两次 state.hash 完全一致才判 PASS（determinism.equal=true，hashes 写入结果 JSON）；hash 8 位存在性仅作格式校验，不作为可复现证明。3D 竞技场的刷怪 / 弹道 / 粒子 / 震屏随机量已全部走 mulberry32(seed) 派生 RNG，不再调用原生 Math.random 参与终态。"
+}

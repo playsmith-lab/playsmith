@@ -35,7 +35,8 @@ const cases = [
   ["路由 · arena → 编译路径", ["tests/route-case.mjs", "--brief", "一命弹幕竞技场，敌人会分裂，三十秒一局", "--genre", "arena", "--status", "compiled-ready"]],
   ["路由 · 平台跳跃 → 跑酷运行时", ["tests/route-case.mjs", "--brief", "平台跳跃：重力、落地判定、缺口、金币与终点", "--genre", "platformer", "--status", "compiled-ready"]],
   ["路由 · 塔防 → 模板 + 合同", ["tests/route-case.mjs", "--brief", "双线交叉塔防：4 波、减速与输出两种塔、漏怪扣命", "--genre", "tower-defense", "--status", "template-ready"]],
-  ["路由 · 弹幕 → 模板", ["tests/route-case.mjs", "--brief", "环形弹幕地狱，三阶段 Boss", "--genre", "bullet-hell", "--status", "template-ready"]],
+  ["路由 · 弹幕 → 编译链路", ["tests/route-case.mjs", "--brief", "环形弹幕地狱，三阶段 Boss", "--genre", "bullet-hell", "--status", "compiled-ready"]],
+  ["弹幕运行时离线测试", ["tests/test-bullet-hell.mjs"]],
   ["路由 · RPG → 只出合同", ["tests/route-case.mjs", "--brief", "做一个联机 RPG，带剧情分支", "--genre", "unknown", "--status", "contract-only"]],
 ];
 

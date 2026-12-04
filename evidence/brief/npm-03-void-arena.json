@@ -1,0 +1,39 @@
+{
+  "schema": "playsmith.brief-to-playable/1",
+  "generatedAt": "2026-12-04T13:10:48.751Z",
+  "brief": "做一个 3D 竞技场，45 秒生存，自动瞄准，有冲刺",
+  "route": "arena-3d",
+  "file": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-03-void-arena.html",
+  "bytes": 41206,
+  "seed": 42,
+  "gate": {
+    "pass": true,
+    "mode": "browser",
+    "state": {
+      "phase": "won",
+      "time": 0,
+      "t": 45,
+      "hp": 88,
+      "score": 23090,
+      "kills": 39,
+      "shots": 190,
+      "hits": 127,
+      "enemies": 2,
+      "boss": true,
+      "x": -1.051,
+      "z": -6.109,
+      "hash": "6e511b2e",
+      "seed": 42,
+      "ticks": 2700
+    },
+    "checks": {
+      "finish": true,
+      "duration": true,
+      "alive": true,
+      "finite": true,
+      "noErrors": true
+    },
+    "errors": [],
+    "screenshot": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-03-void-arena.png"
+  }
+}

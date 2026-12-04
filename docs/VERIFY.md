@@ -12,16 +12,19 @@
 | V4 | 塔防 4 闸门 | `node scripts/gates-td.mjs --template examples/templates/towerline.html`（同上） | 4 PASS | **通过**：`4 PASS / 0 FAIL / 0 SKIP`，TD-01…TD-04 全 PASS | `evidence/td-verdict.md`、`.json` |
 | V5 | 症状卡路由自检 | `python gaze.py --selftest`（`skills/gaze-2.0`） | 5 个故障样本命中预期卡 | **通过**：`自测结果：5/5 通过`（F-01→G-01、F-19→G-02、F-26→G-10、Godot 信号→G-03、贴图未解码→G-04） | 标准输出 |
 | V6 | 品类错配守卫 | `node scripts/gates.mjs --brief "做一个塔防，敌人沿路走"` | exit 2 并拒绝出具 PASS | **通过**：实跑 `[GATES] REJECT 品类错配：塔防 → 俯视角竞技场（没有路径网格与建造位）`，exit 2，报告默认落 `.verify/brief-gate.md`；换成竞技场 brief 则 exit 0 | 标准输出 / `.verify/brief-gate.md` |
-| V7 | 本地小模型在环实测 | `node tools/model-bench.mjs …` | 需要可用的 OpenAI 兼容端点 | **run（2026-12-03）**：qwen2.5-0.5b-instruct-q4_k_m（0.5B / q4_k_m，端点 `127.0.0.1:8082`），N=5：编译成功 **0/5**、闸门零 FAIL 0/0、平均修复 2.00 轮；历史 1.5B 两次真实运行见 `evidence/model-inloop-local-05b.json`、`-15b.json` | `skills/playsmith-3.0/evidence/model-bench-result.json` |
+| V7 | 本地小模型在环实测 | `node tools/bench-local.mjs …` | 需要可用的 OpenAI 兼容端点 | **run（2026-12-04）**：0.5B raw N=5 **0/5 FAIL**（解析 3/5）；0.5B constrained v2 **0/5**（解析 5/5，repair 5 次 0 救回）；1.5B v1 **0/5**、v2 **1/5**，均为对照负证据。明细 `evidence/model-inloop-local-05b-n5.json/.md`、`evidence/model-inloop-local-05b-constrained.json/.md`、`evidence/model-inloop-local-15b-constrained.json/.md`、`evidence/model-inloop-local-15b-v2.json/.md` | 同上 evidence 目录 |
 | V8 | 页面内联判据与脚本一致性 | 人工对照 | 逐条列出差异 | **部分一致**：阈值已在 `scripts/gates.mjs` 收紧；页面内联的 10 条判据文本尚未同步到收紧后的数值，差异清单见 `evidence/page-parity.md` | `evidence/page-parity.md` |
 | V9 | 成品规格 → 单文件 → 闸门 | `node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/game.html --verify`（仓库根） | exit 0，10 PASS，specHash `92938d38` | **通过**：`[GATES] 10 PASS / 0 FAIL / 0 SKIP`；HTML 463.2 KB；exit 0 | `dist/spec.json`、`dist/game.html`、`dist/.verify/verdict.md` |
 | V10 | brief 直译 → 难度标定 → 闸门 | `node tools/compile.mjs --brief "做一个一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟" --out dist/brief.json --html dist/brief.html --verify` | 标定后 10 PASS | **通过**：老手 29.7s → 112.5s（本轮实测 1 轮，ease=0.5，时长 60→210s；搜索路径不同可能 1–2 轮，不写死），27 局 10 PASS，specHash `9eeaabdb` | `dist/brief.json`、`dist/.verify/verdict.md` |
 | V11 | 探针 / 预算 / 无头冒烟 | `node tools/probe.mjs --expect entities>0`、`node tools/perf.mjs --budget 60fps --drawcalls 200`、`node examples/templates/headless-check.mjs` | 三条都 exit 0 | **通过**：探针 3 目标（6 / n/a / 60）；perf 峰值 26/200 drawcalls；headless 6/6 | 标准输出 |
+| V12 | 跑酷 8 门 | `npm run parkour` | 8 PASS | **通过**：8 PASS / 0 FAIL；老手 5/5 完赛 26.78–27.05s，推进 99%；seed42 两次 `44841eec`，seed104 `d6a1ea69` | `evidence/parkour-verdict.md` |
+| V13 | 弹幕 7 Node 门 + 10 浏览器深闸 | `node scripts/gates-bh.mjs`、`node playables/gate-04.mjs` | 7/7、10/10 | **通过**：seed42 三次 `649f1b0a`，seed104 `3a13c6c0`；终态 45.02s / 44 击杀 / 94 HP | `evidence/bh-verdict.md/.json`、`evidence/bh-gate.md/.json` |
+| V14 | 四个成品实跑闸门 | `npm run playables:check` | 4/4 + 冒烟 2/2 | **通过**：4 PASS / 0 FAIL；runtime-smoke three r187 / phaser 3.90.0 2/2 | `evidence/playables-gate.json`、`runtime-smoke/smoke.json` |
 
 ## 没被覆盖的部分（不许写成"已通过"）
 
-- **平台跳跃（`examples/templates/skyline-run.html`）**：只有行为探针 `behavior-probe.mjs` / 覆盖率 `behavior-coverage.mjs`，**没有专属闸门**。
-- **弹幕（`examples/templates/orbit-bullet.html`）**：同上，无专属闸门。
+- **塔防**：模板 + 合同 + 4 门；brief 数值由合同锁，参数化生成未接入，不是任意 brief 的生成器。
+- **模板探针**：`examples/templates/` 下的平台 / 弹幕模板仍只跑行为探针与状态覆盖；跑酷 / 弹幕成品走各自 compiled 运行时，与模板不是一回事。
 - **引擎级集成（Unity / UE / Godot 4 / Three、Phaser）**：本仓库不提供工程脚手架，只提供"规格 → 单文件 HTML"的链路。不要把它当成引擎插件。
 
 ## 复现建议

@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-04T13:14:49.459Z",
+  "cases": [
+    {
+      "id": "three",
+      "file": "runtime-smoke/three-smoke.html",
+      "smoke": {
+        "ok": true,
+        "engine": "three",
+        "version": "187",
+        "frames": 30
+      },
+      "errors": [],
+      "pass": true,
+      "screenshot": "runtime-smoke/three-smoke.png"
+    },
+    {
+      "id": "phaser",
+      "file": "runtime-smoke/phaser-smoke.html",
+      "smoke": {
+        "ok": true,
+        "engine": "phaser",
+        "version": "3.90.0",
+        "frames": 57,
+        "score": 1
+      },
+      "errors": [],
+      "pass": true,
+      "screenshot": "runtime-smoke/phaser-smoke.png"
+    }
+  ]
+}

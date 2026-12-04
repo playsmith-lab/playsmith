@@ -1,109 +1,120 @@
-# 复跑手册（PLAYSMITH 4.1）
+# 复现步骤（REPRODUCE）
 
-环境：Node 18+（本机 22.23.2）；Python 3.10+ 可选（只跑 GAZE 自检）；Playwright + Chromium 可选（只跑通用探针与 Studio 自检）。arena、跑酷、塔防、模板、WORKBENCH 的离线部分都不需要 npm 依赖。
+环境：Node 18+（本机 22.23.2）；Python 3.10+ 可选（只跑 GAZE 自检）；Playwright + Chromium 可选（只跑通用探针、成品闸门与 Studio 自检）。arena、跑酷、塔防、弹幕、模板、Workbench 的离线部分都不需要 npm 依赖。
 
-## 一条命令
+## 1. 全量验收
 
 ```bash
 npm run verify
 ```
 
-串跑 9 项：arena 27 局 + 10 闸门、可复现指纹、塔防 4 闸门、跑酷 8 闸门、三模板行为探针、状态覆盖、模型台自检、GAZE 自检、WORKBENCH 17 项。任一 FAIL 退 1；Python 缺失只记 SKIP。
+串跑 10 项：arena 27 局 + 10 闸门、可复现指纹、塔防 4 闸门、跑酷 8 闸门、三模板行为探针、状态覆盖、模型台自检、GAZE 自检、Workbench 17 项、弹幕 Node 闸门。任一 FAIL 退 1；Python 缺失只记 SKIP。
 
-## 分项命令
+## 2. 离线测试
 
 ```bash
-# 1. arena 27 局 + 10 项闸门
-npm run playtest
-
-# 2. 可复现：同参数两轮指纹一致 / 换 brief 指纹不同
-node skills/playsmith-3.0/scripts/runner.mjs --verify
-
-# 3. 塔防 4 项专属闸门
-npm run td
-
-# 4. 跑酷 8 项专属闸门
-npm run parkour
-
-# 5. 三模板行为探针（塔防 / 平台 / 弹幕）
-npm run probe
-
-# 6. 三模板状态覆盖
-npm run coverage
-
-# 7. 三模板 × 双种子 6 次无浏览器冒烟
-npm run headless
-
-# 8. 模型台离线自检（不算任何模型成绩）
-npm run bench
-
-# 9. WORKBENCH：合同 / NPC / GX10 / 闸门 / 卡片 / 路由 / 修复 / Studio
-npm run verify:workbench
-
-# 10. 21 组离线测试
 npm test
 ```
 
-## 路由一句 brief
+22 组：物理、arena 10 门 + 5 反向、TD 4 门、三模板探针 18/18、覆盖 3/3、双种子冒烟 6/6、Workbench 合同 / NPC / GX10 / 探针、跑酷 8 门、弹幕运行时离线测试、brief 三路由。
+
+## 3. Workbench
 
 ```bash
-node tools/route-brief.mjs --brief "双线交叉塔防：4 波、减速与输出两种塔、漏怪扣命" --out dist/route-td --run
-node tools/route-brief.mjs --brief "雨夜跑酷，收集光点，躲无人机，有加速带和落地冲击" --out dist/route-parkour --run
-node tools/route-brief.mjs --brief "平台跳跃：重力、落地判定、缺口、金币与终点" --out dist/route-plat
-node tools/route-brief.mjs --brief "做一个联机 RPG，带剧情分支" --out dist/route-rpg
+npm run verify:workbench
 ```
 
-预期：
+17 项：合同 5、NPC 6、GX10 4、探针 5 函数 live、有界修复 6 轮、Studio 自检。
 
-- 塔防 → `template-verified`，合同 + `towerline.html` + TD 4 PASS。
-- 跑酷（brief 含加速带）→ `compiled-verified`，`parkour.html` + 8 PASS。
-- 平台（brief 不含加速带）→ `compiled`，合同 + `parkour.html`；不套用 PK-01/PK-03，不冒充 8/8。
-- 未知 → `contract-only`，合同写 `adapter-required`，不映射成 arena。
-- arena → `compiled-ready`，命令指向 `tools/compile.mjs`。
+## 4. 跑酷 8 项专属闸门
 
-## 单文件游戏
+```bash
+npm run parkour
+```
+
+品类落地、完赛、加速带、落地冲击、关卡结构、确定性、未实现品类拒绝、可达范围。
+
+## 5. 三模板行为探针（塔防 / 平台 / 弹幕模板）
+
+```bash
+node examples/templates/headless-check.mjs
+```
+
+三模板 × 双种子 6/6。注意：模板探针只跑域指标与状态覆盖，不证明模板等于生成物；弹幕成品走 `bullet-hell-runtime`，不走 `orbit-bullet.html` 模板。
+
+## 6. 三模板状态覆盖
+
+```bash
+node tools/behavior-coverage.mjs --dir examples/templates
+```
+
+## 7. 三模板 × 双种子 6 次无浏览器冒烟
+
+```bash
+node tools/route-brief.mjs --selftest
+```
+
+## 8. 模型实测台离线自检（不算模型成绩）
+
+```bash
+node tools/bench-local.mjs --selftest
+```
+
+## 9. GAZE 症状卡路由自检
+
+```bash
+node tools/gaze-cards.mjs --selftest
+```
+
+## 10. 22 组离线测试
+
+见第 2 节。
+
+## 11. 四个成品与冒烟
+
+```bash
+npm run playables:check
+```
+
+四个成品硬闸门 + Three/Phaser 运行时冒烟（需 playwright-core + Chrome）。
+
+预期：playables **4/4 PASS**（`evidence/playables-gate.json`）；runtime-smoke **2/2 PASS**（`runtime-smoke/smoke.json`）。冒烟只证明库能打进单文件跑起来，不是完整游戏。
+
+## 12. 编译链路
+
+### arena
 
 ```bash
 node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/game.html --verify
-node tools/compile.mjs --brief "一命弹幕竞技场，敌人会分裂，三十秒一局" --out dist/spec.json --html dist/game.html --verify
 ```
 
-`--brief` 路径会先做难度标定：只动数值，把老手平均存活推进 90–200s 带内；`--no-tune` 可关闭。塔防 / 弹幕 brief 走 `route-brief.mjs`，不要拿 arena 编译器的 exit 2 当成塔防验收。平台 / 跑酷 brief 由 `compile.mjs` 路由到 `parkour-runtime`，不走 `skyline-run.html` 模板。
-
-## WORKBENCH 单跑
+### 跑酷
 
 ```bash
-node skills/playsmith-workbench/scripts/game-contract.mjs --brief "三人小队守一波波怪" --engine three --out dist/contract.md
-node skills/playsmith-workbench/scripts/npc-sim.mjs --spec skills/playsmith-workbench/fixtures/npc-spec.json --seconds 60 --out dist/npc.json
-node skills/playsmith-workbench/scripts/gx10-budget.mjs --all
-node skills/playsmith-workbench/scripts/gate.mjs --report skills/playsmith-workbench/evidence/probe-report.json
-node skills/playsmith-workbench/scripts/cards.mjs "telegraph"
+node tools/compile.mjs --genre platformer --brief "做一个横版跑酷，三条路线，收集光点，避开无人机" --out dist/parkour.spec.json --html dist/parkour.html
 ```
 
-通用探针需要 `playwright-core` + Chromium：
+### 弹幕生存
 
 ```bash
-npm i -D playwright-core
-npx playwright-core install chromium
-node skills/playsmith-workbench/scripts/probe.mjs --html path/to/game.html --out evidence/probe-report.json
+node tools/compile.mjs --genre bullet-hell --brief "弹幕生存：45 秒内在霓虹竞技场躲满屏弹幕，自动开火清怪，第 28 秒 Boss 压场" --out dist/bh.spec.json --html dist/bh.html --verify
 ```
 
-## Creator Console 自检
+### brief 路由
+
+`--brief` 路径先做难度标定（只动数值）；`--no-tune` 可关闭。塔防 brief 走 `route-brief.mjs`，不要拿 arena 编译器的 exit 2 当成塔防验收。平台 / 跑酷与弹幕 brief 由 `compile.mjs` 路由到对应运行时，不走 `skyline-run.html` / `orbit-bullet.html` 模板。
+
+## 13. 一条命令出成品
 
 ```bash
-npm run studio
-# 浏览器打开 http://127.0.0.1:4173/workbench/studio.html?selftest=1
-
-# 或者直接用真浏览器跑（需要 playwright-core + Chrome/Edge）
-npm run studio:selftest
+node tools/brief-to-playable.mjs --brief "做一个三条路线的塔防，5 波，两种塔，漏怪扣命" --out dist/my-td.html
 ```
 
-预期：页面标题变成 `SELFTEST PASS`，输出 5 条：contract/arena、contract/adapter、budget/32b、cards/32、probe/demo。
+回执 JSON 含 `route`、`bytes`、`gate`、`checks`、`errors`、`screenshot`。
 
-## 不算通过的项
+## 边界
 
-- 没有物理 GX10：所有显存 / decode 数字都是预检，不是实机 benchmark。
-- 没有本地 27B 复跑：模型在环证据是 hosted 端点；本地 0.5B 的 0/5 失败照实保留。
-- 没有真人好玩度：闸门只证明“不至于没法玩”，不证明“好玩”。
-- 塔防 / 弹幕是模板，不是任意 brief 的生成器；平台 / 跑酷是横版运行时，不是全平台品类。
-- 跑酷只有横版：攀爬、钩爪、重力反转仍走同一套跳跃逻辑。
+- 塔防是模板，不是任意 brief 的生成器；跑酷是横版运行时，不是全平台品类；弹幕是第三条 compiled 运行时。
+- 未知品类只出合同，`adapter-required`，不映射成 arena 充数。
+- 0.5B 在环 0/5；constrained / 1.5B 只作方法论证据。
+- CI workflow 未 push、未在远端执行。

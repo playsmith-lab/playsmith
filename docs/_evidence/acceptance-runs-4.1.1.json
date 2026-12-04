@@ -1,0 +1,68 @@
+{
+  "schema": "playsmith.acceptance-runs/4.1.1",
+  "generatedAt": "2026-12-04T21:26:00+08:00",
+  "environment": {
+    "os": "Windows",
+    "node": "v22.23.2",
+    "npm": "10.9.8",
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "playwrightCore": "1.65.2 from repo node_modules (not bundled in skill package)",
+    "repo": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1"
+  },
+  "repoRuns": [
+    { "id": "verify", "command": "npm run verify", "exitCode": 0, "elapsedMs": 99632, "verdict": "10 PASS / 0 FAIL / 0 SKIP", "log": "docs/_evidence/verify-final-4.1.1.log" },
+    { "id": "test", "command": "npm test", "exitCode": 0, "elapsedMs": 20720, "verdict": "22/22 组通过，跳过 0 组", "log": "docs/_evidence/test-final-4.1.1.log" },
+    { "id": "verify-workbench", "command": "npm run verify:workbench", "exitCode": 0, "elapsedMs": 8488, "verdict": "17 PASS / 0 FAIL", "log": "docs/_evidence/verify-workbench-final-4.1.1.log" },
+    { "id": "parkour", "command": "npm run parkour", "exitCode": 0, "elapsedMs": 881, "verdict": "8 PASS / 0 FAIL", "log": "docs/_evidence/parkour-final-4.1.1.log" },
+    { "id": "playables-check", "command": "npm run playables:check", "exitCode": 0, "elapsedMs": 36178, "verdict": "playables 4/4；gate-04 10/10；runtime-smoke 2/2（three 30 帧 / phaser 57 帧）", "log": "docs/_evidence/playables-check-final-4.1.1.log" },
+    { "id": "release-check", "command": "npm run release:check", "exitCode": 0, "elapsedMs": 1050, "verdict": "23 项 OK，本地预检通过", "log": "docs/_evidence/release-check-final-4.1.1.log" },
+    { "id": "gates", "command": "node playables/gates.mjs", "exitCode": 0, "elapsedMs": 19827, "verdict": "4 PASS / 0 FAIL", "log": "docs/_evidence/playables-gates-final-4.1.1.log" },
+    { "id": "gate-04", "command": "node playables/gate-04.mjs", "exitCode": 0, "elapsedMs": 8544, "verdict": "10/10 ALL PASS；sameSeed 649f1b0a ×3；otherSeed 3a13c6c0", "log": "docs/_evidence/gate-04-final-4.1.1.log" },
+    { "id": "gates-bh", "command": "node skills/playsmith-3.0/scripts/gates-bh.mjs", "exitCode": 0, "elapsedMs": 256, "verdict": "7 PASS / 0 FAIL", "log": "docs/_evidence/gates-bh-final-4.1.1.log" },
+    { "id": "smoke-runtime", "command": "npm run smoke:runtime", "exitCode": 0, "elapsedMs": 8387, "verdict": "three r187 ok 30 帧；phaser 3.90.0 ok 60 帧 score=1", "log": "docs/_evidence/smoke-runtime-final-4.1.1.log" }
+  ],
+  "briefRoutes": [
+    {
+      "route": "tower-defense", "gate": true, "mode": "browser", "exitCode": 0, "elapsedMs": 4710,
+      "receipt": "evidence/brief/npm-02-circuit-siege.json",
+      "state": { "phase": "won", "wave": 8, "lives": 12, "kills": 156, "towers": 10, "t": 128.42, "hash": "EBC6208B" },
+      "checks": { "finish": true, "waves": true, "alive": true, "noErrors": true },
+      "log": "docs/_evidence/brief-td-npm-final-4.1.1.log"
+    },
+    {
+      "route": "platformer", "gate": true, "mode": "browser", "exitCode": 0, "elapsedMs": 5221,
+      "receipt": "evidence/brief/npm-01-neon-rain-run.json",
+      "state": { "status": "win", "t": 33.92, "hp": 100, "coins": 14, "boosts": 4, "impacts": 8, "hash": "6e771141" },
+      "checks": { "finish": true, "duration": true, "alive": true, "noErrors": true },
+      "log": "docs/_evidence/brief-platformer-npm-final-4.1.1.log"
+    },
+    {
+      "route": "arena-3d", "gate": true, "mode": "browser", "exitCode": 0, "elapsedMs": 7190,
+      "receipt": "evidence/brief/npm-03-void-arena.json",
+      "state": { "phase": "won", "t": 45, "hp": 88, "kills": 39, "hits": 127, "shots": 190, "hash": "6e511b2e" },
+      "checks": { "finish": true, "duration": true, "alive": true, "finite": true, "noErrors": true },
+      "log": "docs/_evidence/brief-arena-npm-final-4.1.1.log"
+    }
+  ],
+  "package": {
+    "path": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\playsmith-4.1.skill",
+    "format": "ZIP, top-level folder playsmith-4.1/",
+    "entries": 559,
+    "bytes": "见包外 package-4.1-manifest.json（包内不自引用）",
+    "sha256": "见包外 package-4.1-manifest.json（包内不自引用）",
+    "excluded": ["node_modules", ".git", "page/", "dist/", "playables/screenshots/", "PNG > 100KB"],
+    "leakCheck": "0 entries matching node_modules/.git/page/dist/screenshots",
+    "hashReconcile": { "checked": 559, "diff": 0, "missing": 0, "extra": 0 }
+  },
+  "unpackCheck": {
+    "unpackDir": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\_unpack-4.1.1\\playsmith-4.1",
+    "note": "解包初始无 node_modules；浏览器闸门所需 playwright-core 1.65.2 从仓库 node_modules 外部临时补入；技能包本身不捆绑 node_modules。",
+    "runs": [
+      { "command": "npm test", "exitCode": 0, "elapsedMs": 20601, "verdict": "22/22 组通过，跳过 0 组", "nodeModules": "absent", "log": "_unpack-4.1.1/logs/test-4.1.1.log" },
+      { "command": "npm run verify:workbench", "exitCode": 0, "elapsedMs": 8280, "verdict": "17 PASS / 0 FAIL", "nodeModules": "absent", "log": "_unpack-4.1.1/logs/verify-workbench-4.1.1.log" },
+      { "command": "node skills/playsmith-3.0/scripts/gates-bh.mjs", "exitCode": 0, "elapsedMs": 264, "verdict": "7 PASS / 0 FAIL", "nodeModules": "absent", "log": "_unpack-4.1.1/logs/gates-bh-4.1.1.log" },
+      { "command": "node playables/gates.mjs", "exitCode": 0, "elapsedMs": 19365, "verdict": "4 PASS / 0 FAIL", "nodeModules": "external playwright-core only", "log": "_unpack-4.1.1/logs/playables-gates-4.1.1.log" },
+      { "command": "node playables/gate-04.mjs", "exitCode": 0, "elapsedMs": 9366, "verdict": "10/10 ALL PASS", "nodeModules": "external playwright-core only", "log": "_unpack-4.1.1/logs/gate-04-4.1.1.log" }
+    ]
+  }
+}

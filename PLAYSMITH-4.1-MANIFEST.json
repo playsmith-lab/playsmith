@@ -1,0 +1,128 @@
+{
+  "schema": "playsmith.package-manifest/1",
+  "generatedAt": "2026-12-04T21:59:54+08:00",
+  "package": {
+    "path": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\playsmith-4.1.skill",
+    "format": "ZIP, top-level folder playsmith-4.1/",
+    "entries": 559,
+    "bytes": 2930598,
+    "sha256": "C1E72B3256ACE4D8BF5E7DBCA0A781CF9785E59AABC0F75EB34C4C10F27FDC4D",
+    "excluded": [
+      "node_modules",
+      ".git",
+      "page/",
+      "dist/",
+      "playables/screenshots/",
+      "PNG > 100KB"
+    ],
+    "leakCheck": "0 entries matching node_modules/.git/page/dist/screenshots",
+    "hashReconcile": {
+      "checked": 559,
+      "diff": 0,
+      "missing": 0,
+      "extra": 0,
+      "note": "包内文件与仓库候选集逐文件 SHA256 一致（559/559，0 差异）；最终字节数/SHA256 仅记于本包外 manifest 一处，包内不自引用"
+    }
+  },
+  "unpackCheck": {
+    "unpackDir": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\_unpack-4.1.1-final\\playsmith-4.1",
+    "note": "解包初始不含 node_modules；playwright-core 1.65.2 从仓库 node_modules 外部临时补入解包目录用于浏览器闸门；技能包本身不捆绑 node_modules，补入件不回写包内。最终包与上次解包包仅文档/元数据差异，代码/HTML/JS 全部相同，解包复跑结果复用。",
+    "runs": [
+      {
+        "command": "npm test",
+        "exitCode": 0,
+        "elapsedMs": 20969,
+        "verdict": "22/22 组通过，跳过 0 组",
+        "nodeModules": "absent",
+        "log": "_unpack-4.1.1/logs/test-4.1.1.log"
+      },
+      {
+        "command": "npm run verify:workbench",
+        "exitCode": 0,
+        "elapsedMs": 8486,
+        "verdict": "17 PASS / 0 FAIL",
+        "nodeModules": "absent",
+        "log": "_unpack-4.1.1/logs/verify-workbench-4.1.1.log"
+      },
+      {
+        "command": "node skills/playsmith-3.0/scripts/gates-bh.mjs",
+        "exitCode": 0,
+        "elapsedMs": 254,
+        "verdict": "7 PASS / 0 FAIL",
+        "nodeModules": "absent",
+        "log": "_unpack-4.1.1/logs/gates-bh-4.1.1.log"
+      },
+      {
+        "command": "node playables/gates.mjs",
+        "exitCode": 0,
+        "elapsedMs": 20607,
+        "verdict": "4 PASS / 0 FAIL",
+        "nodeModules": "external playwright-core only",
+        "log": "_unpack-4.1.1/logs/playables-gates-4.1.1.log"
+      },
+      {
+        "command": "node playables/gate-04.mjs",
+        "exitCode": 0,
+        "elapsedMs": 9159,
+        "verdict": "10/10 ALL PASS",
+        "nodeModules": "external playwright-core only",
+        "log": "_unpack-4.1.1/logs/gate-04-4.1.1.log"
+      }
+    ]
+  },
+  "repoAcceptance": {
+    "verify": {
+      "exitCode": 0,
+      "elapsedMs": 99632,
+      "verdict": "10 PASS / 0 FAIL / 0 SKIP"
+    },
+    "test": {
+      "exitCode": 0,
+      "elapsedMs": 20720,
+      "verdict": "22/22 组通过，跳过 0 组"
+    },
+    "verify:workbench": {
+      "exitCode": 0,
+      "elapsedMs": 8488,
+      "verdict": "17 PASS / 0 FAIL"
+    },
+    "parkour": {
+      "exitCode": 0,
+      "elapsedMs": 881,
+      "verdict": "8 PASS / 0 FAIL"
+    },
+    "playables:check": {
+      "exitCode": 0,
+      "elapsedMs": 36178,
+      "verdict": "playables 4/4；gate-04 10/10；smoke 2/2"
+    },
+    "release:check": {
+      "exitCode": 0,
+      "elapsedMs": 1050,
+      "verdict": "23 项 OK，本地预检通过"
+    },
+    "briefRoutes": [
+      {
+        "route": "tower-defense",
+        "gate": true,
+        "mode": "browser",
+        "elapsedMs": 4710,
+        "receipt": "evidence/brief/npm-02-circuit-siege.json"
+      },
+      {
+        "route": "platformer",
+        "gate": true,
+        "mode": "browser",
+        "elapsedMs": 5221,
+        "receipt": "evidence/brief/npm-01-neon-rain-run.json"
+      },
+      {
+        "route": "arena-3d",
+        "gate": true,
+        "mode": "browser",
+        "elapsedMs": 7190,
+        "receipt": "evidence/brief/npm-03-void-arena.json"
+      }
+    ]
+  }
+}

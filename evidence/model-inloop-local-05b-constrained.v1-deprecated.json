@@ -1,0 +1,1003 @@
+{
+  "schema": "playsmith.model-loop.local-05b-constrained/1",
+  "generatedAt": "2026-12-04T12:10:28.277Z",
+  "arm": "constrained",
+  "grammar": "json-schema",
+  "repairRetries": 1,
+  "model": {
+    "name": "Qwen2.5-0.5B-Instruct",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "bytes": 491400032,
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "quant": "Q4_K_M",
+    "runtime": "node-llama-cpp 3.14.2",
+    "device": "local CPU",
+    "contextSize": 2048
+  },
+  "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+  "n": 5,
+  "seeds": [
+    11,
+    42,
+    77,
+    104,
+    135
+  ],
+  "sampling": {
+    "temperature": 0.4,
+    "topK": 40,
+    "topP": 0.9,
+    "maxTokens": 520
+  },
+  "grammarSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 12,
+        "maxLength": 36
+      },
+      "genre": {
+        "enum": [
+          "tower-defense",
+          "action-arena",
+          "shooter",
+          "platformer",
+          "survival"
+        ]
+      },
+      "loop": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 90
+        }
+      },
+      "verbs": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 5,
+        "items": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 12
+        }
+      },
+      "metrics": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "why": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "nonGoals": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "string"
+        }
+      },
+      "firstMinute": {
+        "type": "string",
+        "minLength": 90,
+        "maxLength": 240
+      }
+    }
+  },
+  "passed": 0,
+  "verdict": "FAIL",
+  "taxonomy": {
+    "genre_mismatch": 2,
+    "title_invalid": 2,
+    "loop_step_invalid": 4,
+    "verb_invalid": 5,
+    "first_minute_invalid": 4,
+    "metric_invalid": 4,
+    "json_parse_error": 1
+  },
+  "repairTriggeredCount": 5,
+  "repairRecovered": 0,
+  "totalMs": 531906,
+  "results": [
+    {
+      "seed": 11,
+      "status": "ok",
+      "ms": 94871,
+      "raw": "{\n    \"title\": \"塔防123-30-60-60\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 6\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\"\n    ],\n    \"verbs\": [\n        \"play\",\n        \"This game is\",\n        \"This game is\",\n        \"This game is\",\n        \"This game is\"\n    ],\n    \"metrics\": [\n        {\"name\": \"3-4 levels\", \"target\": \"3 types of towers\", \"why\": \"3 levels\"},\n        {\"name\": \"60 levels\", \"target\": \"60 types of towers\", \"why\": \"60 levels\"},\n        {\"name\": \"60 types of towers\", \"target\": \"60 types of towers\", \"why\": \"60 types of towers\"},\n        {\"name\": \"60 types of towers\", \"target\": \"60 types of towers\", \"why\": \"60 types of towers\"}\n    ],\n    \"nonGoals\": [\n        \"play\",\n        \"play\",\n        \"This game is\",\n        \"This game is\"\n    ],\n    \"firstMinute\": \"This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 60 levels\"\n}",
+      "parsed": {
+        "title": "塔防123-30-60-60",
+        "genre": "action-arena",
+        "loop": [
+          "This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 6",
+          "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60",
+          "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60",
+          "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60"
+        ],
+        "verbs": [
+          "play",
+          "This game is",
+          "This game is",
+          "This game is",
+          "This game is"
+        ],
+        "metrics": [
+          {
+            "name": "3-4 levels",
+            "target": "3 types of towers",
+            "why": "3 levels"
+          },
+          {
+            "name": "60 levels",
+            "target": "60 types of towers",
+            "why": "60 levels"
+          },
+          {
+            "name": "60 types of towers",
+            "target": "60 types of towers",
+            "why": "60 types of towers"
+          },
+          {
+            "name": "60 types of towers",
+            "target": "60 types of towers",
+            "why": "60 types of towers"
+          }
+        ],
+        "nonGoals": [
+          "play",
+          "play",
+          "This game is",
+          "This game is"
+        ],
+        "firstMinute": "This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 60 levels"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"action-arena\""
+        },
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防123-30-60-60\""
+        },
+        {
+          "code": "loop_step_invalid",
+          "msg": "loop[0]"
+        },
+        {
+          "code": "loop_step_invalid",
+          "msg": "loop[1]"
+        },
+        {
+          "code": "loop_step_invalid",
+          "msg": "loop[2]"
+        },
+        {
+          "code": "loop_step_invalid",
+          "msg": "loop[3]"
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[0]=\"play\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[1]=\"This game is\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[2]=\"This game is\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[3]=\"This game is\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[4]=\"This game is\""
+        },
+        {
+          "code": "first_minute_invalid",
+          "msg": "firstMinute chars=98"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 52261,
+          "raw": "{\n    \"title\": \"塔防123-30-60-60\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 6\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\"\n    ],\n    \"verbs\": [\n        \"play\",\n        \"This game is\",\n        \"This game is\",\n        \"This game is\",\n        \"This game is\"],\n    \"metrics\": [\n        {\"name\": \"3-4 levels\", \"target\": \"3 types of towers\", \"why\": \"3 levels\"},\n        {\"name\": \"60 levels\", \"target\": \"60 types of towers\", \"why\": \"60 levels\"},\n        {\"name\": \"60 types of towers\", \"target\": \"60 types of towers\", \"why\": \"60 types of towers\"},\n        {\"name\": \"60 types of towers\", \"target\": \"60 types of towers\", \"why\": \"60 types of towers\"}\n    ],\n    \"nonGoals\": [\n        \"play\",\n        \"play\",\n        \"This game is\",\n        \"This game is\"],\n    \"firstMinute\": \"This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 60 levels\"\n}",
+          "parsed": {
+            "title": "塔防123-30-60-60",
+            "genre": "action-arena",
+            "loop": [
+              "This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 6",
+              "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60",
+              "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60",
+              "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60"
+            ],
+            "verbs": [
+              "play",
+              "This game is",
+              "This game is",
+              "This game is",
+              "This game is"
+            ],
+            "metrics": [
+              {
+                "name": "3-4 levels",
+                "target": "3 types of towers",
+                "why": "3 levels"
+              },
+              {
+                "name": "60 levels",
+                "target": "60 types of towers",
+                "why": "60 levels"
+              },
+              {
+                "name": "60 types of towers",
+                "target": "60 types of towers",
+                "why": "60 types of towers"
+              },
+              {
+                "name": "60 types of towers",
+                "target": "60 types of towers",
+                "why": "60 types of towers"
+              }
+            ],
+            "nonGoals": [
+              "play",
+              "play",
+              "This game is",
+              "This game is"
+            ],
+            "firstMinute": "This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 60 levels"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防123-30-60-60\""
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[0]"
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[1]"
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[2]"
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[3]"
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[0]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"This game is\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"This game is\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[3]=\"This game is\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[4]=\"This game is\""
+            },
+            {
+              "code": "first_minute_invalid",
+              "msg": "firstMinute chars=98"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 42611,
+          "raw": "{\n    \"title\": \"塔防123-30-60-60\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 6\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\",\n        \"This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60\"\n    ],\n    \"verbs\": [\n        \"play\",\n        \"This game is\",\n        \"This game is\",\n        \"This game is\",\n        \"This game is\"\n    ],\n    \"metrics\": [\n        {\"name\": \"3-4 levels\", \"target\": \"3 types of towers\", \"why\": \"3 levels\"},\n        {\"name\": \"60 levels\", \"target\": \"60 types of towers\", \"why\": \"60 levels\"},\n        {\"name\": \"60 types of towers\", \"target\": \"60 types of towers\", \"why\": \"60 types of towers\"},\n        {\"name\": \"60 types of towers\", \"target\": \"60 types of towers\", \"why\": \"60 types of towers\"}\n    ],\n    \"nonGoals\": [\n        \"play\",\n        \"play\",\n        \"This game is\",\n        \"This game is\"\n    ],\n    \"firstMinute\": \"This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 60 levels\"\n}",
+          "parsed": {
+            "title": "塔防123-30-60-60",
+            "genre": "action-arena",
+            "loop": [
+              "This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 6",
+              "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60",
+              "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60",
+              "This game is a survival game with 3 types of towers, 60 levels with 60 levels, and 60"
+            ],
+            "verbs": [
+              "play",
+              "This game is",
+              "This game is",
+              "This game is",
+              "This game is"
+            ],
+            "metrics": [
+              {
+                "name": "3-4 levels",
+                "target": "3 types of towers",
+                "why": "3 levels"
+              },
+              {
+                "name": "60 levels",
+                "target": "60 types of towers",
+                "why": "60 levels"
+              },
+              {
+                "name": "60 types of towers",
+                "target": "60 types of towers",
+                "why": "60 types of towers"
+              },
+              {
+                "name": "60 types of towers",
+                "target": "60 types of towers",
+                "why": "60 types of towers"
+              }
+            ],
+            "nonGoals": [
+              "play",
+              "play",
+              "This game is",
+              "This game is"
+            ],
+            "firstMinute": "This game is a 3D action-adventure with 12 levels, 3 types of towers, and 60 levels with 60 levels"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防123-30-60-60\""
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[0]"
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[1]"
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[2]"
+            },
+            {
+              "code": "loop_step_invalid",
+              "msg": "loop[3]"
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[0]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"This game is\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"This game is\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[3]=\"This game is\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[4]=\"This game is\""
+            },
+            {
+              "code": "first_minute_invalid",
+              "msg": "firstMinute chars=98"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "status": "ok",
+      "ms": 103279,
+      "raw": "{\n    \"title\": \"塔防3-5波战斗3分钟单局\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [ \"走走走\", \"走走走\", \"走走走\" ],\n    \"verbs\": [ \"走走走\", \"走走走\", \"走走走\" ],\n    \"metrics\": [ { \"name\": \"塔防\", \"target\": \"3波\", \"why\": \"3波战斗\" }, { \"name\": \"走走走\", \"target\": \"3分钟\", \"why\": \"3分钟单局\" }, { \"name\": \"走走走\", \"target\": \"3分钟\", \"why\": \"3分钟单局\" } ],\n    \"nonGoals\": [ \"走走走\", \"走走走\" ],\n    \"firstMinute\": \"3分钟单局走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走\"\n}",
+      "parsed": {
+        "title": "塔防3-5波战斗3分钟单局",
+        "genre": "tower-defense",
+        "loop": [
+          "走走走",
+          "走走走",
+          "走走走"
+        ],
+        "verbs": [
+          "走走走",
+          "走走走",
+          "走走走"
+        ],
+        "metrics": [
+          {
+            "name": "塔防",
+            "target": "3波",
+            "why": "3波战斗"
+          },
+          {
+            "name": "走走走",
+            "target": "3分钟",
+            "why": "3分钟单局"
+          },
+          {
+            "name": "走走走",
+            "target": "3分钟",
+            "why": "3分钟单局"
+          }
+        ],
+        "nonGoals": [
+          "走走走",
+          "走走走"
+        ],
+        "firstMinute": "3分钟单局走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走"
+      },
+      "errors": [
+        {
+          "code": "first_minute_invalid",
+          "msg": "firstMinute chars=240"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 53343,
+          "raw": "{\n    \"title\": \"塔防3-5波战斗3分钟单局\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [ \"走走走\", \"走走走\", \"走走走\" ],\n    \"verbs\": [ \"走走走\", \"走走走\", \"走走走\" ],\n    \"metrics\": [ { \"name\": \"塔防\", \"target\": \"3波\", \"why\": \"3波战斗\" }, { \"name\": \"走走走\", \"target\": \"3分钟\", \"why\": \"3分钟单局\" }, { \"name\": \"走走走\", \"target\": \"3分钟\", \"why\": \"3分钟单局\" } ],\n    \"nonGoals\": [ \"走走走\", \"走走走\" ],\n    \"firstMinute\": \"3分钟单局走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走\"\n}",
+          "parsed": {
+            "title": "塔防3-5波战斗3分钟单局",
+            "genre": "tower-defense",
+            "loop": [
+              "走走走",
+              "走走走",
+              "走走走"
+            ],
+            "verbs": [
+              "走走走",
+              "走走走",
+              "走走走"
+            ],
+            "metrics": [
+              {
+                "name": "塔防",
+                "target": "3波",
+                "why": "3波战斗"
+              },
+              {
+                "name": "走走走",
+                "target": "3分钟",
+                "why": "3分钟单局"
+              },
+              {
+                "name": "走走走",
+                "target": "3分钟",
+                "why": "3分钟单局"
+              }
+            ],
+            "nonGoals": [
+              "走走走",
+              "走走走"
+            ],
+            "firstMinute": "3分钟单局走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走"
+          },
+          "errors": [
+            {
+              "code": "first_minute_invalid",
+              "msg": "firstMinute chars=240"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 49936,
+          "raw": "{\n    \"title\": \"塔防3-5波战斗3分钟单局\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [ \"走走走\", \"走走走\", \"走走走\" ],\n    \"verbs\": [ \"走走走\", \"走走走\", \"走走走\" ],\n    \"metrics\": [ { \"name\": \"塔防\", \"target\": \"3波\", \"why\": \"3波战斗\" }, { \"name\": \"走走走\", \"target\": \"3分钟\", \"why\": \"3分钟单局\" }, { \"name\": \"走走走\", \"target\": \"3分钟\", \"why\": \"3分钟单局\" } ],\n    \"nonGoals\": [ \"走走走\", \"走走走\" ],\n    \"firstMinute\": \"3分钟单局走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走\"\n}",
+          "parsed": {
+            "title": "塔防3-5波战斗3分钟单局",
+            "genre": "tower-defense",
+            "loop": [
+              "走走走",
+              "走走走",
+              "走走走"
+            ],
+            "verbs": [
+              "走走走",
+              "走走走",
+              "走走走"
+            ],
+            "metrics": [
+              {
+                "name": "塔防",
+                "target": "3波",
+                "why": "3波战斗"
+              },
+              {
+                "name": "走走走",
+                "target": "3分钟",
+                "why": "3分钟单局"
+              },
+              {
+                "name": "走走走",
+                "target": "3分钟",
+                "why": "3分钟单局"
+              }
+            ],
+            "nonGoals": [
+              "走走走",
+              "走走走"
+            ],
+            "firstMinute": "3分钟单局走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走走"
+          },
+          "errors": [
+            {
+              "code": "first_minute_invalid",
+              "msg": "firstMinute chars=240"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 77,
+      "status": "ok",
+      "ms": 117062,
+      "raw": "{\n    \"title\": \"塔防1234567890\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"verbs\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"1-3分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"2-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"3-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"3-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        }\n    ],\n    \"nonGoals\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么，20-80字，3-4行，不写整句，不写玩家重复，1-3分钟，2-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，\"\n}",
+      "parsed": {
+        "title": "塔防1234567890",
+        "genre": "tower-defense",
+        "loop": [
+          "1-3分钟",
+          "2-4分钟",
+          "3-4分钟",
+          "3-4分钟"
+        ],
+        "verbs": [
+          "1-3分钟",
+          "2-4分钟",
+          "3-4分钟",
+          "3-4分钟"
+        ],
+        "metrics": [
+          {
+            "name": "塔防1234567890",
+            "target": "1-3分钟",
+            "why": "玩家重复做的动作"
+          },
+          {
+            "name": "塔防1234567890",
+            "target": "2-4分钟",
+            "why": "玩家重复做的动作"
+          },
+          {
+            "name": "塔防1234567890",
+            "target": "3-4分钟",
+            "why": "玩家重复做的动作"
+          },
+          {
+            "name": "塔防1234567890",
+            "target": "3-4分钟",
+            "why": "玩家重复做的动作"
+          }
+        ],
+        "nonGoals": [
+          "1-3分钟",
+          "2-4分钟",
+          "3-4分钟",
+          "3-4分钟"
+        ],
+        "firstMinute": "玩家第一分钟具体做什么，20-80字，3-4行，不写整句，不写玩家重复，1-3分钟，2-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防1234567890\""
+        },
+        {
+          "code": "first_minute_invalid",
+          "msg": "firstMinute chars=240"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 54597,
+          "raw": "{\n    \"title\": \"塔防1234567890\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"verbs\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"1-3分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"2-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"3-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"3-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        }\n    ],\n    \"nonGoals\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么，20-80字，3-4行，不写整句，不写玩家重复",
+          "parsed": null,
+          "errors": [
+            {
+              "code": "json_parse_error",
+              "msg": "Expected ',' or ']' after array element in JSON at position 725 (line 36 column 10)"
+            }
+          ],
+          "status": "parse_error",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 62465,
+          "raw": "{\n    \"title\": \"塔防1234567890\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"verbs\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"1-3分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"2-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"3-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        },\n        {\n            \"name\": \"塔防1234567890\",\n            \"target\": \"3-4分钟\",\n            \"why\": \"玩家重复做的动作\"\n        }\n    ],\n    \"nonGoals\": [\n        \"1-3分钟\",\n        \"2-4分钟\",\n        \"3-4分钟\",\n        \"3-4分钟\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么，20-80字，3-4行，不写整句，不写玩家重复，1-3分钟，2-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，\"\n}",
+          "parsed": {
+            "title": "塔防1234567890",
+            "genre": "tower-defense",
+            "loop": [
+              "1-3分钟",
+              "2-4分钟",
+              "3-4分钟",
+              "3-4分钟"
+            ],
+            "verbs": [
+              "1-3分钟",
+              "2-4分钟",
+              "3-4分钟",
+              "3-4分钟"
+            ],
+            "metrics": [
+              {
+                "name": "塔防1234567890",
+                "target": "1-3分钟",
+                "why": "玩家重复做的动作"
+              },
+              {
+                "name": "塔防1234567890",
+                "target": "2-4分钟",
+                "why": "玩家重复做的动作"
+              },
+              {
+                "name": "塔防1234567890",
+                "target": "3-4分钟",
+                "why": "玩家重复做的动作"
+              },
+              {
+                "name": "塔防1234567890",
+                "target": "3-4分钟",
+                "why": "玩家重复做的动作"
+              }
+            ],
+            "nonGoals": [
+              "1-3分钟",
+              "2-4分钟",
+              "3-4分钟",
+              "3-4分钟"
+            ],
+            "firstMinute": "玩家第一分钟具体做什么，20-80字，3-4行，不写整句，不写玩家重复，1-3分钟，2-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，3-4分钟，"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"塔防1234567890\""
+            },
+            {
+              "code": "first_minute_invalid",
+              "msg": "firstMinute chars=240"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 104,
+      "status": "ok",
+      "ms": 80429,
+      "raw": "{\n    \"title\": \"塔防3-4：漏怪扣命单局3分钟\",\n    \"genre\": \"action-arena\",\n    \"loop\": [ \"塔防3\", \"漏怪扣命\", \"单局3分钟\" ],\n    \"verbs\": [\"建造塔防\", \"控制玩家\", \"战斗敌人\", \"躲避漏怪\", \"完成战斗\"],\n    \"metrics\": [\n        {\"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"建造塔防\"},\n        {\"name\": \"漏怪扣命\", \"target\": \"玩家\", \"why\": \"控制玩家\"},\n        {\"name\": \"单局3分钟\", \"target\": \"玩家\", \"why\": \"战斗敌人\"},\n        {\"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"完成战斗\"}\n    ],\n    \"nonGoals\": [\"建造塔防\", \"控制玩家\", \"战斗敌人\"],\n    \"firstMinute\": \"玩家在塔防3中建造塔防，控制玩家，战斗敌人，完成战斗。第一分钟具体为建造塔防。第二分钟具体为控制玩家。第三分钟具体为战斗敌人。第四分钟具体为完成战斗。第二分钟和第三分钟具体为控制玩家。第三分钟和第四分钟具体为战斗敌人。第四分钟和第五分钟具体为完成战斗。\"\n}",
+      "parsed": {
+        "title": "塔防3-4：漏怪扣命单局3分钟",
+        "genre": "action-arena",
+        "loop": [
+          "塔防3",
+          "漏怪扣命",
+          "单局3分钟"
+        ],
+        "verbs": [
+          "建造塔防",
+          "控制玩家",
+          "战斗敌人",
+          "躲避漏怪",
+          "完成战斗"
+        ],
+        "metrics": [
+          {
+            "name": "塔防3",
+            "target": "玩家",
+            "why": "建造塔防"
+          },
+          {
+            "name": "漏怪扣命",
+            "target": "玩家",
+            "why": "控制玩家"
+          },
+          {
+            "name": "单局3分钟",
+            "target": "玩家",
+            "why": "战斗敌人"
+          },
+          {
+            "name": "塔防3",
+            "target": "玩家",
+            "why": "完成战斗"
+          }
+        ],
+        "nonGoals": [
+          "建造塔防",
+          "控制玩家",
+          "战斗敌人"
+        ],
+        "firstMinute": "玩家在塔防3中建造塔防，控制玩家，战斗敌人，完成战斗。第一分钟具体为建造塔防。第二分钟具体为控制玩家。第三分钟具体为战斗敌人。第四分钟具体为完成战斗。第二分钟和第三分钟具体为控制玩家。第三分钟和第四分钟具体为战斗敌人。第四分钟和第五分钟具体为完成战斗。"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"action-arena\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"建造塔防\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"漏怪扣命\",\"target\":\"玩家\",\"why\":\"控制玩家\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"单局3分钟\",\"target\":\"玩家\",\"why\":\"战斗敌人\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[3]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"完成战斗\"}"
+        },
+        {
+          "code": "first_minute_invalid",
+          "msg": "firstMinute chars=126"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 48710,
+          "raw": "{\n    \"title\": \"塔防3-4：漏怪扣命单局3分钟\",\n    \"genre\": \"action-arena\",\n    \"loop\": [ \"塔防3\", \"漏怪扣命\", \"单局3分钟\" ],\n    \"verbs\": [\"建造塔防\", \"控制玩家\", \"战斗敌人\", \"躲避漏怪\", \"完成战斗\"],\n    \"metrics\": [\n        {\"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"建造塔防\"},\n        {\"name\": \"漏怪扣命\", \"target\": \"玩家\", \"why\": \"控制玩家\"},\n        {\"name\": \"单局3分钟\", \"target\": \"玩家\", \"why\": \"战斗敌人\"},\n        {\"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"完成战斗\"}\n    ],\n    \"nonGoals\": [\"建造塔防\", \"控制玩家\", \"战斗敌人\"],\n    \"firstMinute\": \"玩家在塔防3中建造塔防，控制玩家，战斗敌人，完成战斗。第一分钟具体为建造塔防。第二分钟具体为控制玩家。第三分钟具体为战斗敌人。第四分钟具体为完成战斗。第二分钟和第三分钟具体为控制玩家。第三分钟和第四分钟具体为战斗敌人。第四分钟和第五分钟具体为完成战斗。\"\n}",
+          "parsed": {
+            "title": "塔防3-4：漏怪扣命单局3分钟",
+            "genre": "action-arena",
+            "loop": [
+              "塔防3",
+              "漏怪扣命",
+              "单局3分钟"
+            ],
+            "verbs": [
+              "建造塔防",
+              "控制玩家",
+              "战斗敌人",
+              "躲避漏怪",
+              "完成战斗"
+            ],
+            "metrics": [
+              {
+                "name": "塔防3",
+                "target": "玩家",
+                "why": "建造塔防"
+              },
+              {
+                "name": "漏怪扣命",
+                "target": "玩家",
+                "why": "控制玩家"
+              },
+              {
+                "name": "单局3分钟",
+                "target": "玩家",
+                "why": "战斗敌人"
+              },
+              {
+                "name": "塔防3",
+                "target": "玩家",
+                "why": "完成战斗"
+              }
+            ],
+            "nonGoals": [
+              "建造塔防",
+              "控制玩家",
+              "战斗敌人"
+            ],
+            "firstMinute": "玩家在塔防3中建造塔防，控制玩家，战斗敌人，完成战斗。第一分钟具体为建造塔防。第二分钟具体为控制玩家。第三分钟具体为战斗敌人。第四分钟具体为完成战斗。第二分钟和第三分钟具体为控制玩家。第三分钟和第四分钟具体为战斗敌人。第四分钟和第五分钟具体为完成战斗。"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"建造塔防\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"漏怪扣命\",\"target\":\"玩家\",\"why\":\"控制玩家\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"单局3分钟\",\"target\":\"玩家\",\"why\":\"战斗敌人\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"完成战斗\"}"
+            },
+            {
+              "code": "first_minute_invalid",
+              "msg": "firstMinute chars=126"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 31719,
+          "raw": "{\n    \"title\": \"塔防3-4：漏怪扣命单局3分钟\",\n    \"genre\": \"action-arena\",\n    \"loop\": [ \"塔防3\", \"漏怪扣命\", \"单局3分钟\" ],\n    \"verbs\": [\"建造塔防\", \"控制玩家\", \"战斗敌人\", \"躲避漏怪\", \"完成战斗\"],\n    \"metrics\": [\n        {\"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"建造塔防\"},\n        {\"name\": \"漏怪扣命\", \"target\": \"玩家\", \"why\": \"控制玩家\"},\n        {\"name\": \"单局3分钟\", \"target\": \"玩家\", \"why\": \"战斗敌人\"},\n        {\"name\": \"塔防3\", \"target\": \"玩家\", \"why\": \"完成战斗\"}\n    ],\n    \"nonGoals\": [\"建造塔防\", \"控制玩家\", \"战斗敌人\"],\n    \"firstMinute\": \"玩家在塔防3中建造塔防，控制玩家，战斗敌人，完成战斗。第一分钟具体为建造塔防。第二分钟具体为控制玩家。第三分钟具体为战斗敌人。第四分钟具体为完成战斗。第二分钟和第三分钟具体为控制玩家。第三分钟和第四分钟具体为战斗敌人。第四分钟和第五分钟具体为完成战斗。\"\n}",
+          "parsed": {
+            "title": "塔防3-4：漏怪扣命单局3分钟",
+            "genre": "action-arena",
+            "loop": [
+              "塔防3",
+              "漏怪扣命",
+              "单局3分钟"
+            ],
+            "verbs": [
+              "建造塔防",
+              "控制玩家",
+              "战斗敌人",
+              "躲避漏怪",
+              "完成战斗"
+            ],
+            "metrics": [
+              {
+                "name": "塔防3",
+                "target": "玩家",
+                "why": "建造塔防"
+              },
+              {
+                "name": "漏怪扣命",
+                "target": "玩家",
+                "why": "控制玩家"
+              },
+              {
+                "name": "单局3分钟",
+                "target": "玩家",
+                "why": "战斗敌人"
+              },
+              {
+                "name": "塔防3",
+                "target": "玩家",
+                "why": "完成战斗"
+              }
+            ],
+            "nonGoals": [
+              "建造塔防",
+              "控制玩家",
+              "战斗敌人"
+            ],
+            "firstMinute": "玩家在塔防3中建造塔防，控制玩家，战斗敌人，完成战斗。第一分钟具体为建造塔防。第二分钟具体为控制玩家。第三分钟具体为战斗敌人。第四分钟具体为完成战斗。第二分钟和第三分钟具体为控制玩家。第三分钟和第四分钟具体为战斗敌人。第四分钟和第五分钟具体为完成战斗。"
+          },
+          "errors": [
+            {
+              "code": "genre_mismatch",
+              "msg": "genre=\"action-arena\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"建造塔防\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"漏怪扣命\",\"target\":\"玩家\",\"why\":\"控制玩家\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"单局3分钟\",\"target\":\"玩家\",\"why\":\"战斗敌人\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"塔防3\",\"target\":\"玩家\",\"why\":\"完成战斗\"}"
+            },
+            {
+              "code": "first_minute_invalid",
+              "msg": "firstMinute chars=126"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 135,
+      "status": "parse_error",
+      "ms": 136265,
+      "raw": "{\n    \"title\": \"塔防5-12 个汉字，小写枚举\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"玩家重复做：选择塔、选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择\",\n        \"玩家重复做：选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、\",\n        \"玩家重复做：选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择\"\n    ],\n    \"verbs\": [\n        \"玩家重复做：选择塔、选择\",\n        \"group\",\n        \"选择怪\",\n        \"group\",\n        \"选择关卡\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防5-12 个汉字，小写枚举\",\n            \"target\": \"玩家选择塔、怪选择、关卡选择、玩家选择、目标、时间、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择",
+      "parsed": null,
+      "errors": [
+        {
+          "code": "json_parse_error",
+          "msg": "no JSON object"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 65033,
+          "raw": "{\n    \"title\": \"塔防5-12 个汉字，小写枚举\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"玩家重复做：选择塔、选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择\",\n        \"玩家重复做：选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择\",\n        \"玩家重复做：选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择\"\n    ],\n    \"verbs\": [\n        \"玩家重复做：选择塔、选择\",\n        \"group\",\n        \"选择怪\",\n        \"group\",\n        \"选择关卡\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防5-12 个汉字，小写枚举\",\n            \"target\": \"玩家选择塔、怪选择、关卡选择、玩家选择、目标、时间、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择",
+          "parsed": null,
+          "errors": [
+            {
+              "code": "json_parse_error",
+              "msg": "no JSON object"
+            }
+          ],
+          "status": "parse_error",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 71233,
+          "raw": "{\n    \"title\": \"塔防5-12 个汉字，小写枚举\",\n    \"genre\": \"action-arena\",\n    \"loop\": [\n        \"玩家重复做：选择塔、选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择\",\n        \"玩家重复做：选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、\",\n        \"玩家重复做：选择怪、选择关卡、选择玩家、选择目标、选择时间、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择关卡、选择怪、选择\"\n    ],\n    \"verbs\": [\n        \"玩家重复做：选择塔、选择\",\n        \"group\",\n        \"选择怪\",\n        \"group\",\n        \"选择关卡\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"塔防5-12 个汉字，小写枚举\",\n            \"target\": \"玩家选择塔、怪选择、关卡选择、玩家选择、目标、时间、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择、怪选择、关卡选择",
+          "parsed": null,
+          "errors": [
+            {
+              "code": "json_parse_error",
+              "msg": "no JSON object"
+            }
+          ],
+          "status": "parse_error",
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

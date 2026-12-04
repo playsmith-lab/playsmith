@@ -1,0 +1,178 @@
+{
+  "schema": "playsmith.acceptance-runs/1",
+  "generatedAt": "2026-12-04T11:10:00+08:00",
+  "environment": {
+    "os": "Windows",
+    "node": "v22.23.2",
+    "npm": "10.9.8",
+    "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "playwrightCore": "node_modules/playwright-core (vendored in repo)",
+    "repo": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1"
+  },
+  "runs": [
+    {
+      "id": "verify",
+      "command": "npm run verify",
+      "exitCode": 0,
+      "elapsedMs": 94924,
+      "verdict": "9 PASS / 0 FAIL / 0 SKIP",
+      "summary": "verify-all 9 项：arena 27 局+10 门、可复现指纹、TD 4 门、跑酷 8 门、行为探针、覆盖探针、模型台自检、Workbench 17 项、GAZE 5/5",
+      "log": "docs/_evidence/verify-4.1.log",
+      "evidence": "evidence/playables-gate.json (由 playables:check 刷新)"
+    },
+    {
+      "id": "test",
+      "command": "npm test",
+      "exitCode": 0,
+      "elapsedMs": 19324,
+      "verdict": "21/21 组通过，跳过 0 组",
+      "summary": "物理 36 断言、arena 10 门+5 反向用例、TD 4 门、技能自检 4 PASS/1 SKIP、三模板探针 18/18、覆盖 3/3、双种子冒烟 6/6、Workbench 合同/NPC/GX10/探针 8/8/NPC 6/6、跑酷 8 门、Workbench 7 组、5 条路由断言",
+      "log": "docs/_evidence/test-4.1.log"
+    },
+    {
+      "id": "verify-workbench",
+      "command": "npm run verify:workbench",
+      "exitCode": 0,
+      "elapsedMs": 7923,
+      "verdict": "17 PASS / 0 FAIL",
+      "summary": "4 合同、NPC 60s、GX10 单模型+全表、探针 8/8、NPC 6/6、32 卡、4 路由、live 五函数探针、6 轮有界修复、Studio 真浏览器 SELFTEST PASS",
+      "log": "docs/_evidence/verify-workbench-4.1.log"
+    },
+    {
+      "id": "parkour",
+      "command": "npm run parkour",
+      "exitCode": 0,
+      "elapsedMs": 1014,
+      "verdict": "8 PASS / 0 FAIL",
+      "summary": "PK-01..PK-08 全过；老手 5/5 完赛 26.78–27.05s，推进 99%；加速带 4/局，峰值 858px/s；重落 38 / 轻落 72；新手推进 63%",
+      "log": "docs/_evidence/parkour-4.1.log",
+      "evidence": "evidence/parkour-verdict.md"
+    },
+    {
+      "id": "playables-check",
+      "command": "npm run playables:check",
+      "exitCode": 0,
+      "elapsedMs": 19372,
+      "verdict": "playables 3/3 PASS；runtime-smoke 2/2 PASS",
+      "summary": "NEON RAIN RUN 33.92s 完赛；CIRCUIT SIEGE 8/8 波 156 击杀 12 命；VOID ARENA 45s 生存 39 击杀 88 HP，同种子 hash 一致 `6e511b2e`（seed 42，双跑 / 三次独立加载）；three r187 36 帧、phaser 3.90.0 58 帧（帧数随机器波动），均无 console/page error",
+      "log": "docs/_evidence/playables-check-4.1.log",
+      "evidence": "evidence/playables-gate.json, runtime-smoke/smoke.json"
+    },
+    {
+      "id": "brief-td",
+      "command": "npm run brief -- --genre tower-defense --brief \"做一个三条路线的塔防：5 波，两种塔，漏怪扣命\" --out evidence/brief/npm-02-circuit-siege.html",
+      "exitCode": 0,
+      "elapsedMs": 5248,
+      "verdict": "gate=true (mode=browser)",
+      "receipt": "evidence/brief/npm-02-circuit-siege.json",
+      "screenshot": "evidence/brief/npm-02-circuit-siege.png",
+      "state": {
+        "phase": "won",
+        "wave": 8,
+        "lives": 12,
+        "kills": 156,
+        "towers": 10,
+        "t": 128.42,
+        "hash": "EBC6208B",
+        "seed": 1
+      },
+      "checks": {
+        "finish": true,
+        "waves": true,
+        "alive": true,
+        "noErrors": true
+      },
+      "errors": [],
+      "log": "docs/_evidence/brief-td-npm-4.1.log"
+    },
+    {
+      "id": "brief-platformer",
+      "command": "npm run brief -- --genre platformer --brief \"雨夜跑酷，收集光点，躲无人机，有加速带和落地冲击\" --out evidence/brief/npm-01-neon-rain-run.html",
+      "exitCode": 0,
+      "elapsedMs": 6041,
+      "verdict": "gate=true (mode=browser)",
+      "receipt": "evidence/brief/npm-01-neon-rain-run.json",
+      "screenshot": "evidence/brief/npm-01-neon-rain-run.png",
+      "state": {
+        "status": "win",
+        "t": 33.92,
+        "hp": 100,
+        "coins": 14,
+        "boosts": 4,
+        "impacts": 8,
+        "hash": "6e771141",
+        "seed": 42
+      },
+      "checks": {
+        "finish": true,
+        "duration": true,
+        "alive": true,
+        "noErrors": true
+      },
+      "errors": [],
+      "log": "docs/_evidence/brief-platformer-npm-4.1.log"
+    },
+    {
+      "id": "brief-arena",
+      "command": "npm run brief -- --genre arena-3d --brief \"做一个 3D 竞技场，45 秒生存，自动瞄准，有冲刺\" --out evidence/brief/npm-03-void-arena.html",
+      "exitCode": 0,
+      "elapsedMs": 7295,
+      "verdict": "gate=true (mode=browser)",
+      "receipt": "evidence/brief/npm-03-void-arena.json",
+      "screenshot": "evidence/brief/npm-03-void-arena.png",
+      "state": {
+        "phase": "won",
+        "t": 45,
+        "hp": 74,
+        "kills": 41,
+        "hits": 144,
+        "hash": "847a18b8",
+        "seed": 42
+      },
+      "checks": {
+        "finish": true,
+        "duration": true,
+        "alive": true,
+        "finite": true,
+        "noErrors": true
+      },
+      "errors": [],
+      "log": "docs/_evidence/brief-arena-npm-4.1.log"
+    },
+    {
+      "id": "brief-td-direct",
+      "command": "node tools/brief-to-playable.mjs --genre tower-defense --brief \"做一个三条路线的塔防：5 波，两种塔，漏怪扣命\" --out evidence/brief/02-circuit-siege-brief.html",
+      "exitCode": 0,
+      "elapsedMs": 4378,
+      "verdict": "gate=true (mode=browser)",
+      "receipt": "evidence/brief/02-circuit-siege-brief.json",
+      "log": "docs/_evidence/brief-td-4.1.log"
+    },
+    {
+      "id": "brief-platformer-direct",
+      "command": "node tools/brief-to-playable.mjs --genre platformer --brief \"雨夜跑酷，收集光点，躲无人机，有加速带和落地冲击\" --out evidence/brief/01-neon-rain-run-brief.html",
+      "exitCode": 0,
+      "elapsedMs": 4214,
+      "verdict": "gate=true (mode=browser)",
+      "receipt": "evidence/brief/01-neon-rain-run-brief.json",
+      "log": "docs/_evidence/brief-platformer-4.1.log"
+    },
+    {
+      "id": "brief-arena-direct",
+      "command": "node tools/brief-to-playable.mjs --genre arena-3d --brief \"做一个 3D 竞技场，45 秒生存，自动瞄准，有冲刺\" --out evidence/brief/03-void-arena-brief.html",
+      "exitCode": 0,
+      "elapsedMs": 6595,
+      "verdict": "gate=true (mode=browser)",
+      "receipt": "evidence/brief/03-void-arena-brief.json",
+      "log": "docs/_evidence/brief-arena-4.1.log"
+    }
+  ],
+  "modelInloop": {
+    "evidence": "evidence/model-inloop-local-05b-n5.json, evidence/model-inloop-local-05b-n5.md",
+    "model": "Qwen2.5-0.5B-Instruct Q4_K_M, 491,400,032 B, node-llama-cpp 3.14.2, local CPU, ctx 2048",
+    "n": 5,
+    "passed": 0,
+    "verdict": "FAIL",
+    "note": "0/5 通过合同；不是在环跑通。不拿 hosted 端点结果冒充本地 0.5B。"
+  }
+}

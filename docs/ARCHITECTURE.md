@@ -26,7 +26,7 @@ trace.json ──► 闸门 ──► verdict.md（PASS / FAIL / SKIP + 逐条�
 
 | 路径 | 职责 | 不该放什么 |
 | --- | --- | --- |
-| `skills/playsmith-3.0/lib/arena-runtime.mjs` | 唯一运行时：编译 spec、跑局、算指标 | 不许有 I/O、不许读文件、不许联网 |
+| `skills/playsmith-3.0/lib/arena-runtime.mjs`、`parkour-runtime.mjs`、`bullet-hell-runtime.mjs` | 三条 compiled 运行时：编译 spec、跑局、算指标 | 不许有 I/O、不许读文件、不许联网 |
 | `skills/playsmith-3.0/scripts/runner.mjs` | 批量跑局 + 出 trace/verdict | 不许藏判定逻辑（判定全在 gates 里） |
 | `skills/playsmith-3.0/scripts/gates.mjs` | arena 10 条判据 + TD_ROUTE 品类守卫 | 不许放宽阈值 |
 | `skills/playsmith-3.0/scripts/gates-td.mjs` | 塔防 4 条判据 | 不许把 arena 判据套到塔防上 |

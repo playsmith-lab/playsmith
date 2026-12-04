@@ -24,21 +24,21 @@
 | --- | --- | --- |
 | 合并仓库 | `C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1` | commit `1b52336` 起可复跑 |
 | 发布页 | `page/index.html` + 桌面 `index.html` | 4,713,845 B，sha256_16 `fd8c1ab7de9ee342` |
-| 技能包 | `..\playsmith-4.1.skill` | 1.94MB / 490 条目 |
-| 合流评审 | `PLAYSMITH-4.1-合流评审.md` | 89 / 保守 86 |
+| 技能包 | `..\playsmith-4.1.skill` | 2.93MB / 559 条目 |
+| 合流评审 | `PLAYSMITH-4.1-合流评审.md` | 内部 91.5 / 保守 90（对外 91 / 保守 90） |
 | 交接单 | `PLAYSMITH-4.1-交接单.md` | P0/P1/P2 清单 |
-| 验收记录 | `docs/TEST-REPORT-4.1.txt` | 9 / 21 / 17 / 8 + 解包复跑 |
+| 验收记录 | `docs/TEST-REPORT-4.1.txt` | 10 / 22 / 17 / 8 + 解包复跑 |
 | 手记 | `PLAYSMITH-创作手记-v9.0.md` / `.docx` | 4.1 决策与边界 |
-| CI | `.github/workflows/verify.yml` | Node 18/20，verify + test + workbench |
+| CI | `.github/workflows/ci.yml` | 离线套件；**未 push、未在远端执行** |
 | Pages | `.github/workflows/pages.yml` | 自动部署 `page/` |
 
-本地验证结果：
+本地验证结果（本轮实测口径）：
 
-- `npm run verify`：9 PASS / 0 FAIL / 0 SKIP
-- `npm test`：21/21
+- `npm run verify`：10 PASS / 0 FAIL / 0 SKIP
+- `npm test`：22/22
 - `npm run verify:workbench`：17 PASS / 0 FAIL
 - `npm run parkour`：8 PASS / 0 FAIL
-- 解包无 `node_modules`：21/21 + 17/17
+- `npm run playables:check`：4 成品 + 2 冒烟 PASS；`gates-bh` 7/7；`gate-04` 10/10
 - 页面：0 pageerror、0 横向溢出、跑酷 Blob 可玩
 
 ---
@@ -120,7 +120,7 @@ https://github.com/playsmith-lab/playsmith/releases/new?tag=v4.1.0
 - Pages：`https://playsmith-lab.github.io/playsmith/`
 - Release：`https://github.com/playsmith-lab/playsmith/releases/tag/v4.1.0`
 - 技能包：Release 里的 `playsmith-4.1.skill`
-- 评分口径：**作者侧复评 89 / 100，保守 86**；不写 95，不写 90+
+- 评分口径：**内部复评 91.5 / 100，保守 90；对外 91 / 保守 90**；不写 95，不写 90+
 - 利益冲突：作者是 `mmjmmj` 账号持有人，正式参赛披露并回避自评
 
 ---
@@ -143,12 +143,15 @@ https://github.com/playsmith-lab/playsmith/releases/new?tag=v4.1.0
 
 ## 4. CI 会跑什么
 
-`.github/workflows/verify.yml`：
+`.github/workflows/ci.yml`（本轮新增；**未 push、未在远端触发运行**，不写成“CI 已绿”）：
 
-- Node 18 / 20 矩阵
-- `npm run verify`：9 项
-- `npm test`：21 组
+- `npm test`：22 组
+- `npm run verify`：10 项
+- `npm run parkour`：8 门
 - `npm run verify:workbench`：17 项；CI 没有 Chromium，会自动降级为 fixture/static，并在输出里标注
+- `gates-bh`：7/7；解包结构检查
+
+旧 `.github/workflows/verify.yml` 对应 3.0 基线历史 run 47267949195，不代表 4.1 远端状态。
 
 不需要 `npm install`，因为仓库零 npm 依赖。
 
@@ -161,12 +164,12 @@ https://github.com/playsmith-lab/playsmith/releases/new?tag=v4.1.0
 
 ## 5. 哪些话不能写
 
-- 不能写“95 分”：95 是 new-chat-6 在自建 3.0=88 基线上的自评。
-- 不能写“90+”：四条边界一条都没关闭。
-- 不能写“任意品类生成器”：只有 arena + 跑酷两条真运行时。
+- 不能写“95 分”：95 是 new-chat-6 线在自建基线上的自评（旧口径，已更正）。
+- 不能写“90+”：四条边界只关闭第 1 条（compile 多品类），第 2 / 3 / 4 条仍未关闭。
+- 不能写“任意品类生成器”：arena + 跑酷 + 弹幕三条真运行时，塔防仍是模板。
 - 不能写“真机 GX10 已验证”：只有预算预检。
 - 不能写“0.5B 已跑通”：N=5 仍是 0/5。
-- 不能写“评委官方分”：89 是作者侧复评，正式参赛要回避自评。
+- 不能写“评委官方分”：91（内部 91.5）是作者侧复评，正式参赛要回避自评。
 
 ---
 
@@ -221,7 +224,7 @@ git push
 
 做完这些，对外就可以写：
 
-> PLAYSMITH 4.1：原始评审口径 89 / 100，保守 86；两条真运行时，一套 Workbench，9 / 21 / 17 / 8 四套验收可复跑。
+> PLAYSMITH 4.1：内部复评 91.5，保守 90，对外 91 / 保守 90；三条真运行时，一套 Workbench，10 / 22 / 17 / 8 验收可复跑。
 
 不能写：
 

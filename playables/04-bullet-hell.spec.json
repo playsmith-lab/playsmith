@@ -1,0 +1,103 @@
+{
+  "schema": "playsmith.bullet-hell-spec/1",
+  "generatedAt": "2026-12-04T12:13:03.645Z",
+  "brief": "弹幕生存：45 秒内在霓虹竞技场躲满屏弹幕，自动开火清怪，第 28 秒 Boss 压场",
+  "spec": {
+    "specVersion": "1.0",
+    "meta": {
+      "id": "neon-barrage",
+      "title": "NEON BARRAGE",
+      "cn": "霓虹弹幕",
+      "genre": "bullet-hell",
+      "tagline": "45 秒，在弹幕里活下来。",
+      "seed": 42,
+      "duration": 45,
+      "palette": "neon",
+      "intent": "弹幕生存：45 秒内在霓虹竞技场躲满屏弹幕，自动开火清怪，第 28 秒 Boss 压场"
+    },
+    "player": {
+      "hp": 100,
+      "speed": 268,
+      "radius": 12,
+      "iframe": 0.55,
+      "dash": {
+        "impulse": 440,
+        "cd": 1.6,
+        "time": 0.16,
+        "iframe": 0.22
+      },
+      "fire": {
+        "rate": 0.15,
+        "speed": 660,
+        "dmg": 1,
+        "life": 1.1,
+        "spread": 0.05
+      }
+    },
+    "field": {
+      "w": 1280,
+      "h": 720,
+      "margin": 26
+    },
+    "enemy": {
+      "drone": {
+        "hp": 2,
+        "speed": 122,
+        "radius": 13,
+        "dmg": 12,
+        "score": 100,
+        "fire": {
+          "rate": 2.6,
+          "speed": 250,
+          "dmg": 6,
+          "count": 1
+        }
+      },
+      "weaver": {
+        "hp": 3,
+        "speed": 98,
+        "radius": 14,
+        "dmg": 10,
+        "score": 180,
+        "fire": {
+          "rate": 1.9,
+          "speed": 285,
+          "dmg": 6,
+          "count": 2,
+          "spread": 0.3
+        }
+      },
+      "boss": {
+        "hp": 520,
+        "speed": 54,
+        "radius": 34,
+        "dmg": 22,
+        "score": 2000,
+        "fire": {
+          "rate": 1.5,
+          "speed": 235,
+          "dmg": 7,
+          "count": 14
+        }
+      }
+    },
+    "spawn": {
+      "first": 1,
+      "weaverAfter": 12,
+      "gapEarly": [
+        0.8,
+        1.2
+      ],
+      "gapLate": [
+        0.5,
+        0.85
+      ],
+      "lateAfter": 24,
+      "maxAlive": 14,
+      "orbChance": 0.12
+    },
+    "boss": {
+      "at": 28
+    }
+  }
+}

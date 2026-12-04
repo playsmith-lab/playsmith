@@ -1,0 +1,854 @@
+{
+  "schema": "playsmith.model-loop.local-n5-constrained/2",
+  "generatedAt": "2026-12-04T12:45:30.405Z",
+  "arm": "constrained-v2",
+  "grammar": "json-schema",
+  "repairRetries": 1,
+  "model": {
+    "name": "Qwen2.5-1.5B-Instruct",
+    "file": "../local-15b/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "quant": "Q4_K_M",
+    "runtime": "node-llama-cpp 3.14.2",
+    "device": "local CPU",
+    "contextSize": 2048
+  },
+  "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+  "n": 5,
+  "seeds": [
+    11,
+    42,
+    77,
+    104,
+    135
+  ],
+  "sampling": {
+    "temperature": 0.4,
+    "topK": 40,
+    "topP": 0.9,
+    "maxTokens": 520
+  },
+  "grammarSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 12
+      },
+      "genre": {
+        "enum": [
+          "tower-defense",
+          "action-arena",
+          "shooter",
+          "platformer",
+          "survival"
+        ]
+      },
+      "loop": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "maxLength": 30
+        }
+      },
+      "verbs": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 5,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        }
+      },
+      "metrics": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "nonGoals": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "string"
+        }
+      },
+      "firstMinute": {
+        "type": "string",
+        "minLength": 30,
+        "maxLength": 80
+      }
+    }
+  },
+  "passed": 1,
+  "parseRate": "5/5",
+  "verdict": "FAIL",
+  "taxonomy": {
+    "title_invalid": 1,
+    "metric_invalid": 8
+  },
+  "repairTriggeredCount": 4,
+  "repairRecovered": 0,
+  "totalMs": 237853,
+  "results": [
+    {
+      "seed": 11,
+      "status": "ok",
+      "ms": 56643,
+      "raw": "{\n    \"title\": \"3D塔防战\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"玩家升级塔\",\n        \"玩家拦截漏怪\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"5 波\",\n            \"target\": \"5 波\",\n            \"why\": \"玩家完成5波\"\n        },\n        {\n            \"name\": \"2 种塔\",\n            \"target\": \"2 种塔\",\n            \"why\": \"玩家选择2种塔\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\"\n    ],\n    \"firstMinute\": \"玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。\"\n}",
+      "parsed": {
+        "title": "3D塔防战",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家重复建塔",
+          "玩家升级塔",
+          "玩家拦截漏怪"
+        ],
+        "verbs": [
+          "建塔",
+          "升级",
+          "拦截"
+        ],
+        "metrics": [
+          {
+            "name": "5 波",
+            "target": "5 波",
+            "why": "玩家完成5波"
+          },
+          {
+            "name": "2 种塔",
+            "target": "2 种塔",
+            "why": "玩家选择2种塔"
+          }
+        ],
+        "nonGoals": [
+          "玩家不升级漏怪",
+          "玩家不升级漏怪",
+          "玩家不升级漏怪",
+          "玩家不升级漏怪"
+        ],
+        "firstMinute": "玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"3D塔防战\""
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 33123,
+          "raw": "{\n    \"title\": \"3D塔防战\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"玩家升级塔\",\n        \"玩家拦截漏怪\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"5 波\",\n            \"target\": \"5 波\",\n            \"why\": \"玩家完成5波\"\n        },\n        {\n            \"name\": \"2 种塔\",\n            \"target\": \"2 种塔\",\n            \"why\": \"玩家选择2种塔\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\"\n    ],\n    \"firstMinute\": \"玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。\"\n}",
+          "parsed": {
+            "title": "3D塔防战",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复建塔",
+              "玩家升级塔",
+              "玩家拦截漏怪"
+            ],
+            "verbs": [
+              "建塔",
+              "升级",
+              "拦截"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "5 波",
+                "why": "玩家完成5波"
+              },
+              {
+                "name": "2 种塔",
+                "target": "2 种塔",
+                "why": "玩家选择2种塔"
+              }
+            ],
+            "nonGoals": [
+              "玩家不升级漏怪",
+              "玩家不升级漏怪",
+              "玩家不升级漏怪",
+              "玩家不升级漏怪"
+            ],
+            "firstMinute": "玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3D塔防战\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 23520,
+          "raw": "{\n    \"title\": \"3D塔防战\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"玩家升级塔\",\n        \"玩家拦截漏怪\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"5 波\",\n            \"target\": \"5 波\",\n            \"why\": \"玩家完成5波\"\n        },\n        {\n            \"name\": \"2 种塔\",\n            \"target\": \"2 种塔\",\n            \"why\": \"玩家选择2种塔\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\",\n        \"玩家不升级漏怪\"\n    ],\n    \"firstMinute\": \"玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。\"\n}",
+          "parsed": {
+            "title": "3D塔防战",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复建塔",
+              "玩家升级塔",
+              "玩家拦截漏怪"
+            ],
+            "verbs": [
+              "建塔",
+              "升级",
+              "拦截"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "5 波",
+                "why": "玩家完成5波"
+              },
+              {
+                "name": "2 种塔",
+                "target": "2 种塔",
+                "why": "玩家选择2种塔"
+              }
+            ],
+            "nonGoals": [
+              "玩家不升级漏怪",
+              "玩家不升级漏怪",
+              "玩家不升级漏怪",
+              "玩家不升级漏怪"
+            ],
+            "firstMinute": "玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。玩家第一分钟选择2种塔并开始建塔，同时开始拦截漏怪。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3D塔防战\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "status": "ok",
+      "ms": 55485,
+      "raw": "{\n    \"title\": \"五波双塔限时战\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"玩家重复升级\",\n        \"玩家重复拦截\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"玩家\", \"why\": \"玩家完成五波任务\"},\n        {\"name\": \"2 种塔\", \"target\": \"玩家\", \"why\": \"玩家选择两种塔进行防御\"},\n        {\"name\": \"3 分钟\", \"target\": \"玩家\", \"why\": \"玩家在 3 分钟内完成游戏\"}\n    ],\n    \"nonGoals\": [\n        \"玩家不漏怪\",\n        \"玩家不扣命\",\n        \"玩家不被漏怪\",\n        \"玩家不被扣命\"\n    ],\n    \"firstMinute\": \"玩家快速建塔，开始第一波攻击，玩家升级塔防，拦截漏怪和扣命，玩家在第一分钟内完成任务\"\n}",
+      "parsed": {
+        "title": "五波双塔限时战",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家重复建塔",
+          "玩家重复升级",
+          "玩家重复拦截"
+        ],
+        "verbs": [
+          "建塔",
+          "升级",
+          "拦截"
+        ],
+        "metrics": [
+          {
+            "name": "5 波",
+            "target": "玩家",
+            "why": "玩家完成五波任务"
+          },
+          {
+            "name": "2 种塔",
+            "target": "玩家",
+            "why": "玩家选择两种塔进行防御"
+          },
+          {
+            "name": "3 分钟",
+            "target": "玩家",
+            "why": "玩家在 3 分钟内完成游戏"
+          }
+        ],
+        "nonGoals": [
+          "玩家不漏怪",
+          "玩家不扣命",
+          "玩家不被漏怪",
+          "玩家不被扣命"
+        ],
+        "firstMinute": "玩家快速建塔，开始第一波攻击，玩家升级塔防，拦截漏怪和扣命，玩家在第一分钟内完成任务"
+      },
+      "errors": [
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"玩家\",\"why\":\"玩家完成五波任务\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"玩家\",\"why\":\"玩家选择两种塔进行防御\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"3 分钟\",\"target\":\"玩家\",\"why\":\"玩家在 3 分钟内完成游戏\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 30875,
+          "raw": "{\n    \"title\": \"五波双塔限时战\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"testing\",\n        \"testing\",\n        \"testing\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"玩家\", \"why\": \"完成五波任务\"},\n        {\"name\": \"2 种塔\", \"target\": \"玩家\", \"why\": \"玩家选择两种塔进行防御\"},\n        {\"name\": \"3 分钟\", \"target\": \"玩家\", \"why\": \"玩家在 3 分钟内完成游戏\"}\n    ],\n    \"nonGoals\": [\n        \"玩家不漏怪\",\n        \"玩家不扣命\",\n        \"玩家不被漏怪\",\n        \"玩家不被扣命\"\n    ],\n    \"firstMinute\": \"玩家快速建塔，开始第一波攻击，玩家升级塔防，拦截漏怪和扣命，玩家在第一分钟内完成任务\"\n}",
+          "parsed": {
+            "title": "五波双塔限时战",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复建塔",
+              "testing",
+              "testing",
+              "testing"
+            ],
+            "verbs": [
+              "建塔",
+              "升级",
+              "拦截"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "玩家",
+                "why": "完成五波任务"
+              },
+              {
+                "name": "2 种塔",
+                "target": "玩家",
+                "why": "玩家选择两种塔进行防御"
+              },
+              {
+                "name": "3 分钟",
+                "target": "玩家",
+                "why": "玩家在 3 分钟内完成游戏"
+              }
+            ],
+            "nonGoals": [
+              "玩家不漏怪",
+              "玩家不扣命",
+              "玩家不被漏怪",
+              "玩家不被扣命"
+            ],
+            "firstMinute": "玩家快速建塔，开始第一波攻击，玩家升级塔防，拦截漏怪和扣命，玩家在第一分钟内完成任务"
+          },
+          "errors": [
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"玩家\",\"why\":\"完成五波任务\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"玩家\",\"why\":\"玩家选择两种塔进行防御\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"3 分钟\",\"target\":\"玩家\",\"why\":\"玩家在 3 分钟内完成游戏\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 24610,
+          "raw": "{\n    \"title\": \"五波双塔限时战\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"玩家重复升级\",\n        \"玩家重复拦截\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"玩家\", \"why\": \"玩家完成五波任务\"},\n        {\"name\": \"2 种塔\", \"target\": \"玩家\", \"why\": \"玩家选择两种塔进行防御\"},\n        {\"name\": \"3 分钟\", \"target\": \"玩家\", \"why\": \"玩家在 3 分钟内完成游戏\"}\n    ],\n    \"nonGoals\": [\n        \"玩家不漏怪\",\n        \"玩家不扣命\",\n        \"玩家不被漏怪\",\n        \"玩家不被扣命\"\n    ],\n    \"firstMinute\": \"玩家快速建塔，开始第一波攻击，玩家升级塔防，拦截漏怪和扣命，玩家在第一分钟内完成任务\"\n}",
+          "parsed": {
+            "title": "五波双塔限时战",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复建塔",
+              "玩家重复升级",
+              "玩家重复拦截"
+            ],
+            "verbs": [
+              "建塔",
+              "升级",
+              "拦截"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "玩家",
+                "why": "玩家完成五波任务"
+              },
+              {
+                "name": "2 种塔",
+                "target": "玩家",
+                "why": "玩家选择两种塔进行防御"
+              },
+              {
+                "name": "3 分钟",
+                "target": "玩家",
+                "why": "玩家在 3 分钟内完成游戏"
+              }
+            ],
+            "nonGoals": [
+              "玩家不漏怪",
+              "玩家不扣命",
+              "玩家不被漏怪",
+              "玩家不被扣命"
+            ],
+            "firstMinute": "玩家快速建塔，开始第一波攻击，玩家升级塔防，拦截漏怪和扣命，玩家在第一分钟内完成任务"
+          },
+          "errors": [
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"玩家\",\"why\":\"玩家完成五波任务\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"玩家\",\"why\":\"玩家选择两种塔进行防御\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"3 分钟\",\"target\":\"玩家\",\"why\":\"玩家在 3 分钟内完成游戏\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 77,
+      "status": "ok",
+      "ms": 49050,
+      "raw": "{\n    \"title\": \"五波双塔限时赛\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复做：建塔、升级、拦截\",\n        \"测试\",\n        \"测试\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"S级塔\",\n        \"S级塔\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"5 波\",\n            \"target\": \"波\",\n            \"why\": \"完成\"\n        },\n        {\n            \"name\": \"2 种塔\",\n            \"target\": \"塔\",\n            \"why\": \"完成\"\n        }\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"S级塔\",\n        \"S级塔\"\n    ],\n    \"firstMinute\": \"玩家第一分钟：开始建塔，升级，拦截，开始建塔，升级，拦截，开始建塔，升级，拦截\"\n}",
+      "parsed": {
+        "title": "五波双塔限时赛",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家重复做：建塔、升级、拦截",
+          "测试",
+          "测试"
+        ],
+        "verbs": [
+          "建塔",
+          "S级塔",
+          "S级塔"
+        ],
+        "metrics": [
+          {
+            "name": "5 波",
+            "target": "波",
+            "why": "完成"
+          },
+          {
+            "name": "2 种塔",
+            "target": "塔",
+            "why": "完成"
+          }
+        ],
+        "nonGoals": [
+          "漏怪扣命",
+          "S级塔",
+          "S级塔"
+        ],
+        "firstMinute": "玩家第一分钟：开始建塔，升级，拦截，开始建塔，升级，拦截，开始建塔，升级，拦截"
+      },
+      "errors": [
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"波\",\"why\":\"完成\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"塔\",\"why\":\"完成\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 29066,
+          "raw": "{\n    \"title\": \"五波双塔限时赛\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复做：建塔、升级、拦截\",\n        \"testing\",\n        \"testing\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"S级塔\",\n        \"S级塔\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"5 波\",\n            \"target\": \"波\",\n            \"why\": \"完成\"\n        },\n        {\n            \"name\": \"2 种塔\",\n            \"target\": \"塔\",\n            \"why\": \"完成\"\n        }\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"S级塔\",\n        \"S级塔\"\n    ],\n    \"firstMinute\": \"玩家第一分钟：开始建塔，升级，拦截，开始建塔，升级，拦截，开始建塔，升级，拦截\"\n}",
+          "parsed": {
+            "title": "五波双塔限时赛",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复做：建塔、升级、拦截",
+              "testing",
+              "testing"
+            ],
+            "verbs": [
+              "建塔",
+              "S级塔",
+              "S级塔"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "波",
+                "why": "完成"
+              },
+              {
+                "name": "2 种塔",
+                "target": "塔",
+                "why": "完成"
+              }
+            ],
+            "nonGoals": [
+              "漏怪扣命",
+              "S级塔",
+              "S级塔"
+            ],
+            "firstMinute": "玩家第一分钟：开始建塔，升级，拦截，开始建塔，升级，拦截，开始建塔，升级，拦截"
+          },
+          "errors": [
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"波\",\"why\":\"完成\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"塔\",\"why\":\"完成\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 19984,
+          "raw": "{\n    \"title\": \"五波双塔限时赛\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复做：建塔、升级、拦截\",\n        \"测试\",\n        \"测试\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"S级塔\",\n        \"S级塔\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"5 波\",\n            \"target\": \"波\",\n            \"why\": \"完成\"\n        },\n        {\n            \"name\": \"2 种塔\",\n            \"target\": \"塔\",\n            \"why\": \"完成\"\n        }\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"S级塔\",\n        \"S级塔\"\n    ],\n    \"firstMinute\": \"玩家第一分钟：开始建塔，升级，拦截，开始建塔，升级，拦截，开始建塔，升级，拦截\"\n}",
+          "parsed": {
+            "title": "五波双塔限时赛",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复做：建塔、升级、拦截",
+              "测试",
+              "测试"
+            ],
+            "verbs": [
+              "建塔",
+              "S级塔",
+              "S级塔"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "波",
+                "why": "完成"
+              },
+              {
+                "name": "2 种塔",
+                "target": "塔",
+                "why": "完成"
+              }
+            ],
+            "nonGoals": [
+              "漏怪扣命",
+              "S级塔",
+              "S级塔"
+            ],
+            "firstMinute": "玩家第一分钟：开始建塔，升级，拦截，开始建塔，升级，拦截，开始建塔，升级，拦截"
+          },
+          "errors": [
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"波\",\"why\":\"完成\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"塔\",\"why\":\"完成\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 104,
+      "status": "ok",
+      "ms": 28590,
+      "raw": "{\n    \"title\": \"暗影防线\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建造三条路线的塔防\",\n        \"bytes 104\",\n        \"bytes 104\",\n        \"bytes 104\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"5 波\", \"why\": \"5 波\"},\n        {\"name\": \"2 种塔\", \"target\": \"2 种塔\", \"why\": \"2 种塔\"},\n        {\"name\": \"3 分钟\", \"target\": \"3 分钟\", \"why\": \"3 分钟\"}\n    ],\n    \"nonGoals\": [\n        \"不漏怪扣命\",\n        \"不单局 3 分钟\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么，例如：玩家在第一分钟内选择建塔，升级两种塔，拦截漏怪。\"\n}",
+      "parsed": {
+        "title": "暗影防线",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家重复建造三条路线的塔防",
+          "bytes 104",
+          "bytes 104",
+          "bytes 104"
+        ],
+        "verbs": [
+          "建塔",
+          "升级",
+          "拦截"
+        ],
+        "metrics": [
+          {
+            "name": "5 波",
+            "target": "5 波",
+            "why": "5 波"
+          },
+          {
+            "name": "2 种塔",
+            "target": "2 种塔",
+            "why": "2 种塔"
+          },
+          {
+            "name": "3 分钟",
+            "target": "3 分钟",
+            "why": "3 分钟"
+          }
+        ],
+        "nonGoals": [
+          "不漏怪扣命",
+          "不单局 3 分钟"
+        ],
+        "firstMinute": "玩家第一分钟具体做什么，例如：玩家在第一分钟内选择建塔，升级两种塔，拦截漏怪。"
+      },
+      "errors": [],
+      "pass": true,
+      "repairTriggered": false,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 28590,
+          "raw": "{\n    \"title\": \"暗影防线\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建造三条路线的塔防\",\n        \"bytes 104\",\n        \"bytes 104\",\n        \"bytes 104\"\n    ],\n    \"verbs\": [\n        \"建塔\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"5 波\", \"why\": \"5 波\"},\n        {\"name\": \"2 种塔\", \"target\": \"2 种塔\", \"why\": \"2 种塔\"},\n        {\"name\": \"3 分钟\", \"target\": \"3 分钟\", \"why\": \"3 分钟\"}\n    ],\n    \"nonGoals\": [\n        \"不漏怪扣命\",\n        \"不单局 3 分钟\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么，例如：玩家在第一分钟内选择建塔，升级两种塔，拦截漏怪。\"\n}",
+          "parsed": {
+            "title": "暗影防线",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复建造三条路线的塔防",
+              "bytes 104",
+              "bytes 104",
+              "bytes 104"
+            ],
+            "verbs": [
+              "建塔",
+              "升级",
+              "拦截"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "5 波",
+                "why": "5 波"
+              },
+              {
+                "name": "2 种塔",
+                "target": "2 种塔",
+                "why": "2 种塔"
+              },
+              {
+                "name": "3 分钟",
+                "target": "3 分钟",
+                "why": "3 分钟"
+              }
+            ],
+            "nonGoals": [
+              "不漏怪扣命",
+              "不单局 3 分钟"
+            ],
+            "firstMinute": "玩家第一分钟具体做什么，例如：玩家在第一分钟内选择建塔，升级两种塔，拦截漏怪。"
+          },
+          "errors": [],
+          "status": "ok",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "seed": 135,
+      "status": "ok",
+      "ms": 48085,
+      "raw": "{\n    \"title\": \"龙城守卫\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"玩家重复升级\",\n        \"玩家重复拦截\"\n    ],\n    \"verbs\": [\n        \"玩家重复\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"波\", \"why\": \"波\"},\n        {\"name\": \"2 种塔\", \"target\": \"塔\", \"why\": \"塔\"},\n        {\"name\": \"3 分钟\", \"target\": \"分钟\", \"why\": \"分钟\"}\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"玩家重复\",\n        \"玩家重复\",\n        \"玩家重复\"\n    ],\n    \"firstMinute\": \"玩家第一分钟选择升级，消耗生命值，建塔，拦截敌人。生命值为 1000。\"\n}",
+      "parsed": {
+        "title": "龙城守卫",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家重复建塔",
+          "玩家重复升级",
+          "玩家重复拦截"
+        ],
+        "verbs": [
+          "玩家重复",
+          "升级",
+          "拦截"
+        ],
+        "metrics": [
+          {
+            "name": "5 波",
+            "target": "波",
+            "why": "波"
+          },
+          {
+            "name": "2 种塔",
+            "target": "塔",
+            "why": "塔"
+          },
+          {
+            "name": "3 分钟",
+            "target": "分钟",
+            "why": "分钟"
+          }
+        ],
+        "nonGoals": [
+          "漏怪扣命",
+          "玩家重复",
+          "玩家重复",
+          "玩家重复"
+        ],
+        "firstMinute": "玩家第一分钟选择升级，消耗生命值，建塔，拦截敌人。生命值为 1000。"
+      },
+      "errors": [
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"波\",\"why\":\"波\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"塔\",\"why\":\"塔\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"3 分钟\",\"target\":\"分钟\",\"why\":\"分钟\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 27703,
+          "raw": "{\n    \"title\": \"龙城守卫\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"bytes 2000\",\n        \"bytes 3000\",\n        \"bytes 4000\"\n    ],\n    \"verbs\": [\n        \"玩家重复\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"波\", \"why\": \"波\"},\n        {\"name\": \"2 种塔\", \"target\": \"塔\", \"why\": \"塔\"}\n    ],\n    \"nonGoals\": [\n        \"bytes 1000\",\n        \"bytes 2000\",\n        \"bytes 3000\",\n        \"bytes 4000\"\n    ],\n    \"firstMinute\": \"玩家第一分钟选择升级，消耗生命值，建塔，拦截敌人。生命值为 1000。\"\n}",
+          "parsed": {
+            "title": "龙城守卫",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复建塔",
+              "bytes 2000",
+              "bytes 3000",
+              "bytes 4000"
+            ],
+            "verbs": [
+              "玩家重复",
+              "升级",
+              "拦截"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "波",
+                "why": "波"
+              },
+              {
+                "name": "2 种塔",
+                "target": "塔",
+                "why": "塔"
+              }
+            ],
+            "nonGoals": [
+              "bytes 1000",
+              "bytes 2000",
+              "bytes 3000",
+              "bytes 4000"
+            ],
+            "firstMinute": "玩家第一分钟选择升级，消耗生命值，建塔，拦截敌人。生命值为 1000。"
+          },
+          "errors": [
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"波\",\"why\":\"波\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"塔\",\"why\":\"塔\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 20382,
+          "raw": "{\n    \"title\": \"龙城守卫\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复建塔\",\n        \"玩家重复升级\",\n        \"玩家重复拦截\"\n    ],\n    \"verbs\": [\n        \"玩家重复\",\n        \"升级\",\n        \"拦截\"\n    ],\n    \"metrics\": [\n        {\"name\": \"5 波\", \"target\": \"波\", \"why\": \"波\"},\n        {\"name\": \"2 种塔\", \"target\": \"塔\", \"why\": \"塔\"},\n        {\"name\": \"3 分钟\", \"target\": \"分钟\", \"why\": \"分钟\"}\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"玩家重复\",\n        \"玩家重复\",\n        \"玩家重复\"\n    ],\n    \"firstMinute\": \"玩家第一分钟选择升级，消耗生命值，建塔，拦截敌人。生命值为 1000。\"\n}",
+          "parsed": {
+            "title": "龙城守卫",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复建塔",
+              "玩家重复升级",
+              "玩家重复拦截"
+            ],
+            "verbs": [
+              "玩家重复",
+              "升级",
+              "拦截"
+            ],
+            "metrics": [
+              {
+                "name": "5 波",
+                "target": "波",
+                "why": "波"
+              },
+              {
+                "name": "2 种塔",
+                "target": "塔",
+                "why": "塔"
+              },
+              {
+                "name": "3 分钟",
+                "target": "分钟",
+                "why": "分钟"
+              }
+            ],
+            "nonGoals": [
+              "漏怪扣命",
+              "玩家重复",
+              "玩家重复",
+              "玩家重复"
+            ],
+            "firstMinute": "玩家第一分钟选择升级，消耗生命值，建塔，拦截敌人。生命值为 1000。"
+          },
+          "errors": [
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"5 波\",\"target\":\"波\",\"why\":\"波\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"2 种塔\",\"target\":\"塔\",\"why\":\"塔\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"3 分钟\",\"target\":\"分钟\",\"why\":\"分钟\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

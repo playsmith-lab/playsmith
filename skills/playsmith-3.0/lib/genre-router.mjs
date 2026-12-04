@@ -33,10 +33,19 @@ const RULES = [
     weak: ["波次", "升级", "经济", "路线", "怪物"],
   },
   {
-    genre: "arena",
-    label: "单局竞技场 / 弹幕生存",
+    genre: "bullet-hell",
+    label: "弹幕生存 / 弹幕地狱",
     strong: [
-      "竞技场", "割草", "弹幕", "生存", "肉鸽", "roguelike", "一命", "射击",
+      "弹幕地狱", "弹幕生存", "弹幕", "扇形弹幕", "环形弹幕", "敌弹",
+      "bullet hell", "bullet-hell", "orbit bullet", "弹幕 boss",
+    ],
+    weak: ["闪避", "弹幕密度", "冲刺无敌", "弹幕墙"],
+  },
+  {
+    genre: "arena",
+    label: "单局竞技场",
+    strong: [
+      "竞技场", "割草", "生存", "肉鸽", "roguelike", "一命", "射击",
       "双摇杆", "wave", "清怪", "boss", "刷怪",
     ],
     weak: ["敌人", "波次", "升级", "血量", "闪避", "武器"],
@@ -52,7 +61,7 @@ const RULES = [
   },
 ];
 
-const PRIORITY = { platformer: 3, "tower-defense": 2, arena: 1, unsupported: 0 };
+const PRIORITY = { platformer: 3, "bullet-hell": 3, "tower-defense": 2, arena: 1, unsupported: 0 };
 
 function normalize(text) {
   return String(text || "")
@@ -109,7 +118,7 @@ export function routeBrief(brief) {
       confidence: total ? +(unsupported.score / total).toFixed(2) : 0,
       adapterRequired: true,
       adapter: "adapter-required",
-      reason: `brief 命中「${unsupported.strong.slice(0, 3).join(" / ")}」，属于本包未实现的品类（当前只有平台跳跃与竞技场可编译，塔防有闸门无编译器）。`,
+      reason: `brief 命中「${unsupported.strong.slice(0, 3).join(" / ")}」，属于本包未实现的品类（当前平台跳跃 / 弹幕生存 / 竞技场可编译，塔防有闸门无编译器）。`,
       scores,
       ambiguous: false,
     };
@@ -135,7 +144,12 @@ export function routeBrief(brief) {
     label: top.label,
     confidence: total ? +(top.score / total).toFixed(2) : 0,
     adapterRequired: false,
-    adapter: top.genre === "platformer" ? "parkour-runtime" : "arena-runtime",
+    adapter:
+      top.genre === "platformer"
+        ? "parkour-runtime"
+        : top.genre === "bullet-hell"
+          ? "bullet-hell-runtime"
+          : "arena-runtime",
     reason: `命中 ${top.strong.length} 个强信号（${top.strong.slice(0, 4).join(" / ") || "无"}）${top.weak.length ? `、${top.weak.length} 个弱信号` : ""}。`,
     scores,
     ambiguous,

@@ -1,0 +1,36 @@
+{
+  "schema": "playsmith.brief-to-playable/1",
+  "generatedAt": "2026-12-04T11:03:05.212Z",
+  "brief": "雨夜跑酷，收集光点，躲无人机，有加速带和落地冲击",
+  "route": "platformer",
+  "file": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\01-neon-rain-run-brief.html",
+  "bytes": 46194,
+  "seed": 42,
+  "gate": {
+    "pass": true,
+    "mode": "browser",
+    "state": {
+      "t": 33.92,
+      "phase": "win",
+      "x": 11884,
+      "y": 417,
+      "hp": 100,
+      "coins": 14,
+      "score": 352,
+      "boosts": 4,
+      "impacts": 8,
+      "hash": "6e771141",
+      "seed": 42,
+      "status": "win",
+      "length": 12000
+    },
+    "checks": {
+      "finish": true,
+      "duration": true,
+      "alive": true,
+      "noErrors": true
+    },
+    "errors": [],
+    "screenshot": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\01-neon-rain-run-brief.png"
+  }
+}

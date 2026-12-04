@@ -105,7 +105,7 @@ arena 的 `--preset neon-requiem` 仍是 **10 PASS**、`specHash 92938d38`、HTM
 
 ### 打包复跑
 
-- `playsmith-4.1.skill`：**1.94MB、490 个条目**（含合流评审、交接单、验收原始记录、v9.0 手记、`references/scoring.md`）。
+- `playsmith-4.1.skill`：**2.93MB、559 个条目**（含合流评审、交接单、验收原始记录、v9.0 手记、`references/scoring.md`）。
 - 解包到临时目录、删除 / 不安装 `node_modules` 后复跑：`npm test` **21/21**；`npm run verify:workbench` **17/17**，自动降级为 fixture / static 模式并在输出中标注。
 
 ---

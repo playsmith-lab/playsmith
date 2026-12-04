@@ -1,0 +1,1058 @@
+{
+  "schema": "playsmith.model-loop.local-n5-constrained/2",
+  "generatedAt": "2026-12-04T12:40:13.191Z",
+  "arm": "constrained",
+  "grammar": "json-schema",
+  "repairRetries": 1,
+  "model": {
+    "name": "Qwen2.5-1.5B-Instruct",
+    "file": "../local-15b/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "quant": "Q4_K_M",
+    "runtime": "node-llama-cpp 3.14.2",
+    "device": "local CPU",
+    "contextSize": 2048
+  },
+  "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+  "n": 5,
+  "seeds": [
+    11,
+    42,
+    77,
+    104,
+    135
+  ],
+  "sampling": {
+    "temperature": 0.4,
+    "topK": 40,
+    "topP": 0.9,
+    "maxTokens": 520
+  },
+  "grammarSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 12
+      },
+      "genre": {
+        "enum": [
+          "tower-defense",
+          "action-arena",
+          "shooter",
+          "platformer",
+          "survival"
+        ]
+      },
+      "loop": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "maxLength": 30
+        }
+      },
+      "verbs": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 5,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        }
+      },
+      "metrics": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "nonGoals": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "string"
+        }
+      },
+      "firstMinute": {
+        "type": "string",
+        "minLength": 30,
+        "maxLength": 80
+      }
+    }
+  },
+  "passed": 0,
+  "parseRate": "5/5",
+  "verdict": "FAIL",
+  "taxonomy": {
+    "title_invalid": 5,
+    "metric_invalid": 8,
+    "verb_invalid": 4
+  },
+  "repairTriggeredCount": 5,
+  "repairRecovered": 0,
+  "totalMs": 298331,
+  "results": [
+    {
+      "seed": 11,
+      "status": "ok",
+      "ms": 76044,
+      "raw": "{\n    \"title\": \"3WaveDefense\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家选择三条路线\",\n        \"玩家部署两种塔\",\n        \"玩家面对五波怪兽\"\n    ],\n    \"verbs\": [\n        \"玩家选择\",\n        \"玩家部署\",\n        \"玩家面对\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"玩家选择路线\",\n            \"target\": \"math.random() * 3\",\n            \"why\": \"随机选择一条路线\"\n        },\n        {\n            \"name\": \"玩家部署塔\",\n            \"target\": \"math.random() * 2\",\n            \"why\": \"随机部署一种塔\"\n        },\n        {\n            \"name\": \"玩家对抗怪兽\",\n            \"target\": \"math.random() * 5\",\n            \"why\": \"随机对抗五波怪兽\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不收集资源\",\n        \"玩家不升级塔\",\n        \"玩家不建造新路线\",\n        \"玩家不与对手对战\"\n    ],\n    \"firstMinute\": \"玩家随机选择一条路线，部署一种塔，面对五波怪兽。玩家通过选择路线、部署塔和对抗怪兽来开始游戏。\"\n}",
+      "parsed": {
+        "title": "3WaveDefense",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家选择三条路线",
+          "玩家部署两种塔",
+          "玩家面对五波怪兽"
+        ],
+        "verbs": [
+          "玩家选择",
+          "玩家部署",
+          "玩家面对"
+        ],
+        "metrics": [
+          {
+            "name": "玩家选择路线",
+            "target": "math.random() * 3",
+            "why": "随机选择一条路线"
+          },
+          {
+            "name": "玩家部署塔",
+            "target": "math.random() * 2",
+            "why": "随机部署一种塔"
+          },
+          {
+            "name": "玩家对抗怪兽",
+            "target": "math.random() * 5",
+            "why": "随机对抗五波怪兽"
+          }
+        ],
+        "nonGoals": [
+          "玩家不收集资源",
+          "玩家不升级塔",
+          "玩家不建造新路线",
+          "玩家不与对手对战"
+        ],
+        "firstMinute": "玩家随机选择一条路线，部署一种塔，面对五波怪兽。玩家通过选择路线、部署塔和对抗怪兽来开始游戏。"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"3WaveDefense\""
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 43514,
+          "raw": "{\n    \"title\": \"3WaveDefense\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家选择三条路线\",\n        \"玩家部署两种塔\",\n        \"玩家面对五波怪兽\"\n    ],\n    \"verbs\": [\n        \"玩家选择\",\n        \"玩家部署\",\n        \"玩家面对\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"玩家选择路线\",\n            \"target\": \"math.random() * 3\",\n            \"why\": \"随机选择一条路线\"\n        },\n        {\n            \"name\": \"玩家部署塔\",\n            \"target\": \"math.random() * 2\",\n            \"why\": \"随机部署一种塔\"\n        },\n        {\n            \"name\": \"玩家对抗怪兽\",\n            \"target\": \"math.random() * 5\",\n            \"why\": \"随机对抗五波怪兽\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不收集资源\",\n        \"玩家不升级塔\",\n        \"玩家不建造新路线\",\n        \"玩家不与对手对战\"\n    ],\n    \"firstMinute\": \"玩家随机选择一条路线，部署一种塔，面对五波怪兽。玩家通过选择路线、部署塔和对抗怪兽来开始游戏。\"\n}",
+          "parsed": {
+            "title": "3WaveDefense",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家选择三条路线",
+              "玩家部署两种塔",
+              "玩家面对五波怪兽"
+            ],
+            "verbs": [
+              "玩家选择",
+              "玩家部署",
+              "玩家面对"
+            ],
+            "metrics": [
+              {
+                "name": "玩家选择路线",
+                "target": "math.random() * 3",
+                "why": "随机选择一条路线"
+              },
+              {
+                "name": "玩家部署塔",
+                "target": "math.random() * 2",
+                "why": "随机部署一种塔"
+              },
+              {
+                "name": "玩家对抗怪兽",
+                "target": "math.random() * 5",
+                "why": "随机对抗五波怪兽"
+              }
+            ],
+            "nonGoals": [
+              "玩家不收集资源",
+              "玩家不升级塔",
+              "玩家不建造新路线",
+              "玩家不与对手对战"
+            ],
+            "firstMinute": "玩家随机选择一条路线，部署一种塔，面对五波怪兽。玩家通过选择路线、部署塔和对抗怪兽来开始游戏。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveDefense\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 32530,
+          "raw": "{\n    \"title\": \"3WaveDefense\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家选择三条路线\",\n        \"玩家部署两种塔\",\n        \"玩家面对五波怪兽\"\n    ],\n    \"verbs\": [\n        \"玩家选择\",\n        \"玩家部署\",\n        \"玩家面对\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"玩家选择路线\",\n            \"target\": \"math.random() * 3\",\n            \"why\": \"随机选择一条路线\"\n        },\n        {\n            \"name\": \"玩家部署塔\",\n            \"target\": \"math.random() * 2\",\n            \"why\": \"随机部署一种塔\"\n        },\n        {\n            \"name\": \"玩家对抗怪兽\",\n            \"target\": \"math.random() * 5\",\n            \"why\": \"随机对抗五波怪兽\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不收集资源\",\n        \"玩家不升级塔\",\n        \"玩家不建造新路线\",\n        \"玩家不与对手对战\"\n    ],\n    \"firstMinute\": \"玩家随机选择一条路线，部署一种塔，面对五波怪兽。玩家通过选择路线、部署塔和对抗怪兽来开始游戏。\"\n}",
+          "parsed": {
+            "title": "3WaveDefense",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家选择三条路线",
+              "玩家部署两种塔",
+              "玩家面对五波怪兽"
+            ],
+            "verbs": [
+              "玩家选择",
+              "玩家部署",
+              "玩家面对"
+            ],
+            "metrics": [
+              {
+                "name": "玩家选择路线",
+                "target": "math.random() * 3",
+                "why": "随机选择一条路线"
+              },
+              {
+                "name": "玩家部署塔",
+                "target": "math.random() * 2",
+                "why": "随机部署一种塔"
+              },
+              {
+                "name": "玩家对抗怪兽",
+                "target": "math.random() * 5",
+                "why": "随机对抗五波怪兽"
+              }
+            ],
+            "nonGoals": [
+              "玩家不收集资源",
+              "玩家不升级塔",
+              "玩家不建造新路线",
+              "玩家不与对手对战"
+            ],
+            "firstMinute": "玩家随机选择一条路线，部署一种塔，面对五波怪兽。玩家通过选择路线、部署塔和对抗怪兽来开始游戏。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveDefense\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "status": "ok",
+      "ms": 62784,
+      "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔\",\n        \"玩家升级塔\",\n        \"玩家防御敌方攻击\"\n    ],\n    \"verbs\": [\n        \"建造\",\n        \"升级\",\n        \"防御\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"玩家建造塔\",\n            \"target\": \"class 1\",\n            \"why\": \"为防御敌方攻击\"\n        },\n        {\n            \"name\": \"玩家升级塔\",\n            \"target\": \"class 2\",\n            \"why\": \"为防御敌方攻击\"\n        },\n        {\n            \"name\": \"玩家防御敌方攻击\",\n            \"target\": \"class 3\",\n            \"why\": \"为防御敌方攻击\"\n        }\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"单局3分钟\"\n    ],\n    \"firstMinute\": \"玩家建造1个塔，升级为2级，开始防守第一波敌方攻击。漏怪攻击时扣命，玩家需要及时升级塔和建造更多防御塔。\"\n}",
+      "parsed": {
+        "title": "3WaveTowers",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家建造塔",
+          "玩家升级塔",
+          "玩家防御敌方攻击"
+        ],
+        "verbs": [
+          "建造",
+          "升级",
+          "防御"
+        ],
+        "metrics": [
+          {
+            "name": "玩家建造塔",
+            "target": "class 1",
+            "why": "为防御敌方攻击"
+          },
+          {
+            "name": "玩家升级塔",
+            "target": "class 2",
+            "why": "为防御敌方攻击"
+          },
+          {
+            "name": "玩家防御敌方攻击",
+            "target": "class 3",
+            "why": "为防御敌方攻击"
+          }
+        ],
+        "nonGoals": [
+          "漏怪扣命",
+          "单局3分钟"
+        ],
+        "firstMinute": "玩家建造1个塔，升级为2级，开始防守第一波敌方攻击。漏怪攻击时扣命，玩家需要及时升级塔和建造更多防御塔。"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"3WaveTowers\""
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 37465,
+          "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔\",\n        \"玩家升级塔\",\n        \"玩家防御敌方攻击\"\n    ],\n    \"verbs\": [\n        \"建造\",\n        \"升级\",\n        \"防御\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"玩家建造塔\",\n            \"target\": \"class 1\",\n            \"why\": \"为防御敌方攻击\"\n        },\n        {\n            \"name\": \"玩家升级塔\",\n            \"target\": \"class 2\",\n            \"why\": \"为防御敌方攻击\"\n        },\n        {\n            \"name\": \"玩家防御敌方攻击\",\n            \"target\": \"class 3\",\n            \"why\": \"为防御敌方攻击\"\n        }\n    ],\n    \"nonGoals\": [\n        \"title: \",\"漏怪扣命\",\n        \"title: \",\"单局3分钟\"\n    ],\n    \"firstMinute\": \"玩家建造1个塔，升级为2级，开始防守第一波敌方攻击。漏怪攻击时扣命，玩家需要及时升级塔和建造更多防御塔。\"\n}",
+          "parsed": {
+            "title": "3WaveTowers",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家建造塔",
+              "玩家升级塔",
+              "玩家防御敌方攻击"
+            ],
+            "verbs": [
+              "建造",
+              "升级",
+              "防御"
+            ],
+            "metrics": [
+              {
+                "name": "玩家建造塔",
+                "target": "class 1",
+                "why": "为防御敌方攻击"
+              },
+              {
+                "name": "玩家升级塔",
+                "target": "class 2",
+                "why": "为防御敌方攻击"
+              },
+              {
+                "name": "玩家防御敌方攻击",
+                "target": "class 3",
+                "why": "为防御敌方攻击"
+              }
+            ],
+            "nonGoals": [
+              "title: ",
+              "漏怪扣命",
+              "title: ",
+              "单局3分钟"
+            ],
+            "firstMinute": "玩家建造1个塔，升级为2级，开始防守第一波敌方攻击。漏怪攻击时扣命，玩家需要及时升级塔和建造更多防御塔。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveTowers\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 25319,
+          "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔\",\n        \"玩家升级塔\",\n        \"玩家防御敌方攻击\"\n    ],\n    \"verbs\": [\n        \"建造\",\n        \"升级\",\n        \"防御\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"玩家建造塔\",\n            \"target\": \"class 1\",\n            \"why\": \"为防御敌方攻击\"\n        },\n        {\n            \"name\": \"玩家升级塔\",\n            \"target\": \"class 2\",\n            \"why\": \"为防御敌方攻击\"\n        },\n        {\n            \"name\": \"玩家防御敌方攻击\",\n            \"target\": \"class 3\",\n            \"why\": \"为防御敌方攻击\"\n        }\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"单局3分钟\"\n    ],\n    \"firstMinute\": \"玩家建造1个塔，升级为2级，开始防守第一波敌方攻击。漏怪攻击时扣命，玩家需要及时升级塔和建造更多防御塔。\"\n}",
+          "parsed": {
+            "title": "3WaveTowers",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家建造塔",
+              "玩家升级塔",
+              "玩家防御敌方攻击"
+            ],
+            "verbs": [
+              "建造",
+              "升级",
+              "防御"
+            ],
+            "metrics": [
+              {
+                "name": "玩家建造塔",
+                "target": "class 1",
+                "why": "为防御敌方攻击"
+              },
+              {
+                "name": "玩家升级塔",
+                "target": "class 2",
+                "why": "为防御敌方攻击"
+              },
+              {
+                "name": "玩家防御敌方攻击",
+                "target": "class 3",
+                "why": "为防御敌方攻击"
+              }
+            ],
+            "nonGoals": [
+              "漏怪扣命",
+              "单局3分钟"
+            ],
+            "firstMinute": "玩家建造1个塔，升级为2级，开始防守第一波敌方攻击。漏怪攻击时扣命，玩家需要及时升级塔和建造更多防御塔。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveTowers\""
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 77,
+      "status": "ok",
+      "ms": 55017,
+      "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔\",\n        \"玩家建造塔\",\n        \"玩家建造塔\"\n    ],\n    \"verbs\": [\n        \"玩家建造\",\n        \"玩家建造\",\n        \"玩家建造\"\n    ],\n    \"metrics\": [\n        {\"name\": \"生命值\", \"target\": \"生命值\", \"why\": \"玩家在第一分钟建造生命值为100的塔。\"},\n        {\"name\": \"攻击力\", \"target\": \"攻击力\", \"why\": \"玩家在第一分钟建造攻击力为20的塔。\"},\n        {\"name\": \"防御力\", \"target\": \"防御力\", \"why\": \"玩家在第一分钟建造防御力为30的塔。\"}\n    ],\n    \"nonGoals\": [\n        \"玩家建造\",\n        \"玩家建造\",\n        \"玩家建造\"\n    ],\n    \"firstMinute\": \"玩家在第一分钟建造生命值为100的塔，攻击力为20的塔，防御力为30的塔，生命值为50的塔。\"\n}",
+      "parsed": {
+        "title": "3WaveTowers",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家建造塔",
+          "玩家建造塔",
+          "玩家建造塔"
+        ],
+        "verbs": [
+          "玩家建造",
+          "玩家建造",
+          "玩家建造"
+        ],
+        "metrics": [
+          {
+            "name": "生命值",
+            "target": "生命值",
+            "why": "玩家在第一分钟建造生命值为100的塔。"
+          },
+          {
+            "name": "攻击力",
+            "target": "攻击力",
+            "why": "玩家在第一分钟建造攻击力为20的塔。"
+          },
+          {
+            "name": "防御力",
+            "target": "防御力",
+            "why": "玩家在第一分钟建造防御力为30的塔。"
+          }
+        ],
+        "nonGoals": [
+          "玩家建造",
+          "玩家建造",
+          "玩家建造"
+        ],
+        "firstMinute": "玩家在第一分钟建造生命值为100的塔，攻击力为20的塔，防御力为30的塔，生命值为50的塔。"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"3WaveTowers\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"生命值\",\"target\":\"生命值\",\"why\":\"玩家在第一分钟建造生命值为100的塔。\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"攻击力\",\"target\":\"攻击力\",\"why\":\"玩家在第一分钟建造攻击力为20的塔。\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"防御力\",\"target\":\"防御力\",\"why\":\"玩家在第一分钟建造防御力为30的塔。\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 30675,
+          "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔\",\n        \"title: \", \"class: \" ],\"verbs\": [\n        \"name\",\"why\",\n        \"name\",\"why\",\n        \"name\" ],\"metrics\": [\n        {\"name\":\"生命值\",\"target\": \"],\",\"why\":\"玩家在第一分钟建造生命值为100的塔。\"\n        },{\"name\":\"攻击力\",\"target\": \"],\",\"why\":\"玩家在第一分钟建造攻击力为20的塔。\"\n        },{\"name\":\"防御力\",\"target\": \"],\",\"why\":\"玩家在第一分钟建造防御力为30的塔。\"\n        },{\"name\":\"生命值\",\"target\": \"],\",\"why\":\"玩家在第一分钟建造生命值为50的塔。\"\n        }],\n    \"nonGoals\": [\n        \"name\",\"why\",\n        \"name\",\"why\"\n    ],\"firstMinute\": \"玩家在第一分钟建造生命值为100的塔，攻击力为20的塔，防御力为30的塔，生命值为50的塔。\"\n}",
+          "parsed": {
+            "title": "3WaveTowers",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家建造塔",
+              "title: ",
+              "class: "
+            ],
+            "verbs": [
+              "name",
+              "why",
+              "name",
+              "why",
+              "name"
+            ],
+            "metrics": [
+              {
+                "name": "生命值",
+                "target": "],",
+                "why": "玩家在第一分钟建造生命值为100的塔。"
+              },
+              {
+                "name": "攻击力",
+                "target": "],",
+                "why": "玩家在第一分钟建造攻击力为20的塔。"
+              },
+              {
+                "name": "防御力",
+                "target": "],",
+                "why": "玩家在第一分钟建造防御力为30的塔。"
+              },
+              {
+                "name": "生命值",
+                "target": "],",
+                "why": "玩家在第一分钟建造生命值为50的塔。"
+              }
+            ],
+            "nonGoals": [
+              "name",
+              "why",
+              "name",
+              "why"
+            ],
+            "firstMinute": "玩家在第一分钟建造生命值为100的塔，攻击力为20的塔，防御力为30的塔，生命值为50的塔。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveTowers\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[0]=\"name\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"why\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"name\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[3]=\"why\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[4]=\"name\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"生命值\",\"target\":\"],\",\"why\":\"玩家在第一分钟建造生命值为100的塔。\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"攻击力\",\"target\":\"],\",\"why\":\"玩家在第一分钟建造攻击力为20的塔。\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"防御力\",\"target\":\"],\",\"why\":\"玩家在第一分钟建造防御力为30的塔。\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[3]={\"name\":\"生命值\",\"target\":\"],\",\"why\":\"玩家在第一分钟建造生命值为50的塔。\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 24342,
+          "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔\",\n        \"玩家建造塔\",\n        \"玩家建造塔\"\n    ],\n    \"verbs\": [\n        \"玩家建造\",\n        \"玩家建造\",\n        \"玩家建造\"\n    ],\n    \"metrics\": [\n        {\"name\": \"生命值\", \"target\": \"生命值\", \"why\": \"玩家在第一分钟建造生命值为100的塔。\"},\n        {\"name\": \"攻击力\", \"target\": \"攻击力\", \"why\": \"玩家在第一分钟建造攻击力为20的塔。\"},\n        {\"name\": \"防御力\", \"target\": \"防御力\", \"why\": \"玩家在第一分钟建造防御力为30的塔。\"}\n    ],\n    \"nonGoals\": [\n        \"玩家建造\",\n        \"玩家建造\",\n        \"玩家建造\"\n    ],\n    \"firstMinute\": \"玩家在第一分钟建造生命值为100的塔，攻击力为20的塔，防御力为30的塔，生命值为50的塔。\"\n}",
+          "parsed": {
+            "title": "3WaveTowers",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家建造塔",
+              "玩家建造塔",
+              "玩家建造塔"
+            ],
+            "verbs": [
+              "玩家建造",
+              "玩家建造",
+              "玩家建造"
+            ],
+            "metrics": [
+              {
+                "name": "生命值",
+                "target": "生命值",
+                "why": "玩家在第一分钟建造生命值为100的塔。"
+              },
+              {
+                "name": "攻击力",
+                "target": "攻击力",
+                "why": "玩家在第一分钟建造攻击力为20的塔。"
+              },
+              {
+                "name": "防御力",
+                "target": "防御力",
+                "why": "玩家在第一分钟建造防御力为30的塔。"
+              }
+            ],
+            "nonGoals": [
+              "玩家建造",
+              "玩家建造",
+              "玩家建造"
+            ],
+            "firstMinute": "玩家在第一分钟建造生命值为100的塔，攻击力为20的塔，防御力为30的塔，生命值为50的塔。"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveTowers\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"生命值\",\"target\":\"生命值\",\"why\":\"玩家在第一分钟建造生命值为100的塔。\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"攻击力\",\"target\":\"攻击力\",\"why\":\"玩家在第一分钟建造攻击力为20的塔。\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"防御力\",\"target\":\"防御力\",\"why\":\"玩家在第一分钟建造防御力为30的塔。\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 104,
+      "status": "ok",
+      "ms": 60320,
+      "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复做的动作：\",\n        \"go to the next level\",\n        \"build and upgrade towers\",\n        \"attack enemy towers\"\n    ],\n    \"verbs\": [\n        \"go\",\n        \"play\",\n        \"play\",\n        \"play\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不做什么：\",\n        \"go to the next level\",\n        \"build and upgrade towers\",\n        \"attack enemy towers\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么：玩家开始建造第一个塔，然后开始攻击第一个敌人的塔\"\n}",
+      "parsed": {
+        "title": "3WaveTowers",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家重复做的动作：",
+          "go to the next level",
+          "build and upgrade towers",
+          "attack enemy towers"
+        ],
+        "verbs": [
+          "go",
+          "play",
+          "play",
+          "play"
+        ],
+        "metrics": [
+          {
+            "name": "生命值",
+            "target": "bytes",
+            "why": "玩家的生命值会逐渐减少"
+          },
+          {
+            "name": "生命值",
+            "target": "bytes",
+            "why": "玩家的生命值会逐渐减少"
+          },
+          {
+            "name": "生命值",
+            "target": "bytes",
+            "why": "玩家的生命值会逐渐减少"
+          }
+        ],
+        "nonGoals": [
+          "玩家不做什么：",
+          "go to the next level",
+          "build and upgrade towers",
+          "attack enemy towers"
+        ],
+        "firstMinute": "玩家第一分钟具体做什么：玩家开始建造第一个塔，然后开始攻击第一个敌人的塔"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"3WaveTowers\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[0]=\"go\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[1]=\"play\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[2]=\"play\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[3]=\"play\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 36905,
+          "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复做的动作：\",\n        \"go to the next level\",\n        \"build and upgrade towers\",\n        \"attack enemy towers\"\n    ],\n    \"verbs\": [\n        \"go\",\n        \"play\",\n        \"play\",\n        \"play\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不做什么：\",\n        \"go to the next level\",\n        \"build and upgrade towers\",\n        \"attack enemy towers\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么：玩家开始建造第一个塔，然后开始攻击第一个敌人的塔\"\n}",
+          "parsed": {
+            "title": "3WaveTowers",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复做的动作：",
+              "go to the next level",
+              "build and upgrade towers",
+              "attack enemy towers"
+            ],
+            "verbs": [
+              "go",
+              "play",
+              "play",
+              "play"
+            ],
+            "metrics": [
+              {
+                "name": "生命值",
+                "target": "bytes",
+                "why": "玩家的生命值会逐渐减少"
+              },
+              {
+                "name": "生命值",
+                "target": "bytes",
+                "why": "玩家的生命值会逐渐减少"
+              },
+              {
+                "name": "生命值",
+                "target": "bytes",
+                "why": "玩家的生命值会逐渐减少"
+              }
+            ],
+            "nonGoals": [
+              "玩家不做什么：",
+              "go to the next level",
+              "build and upgrade towers",
+              "attack enemy towers"
+            ],
+            "firstMinute": "玩家第一分钟具体做什么：玩家开始建造第一个塔，然后开始攻击第一个敌人的塔"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveTowers\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[0]=\"go\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[3]=\"play\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 23415,
+          "raw": "{\n    \"title\": \"3WaveTowers\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家重复做的动作：\",\n        \"go to the next level\",\n        \"build and upgrade towers\",\n        \"attack enemy towers\"\n    ],\n    \"verbs\": [\n        \"go\",\n        \"play\",\n        \"play\",\n        \"play\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"bytes\",\n            \"why\": \"玩家的生命值会逐渐减少\"\n        }\n    ],\n    \"nonGoals\": [\n        \"玩家不做什么：\",\n        \"go to the next level\",\n        \"build and upgrade towers\",\n        \"attack enemy towers\"\n    ],\n    \"firstMinute\": \"玩家第一分钟具体做什么：玩家开始建造第一个塔，然后开始攻击第一个敌人的塔\"\n}",
+          "parsed": {
+            "title": "3WaveTowers",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家重复做的动作：",
+              "go to the next level",
+              "build and upgrade towers",
+              "attack enemy towers"
+            ],
+            "verbs": [
+              "go",
+              "play",
+              "play",
+              "play"
+            ],
+            "metrics": [
+              {
+                "name": "生命值",
+                "target": "bytes",
+                "why": "玩家的生命值会逐渐减少"
+              },
+              {
+                "name": "生命值",
+                "target": "bytes",
+                "why": "玩家的生命值会逐渐减少"
+              },
+              {
+                "name": "生命值",
+                "target": "bytes",
+                "why": "玩家的生命值会逐渐减少"
+              }
+            ],
+            "nonGoals": [
+              "玩家不做什么：",
+              "go to the next level",
+              "build and upgrade towers",
+              "attack enemy towers"
+            ],
+            "firstMinute": "玩家第一分钟具体做什么：玩家开始建造第一个塔，然后开始攻击第一个敌人的塔"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveTowers\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[0]=\"go\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[1]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[2]=\"play\""
+            },
+            {
+              "code": "verb_invalid",
+              "msg": "verbs[3]=\"play\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[2]={\"name\":\"生命值\",\"target\":\"bytes\",\"why\":\"玩家的生命值会逐渐减少\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    },
+    {
+      "seed": 135,
+      "status": "ok",
+      "ms": 44166,
+      "raw": "{\n    \"title\": \"3WaveDefense\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔防\",\n        \"玩家升级塔防\",\n        \"玩家调整策略\"\n    ],\n    \"verbs\": [\n        \"建造\",\n        \"升级\",\n        \"调整\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"伤害\",\n            \"target\": \"value\",\n            \"why\": \"玩家攻击敌人\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"value\",\n            \"why\": \"玩家防御敌人\"\n        }\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"漏怪扣命\",\n        \"漏怪扣命\",\n        \"漏怪扣命\"\n    ],\n    \"firstMinute\": \"玩家选择塔防位置，开始第一波攻击，玩家观察敌人的行动，调整策略\"\n}",
+      "parsed": {
+        "title": "3WaveDefense",
+        "genre": "tower-defense",
+        "loop": [
+          "玩家建造塔防",
+          "玩家升级塔防",
+          "玩家调整策略"
+        ],
+        "verbs": [
+          "建造",
+          "升级",
+          "调整"
+        ],
+        "metrics": [
+          {
+            "name": "伤害",
+            "target": "value",
+            "why": "玩家攻击敌人"
+          },
+          {
+            "name": "生命值",
+            "target": "value",
+            "why": "玩家防御敌人"
+          }
+        ],
+        "nonGoals": [
+          "漏怪扣命",
+          "漏怪扣命",
+          "漏怪扣命",
+          "漏怪扣命"
+        ],
+        "firstMinute": "玩家选择塔防位置，开始第一波攻击，玩家观察敌人的行动，调整策略"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"3WaveDefense\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"伤害\",\"target\":\"value\",\"why\":\"玩家攻击敌人\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"生命值\",\"target\":\"value\",\"why\":\"玩家防御敌人\"}"
+        }
+      ],
+      "pass": false,
+      "repairTriggered": true,
+      "attempts": [
+        {
+          "round": 1,
+          "ms": 25788,
+          "raw": "{\n    \"title\": \"3WaveDefense\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔防\",\n        \"玩家升级塔防\",\n        \"玩家调整策略\"\n    ],\n    \"verbs\": [\n        \"建造\",\n        \"升级\",\n        \"调整\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"伤害\",\n            \"target\": \"value\",\n            \"why\": \"玩家攻击敌人\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"value\",\n            \"why\": \"玩家防御敌人\"\n        }\n    ],\n    \"nonGoals\": [\n        \"title\",\n        \"title\",\n        \"title\",\n        \"title\"\n    ],\n    \"firstMinute\": \"玩家选择塔防位置，开始第一波攻击，玩家观察敌人的行动，调整策略\"\n}",
+          "parsed": {
+            "title": "3WaveDefense",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家建造塔防",
+              "玩家升级塔防",
+              "玩家调整策略"
+            ],
+            "verbs": [
+              "建造",
+              "升级",
+              "调整"
+            ],
+            "metrics": [
+              {
+                "name": "伤害",
+                "target": "value",
+                "why": "玩家攻击敌人"
+              },
+              {
+                "name": "生命值",
+                "target": "value",
+                "why": "玩家防御敌人"
+              }
+            ],
+            "nonGoals": [
+              "title",
+              "title",
+              "title",
+              "title"
+            ],
+            "firstMinute": "玩家选择塔防位置，开始第一波攻击，玩家观察敌人的行动，调整策略"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveDefense\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"伤害\",\"target\":\"value\",\"why\":\"玩家攻击敌人\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"生命值\",\"target\":\"value\",\"why\":\"玩家防御敌人\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        },
+        {
+          "round": 2,
+          "ms": 18378,
+          "raw": "{\n    \"title\": \"3WaveDefense\",\n    \"genre\": \"tower-defense\",\n    \"loop\": [\n        \"玩家建造塔防\",\n        \"玩家升级塔防\",\n        \"玩家调整策略\"\n    ],\n    \"verbs\": [\n        \"建造\",\n        \"升级\",\n        \"调整\"\n    ],\n    \"metrics\": [\n        {\n            \"name\": \"伤害\",\n            \"target\": \"value\",\n            \"why\": \"玩家攻击敌人\"\n        },\n        {\n            \"name\": \"生命值\",\n            \"target\": \"value\",\n            \"why\": \"玩家防御敌人\"\n        }\n    ],\n    \"nonGoals\": [\n        \"漏怪扣命\",\n        \"漏怪扣命\",\n        \"漏怪扣命\",\n        \"漏怪扣命\"\n    ],\n    \"firstMinute\": \"玩家选择塔防位置，开始第一波攻击，玩家观察敌人的行动，调整策略\"\n}",
+          "parsed": {
+            "title": "3WaveDefense",
+            "genre": "tower-defense",
+            "loop": [
+              "玩家建造塔防",
+              "玩家升级塔防",
+              "玩家调整策略"
+            ],
+            "verbs": [
+              "建造",
+              "升级",
+              "调整"
+            ],
+            "metrics": [
+              {
+                "name": "伤害",
+                "target": "value",
+                "why": "玩家攻击敌人"
+              },
+              {
+                "name": "生命值",
+                "target": "value",
+                "why": "玩家防御敌人"
+              }
+            ],
+            "nonGoals": [
+              "漏怪扣命",
+              "漏怪扣命",
+              "漏怪扣命",
+              "漏怪扣命"
+            ],
+            "firstMinute": "玩家选择塔防位置，开始第一波攻击，玩家观察敌人的行动，调整策略"
+          },
+          "errors": [
+            {
+              "code": "title_invalid",
+              "msg": "title=\"3WaveDefense\""
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[0]={\"name\":\"伤害\",\"target\":\"value\",\"why\":\"玩家攻击敌人\"}"
+            },
+            {
+              "code": "metric_invalid",
+              "msg": "metrics[1]={\"name\":\"生命值\",\"target\":\"value\",\"why\":\"玩家防御敌人\"}"
+            }
+          ],
+          "status": "ok",
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

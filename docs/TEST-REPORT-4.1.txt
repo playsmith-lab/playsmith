@@ -1,50 +1,45 @@
-PLAYSMITH 4.1 · 验收原始记录
-========================================
-日期：2026-12-04
-环境：Windows / Node v22.23.2 / npm 10.9.8
+PLAYSMITH 4.1 FINAL ACCEPTANCE — 2026-12-04 (UTC+8)
 仓库：C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
-命令：npm run verify / npm test / npm run verify:workbench / npm run parkour
+说明：以下为最终复跑原始 stdout 汇总；解包复跑见 package-unpack-check-4.1.json。
 
-结论：
-- npm run verify           9 PASS / 0 FAIL / 0 SKIP
-- npm test                 21/21 组通过，跳过 0 组
-- npm run verify:workbench 17 PASS / 0 FAIL（live 探针 + Studio 自检）
-- npm run parkour          8 PASS / 0 FAIL
-
-说明：本文件保留命令的原始 stdout，不做二次改写。页面审计另见 dist/page-audit-4.1.json。
-
-========================================
-1. npm run verify
-========================================
-
+===== verify-final-4.1.1.log =====
+=== [verify-4.1.1] 2026-12-04 21:12:53 +08:00
+cmd: npm run verify
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 99632
+--- stdout/stderr ---
 
 > playsmith@4.1.0 verify
 > node scripts/verify-all.mjs
 
 
 PLAYSMITH 离线验收汇总
-临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-5lU2Dm（跑完自动清理）
+临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Ic4OW9（跑完自动清理）
 
-#  验收项                                    结果    退出码  耗时       摘要                                                                                                      
--  -------------------------------------  ----  ---  -------  --------------------------------------------------------------------------------------------------------
-1  竞技场 27 局 + 10 项闸门                      PASS  0    16919ms  [RUNNER] verdict -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-5lU2Dm\run\verdict.md    
-2  可复现性（同参数指纹一致 / 换 brief 指纹不同）           PASS  0    42185ms  [VERIFY] 证据 -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-5lU2Dm\verify\verify.json     
-3  塔防 4 项闸门                               PASS  0    607ms    PASS TD-04 防御开火生效（塔建得起来、打得中）                                                                            
-4  跑酷 8 项闸门（品类路由 / 完赛 / 加速带 / 落地冲击）       PASS  0    206ms    [parkour] 8 PASS / 0 FAIL → C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-5lU2Dm\parkour.md
-5  行为探针（塔防 / 平台 / 弹幕）                     PASS  0    319ms    PASS 弹幕 6/6 (35ms)                                                                                      
-6  状态覆盖探针                                 PASS  0    224ms    弹幕                       38           56   0.789     18  PASS                                           
-7  模型实测台离线自检（不算模型成绩）                      PASS  0    16851ms  }                                                                                                       
-8  Workbench 合同 + NPC + GX10 + 闸门 + 模板路由  PASS  0    7144ms   合计：17 PASS / 0 FAIL                                                                                     
-9  GAZE 症状卡路由自检                           PASS  0    105ms    自测结果：5/5 通过                                                                                             
+#   验收项                                                     结果    退出码  耗时       摘要                                                                                                      
+--  ------------------------------------------------------  ----  ---  -------  --------------------------------------------------------------------------------------------------------
+1   竞技场 27 局 + 10 项闸门                                       PASS  0    19932ms  [RUNNER] verdict -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Ic4OW9\run\verdict.md    
+2   可复现性（同参数指纹一致 / 换 brief 指纹不同）                            PASS  0    49002ms  [VERIFY] 证据 -> C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Ic4OW9\verify\verify.json     
+3   塔防 4 项闸门                                                PASS  0    836ms    PASS TD-04 防御开火生效（塔建得起来、打得中）                                                                            
+4   跑酷 8 项闸门（品类路由 / 完赛 / 加速带 / 落地冲击）                        PASS  0    283ms    [parkour] 8 PASS / 0 FAIL → C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Ic4OW9\parkour.md
+5   弹幕生存 7 项闸门（品类落地 / 5 种子存活 / 击杀 / 有限值 / Boss / 确定性 / 时长）  PASS  0    239ms    [bh] 7 PASS / 0 FAIL → C:\Users\Administrator\AppData\Local\Temp\playsmith-verify-Ic4OW9\bh.md          
+6   行为探针（塔防 / 平台 / 弹幕）                                      PASS  0    393ms    PASS 弹幕 6/6 (39ms)                                                                                      
+7   状态覆盖探针                                                  PASS  0    283ms    弹幕                       38           56   0.789     18  PASS                                           
+8   模型实测台离线自检（不算模型成绩）                                       PASS  0    19969ms  }                                                                                                       
+9   Workbench 合同 + NPC + GX10 + 闸门 + 模板路由                   PASS  0    7751ms   合计：17 PASS / 0 FAIL                                                                                     
+10  GAZE 症状卡路由自检                                            PASS  0    121ms    自测结果：5/5 通过                                                                                             
 
-合计：9 PASS / 0 FAIL / 0 SKIP
-
-
-========================================
-2. npm test
-========================================
+合计：10 PASS / 0 FAIL / 0 SKIP
 
 
+===== test-final-4.1.1.log =====
+=== [test-4.1.1] 2026-12-04 21:13:27 +08:00
+cmd: npm test
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 20720
+--- stdout/stderr ---
 
 > playsmith@4.1.0 test
 > node tests/run-tests.mjs
@@ -99,9 +94,9 @@ PASS 规格静态校验（examples/specs 全量）（exit 0）
 自检汇总：4 PASS / 0 FAIL / 1 SKIP（共 5 项）
 [TEST] PASS · 技能自检
 {"templates":3,"passed":18,"total":18,"allPass":true}
-PASS 塔防 6/6 (21ms)
-PASS 平台跳跃 6/6 (5ms)
-PASS 弹幕 6/6 (30ms)
+PASS 塔防 6/6 (24ms)
+PASS 平台跳跃 6/6 (4ms)
+PASS 弹幕 6/6 (39ms)
 [TEST] PASS · 三模板行为探针
 
 PLAYSMITH BEHAVIOR COVERAGE
@@ -197,54 +192,64 @@ PLAYSMITH GATE · undefined · PASS  6/6
 [TEST] PASS · 路由 · 平台跳跃 → 跑酷运行时
 [route-case] PASS · tower-defense/template-ready · 双线交叉塔防：4 波、减速与输出两种塔、漏怪扣命
 [TEST] PASS · 路由 · 塔防 → 模板 + 合同
-[route-case] PASS · bullet-hell/template-ready · 环形弹幕地狱，三阶段 Boss
-[TEST] PASS · 路由 · 弹幕 → 模板
+[route-case] PASS · bullet-hell/compiled-ready · 环形弹幕地狱，三阶段 Boss
+[TEST] PASS · 路由 · 弹幕 → 编译链路
+[BH-TEST] PASS · spec / 哈希稳定（同 brief 同 seed 同哈希，换 brief 换哈希）
+[BH-TEST] PASS · runtime 5 种子全 win（HP>0、击杀≥30、数值有限）
+[BH-TEST] PASS · 页面可重复生成（两次渲染字节一致；与已提交成品哈希一致）
+[BH-TEST] PASS · 探针字段契约（probeState 必备字段齐全）
+[BH-TEST] 4/4 组通过
+[TEST] PASS · 弹幕运行时离线测试
 [route-case] PASS · unknown/contract-only · 做一个联机 RPG，带剧情分支
 [TEST] PASS · 路由 · RPG → 只出合同
-[TEST] 21/21 组通过，跳过 0 组
+[TEST] 22/22 组通过，跳过 0 组
 
 
-========================================
-3. npm run verify:workbench
-========================================
-
-
+===== verify-workbench-final-4.1.1.log =====
+=== [verify-workbench-4.1.1] 2026-12-04 21:13:49 +08:00
+cmd: npm run verify:workbench
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 8488
+--- stdout/stderr ---
 
 > playsmith@4.1.0 verify:workbench
 > node scripts/verify-workbench.mjs
 
 
 PLAYSMITH WORKBENCH 验收汇总
-临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-U2n8R7（跑完自动清理）
+临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-4mIACs（跑完自动清理）
 
 #   验收项                                                结果    耗时      末行                                                                                                                                     
 --  -------------------------------------------------  ----  ------  ---------------------------------------------------------------------------------------------------------------------------------------
-1   contract: 一命弹幕竞技场，敌人会分…                            PASS  115ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-U2n8R7\arena.md                                                           
-2   contract: 双线交叉塔防：4 波、减…                            PASS  116ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-U2n8R7\td.md                                                              
-3   contract: 平台跳跃：重力、落地判定…                            PASS  115ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-U2n8R7\plat.md                                                            
-4   contract: unknown genre 不冒充 arena                  PASS  122ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-U2n8R7\rpg.md                                                             
-5   NPC 模拟 60s / 3 NPC / PASS                          PASS  138ms   no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.                                                            
-6   GX10 单模型预算 32B INT4 64k FIT                        PASS  111ms   note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
-7   GX10 全表 5 行                                        PASS  110ms   rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.                                                          
-8   探针闸门 8/8 PASS                                      PASS  111ms     ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号                                                                                               
-9   NPC 闸门 6/6 PASS                                    PASS  113ms     ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态                                                                                          
-10  32 张可执行卡                                           PASS  108ms   cards=32                                                                                                                               
-11  路由: 塔防 → 合同 + 模板 + 4 闸门                            PASS  867ms   note: 本包提供的是可玩 tower-defense 模板 + 通用探针，不是“按这句话生成了一套新 tower-defense 关卡”；brief 里的数值由合同锁，模板参数化尚未接入，别把模板说成生成器。                             
-12  路由: 平台跳跃 → 跑酷运行时（编译 + 8 闸门）                        PASS  564ms   note: platformer 走 parkour-runtime：同一份运行时既生成 HTML，也被 8 条跑酷闸门 import；不是 skyline 模板换皮。                                                   
-13  路由: 未知品类 → 只出合同，不映射 arena                          PASS  251ms   note: 当前参考运行时没有该品类适配器；合同已写明 adapter-required，禁止映射成 arena 充数。                                                                           
-14  路由: arena → 走原 compile 路径                          PASS  239ms   note: arena 走原有 compile.mjs；核心运行时与 10 项闸门不动。                                                                                           
-15  探针 5 函数 live（reset/step/snapshot/metrics，3 seeds）  PASS  1827ms    verdict: PASS  → C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-U2n8R7\probe-live.json                                       
-16  有界修复 6 轮（3 accepted / 3 rolled back）               PASS  215ms   }                                                                                                                                      
-17  Creator Console ?selftest=1（真浏览器）                  PASS  1424ms  mode=browser title=SELFTEST PASS                                                                                                       
+1   contract: 一命弹幕竞技场，敌人会分…                            PASS  123ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-4mIACs\arena.md                                                           
+2   contract: 双线交叉塔防：4 波、减…                            PASS  116ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-4mIACs\td.md                                                              
+3   contract: 平台跳跃：重力、落地判定…                            PASS  112ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-4mIACs\plat.md                                                            
+4   contract: unknown genre 不冒充 arena                  PASS  122ms   wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-4mIACs\rpg.md                                                             
+5   NPC 模拟 60s / 3 NPC / PASS                          PASS  160ms   no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.                                                            
+6   GX10 单模型预算 32B INT4 64k FIT                        PASS  141ms   note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
+7   GX10 全表 5 行                                        PASS  131ms   rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.                                                          
+8   探针闸门 8/8 PASS                                      PASS  134ms     ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号                                                                                               
+9   NPC 闸门 6/6 PASS                                    PASS  146ms     ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态                                                                                          
+10  32 张可执行卡                                           PASS  116ms   cards=32                                                                                                                               
+11  路由: 塔防 → 合同 + 模板 + 4 闸门                            PASS  1102ms  note: 本包提供的是可玩 tower-defense 模板 + 通用探针，不是“按这句话生成了一套新 tower-defense 关卡”；brief 里的数值由合同锁，模板参数化尚未接入，别把模板说成生成器。                             
+12  路由: 平台跳跃 → 跑酷运行时（编译 + 8 闸门）                        PASS  628ms   note: platformer 走 parkour-runtime：同一份运行时既生成 HTML，也被 8 条跑酷闸门 import；不是 skyline 模板换皮。                                                   
+13  路由: 未知品类 → 只出合同，不映射 arena                          PASS  269ms   note: 当前参考运行时没有该品类适配器；合同已写明 adapter-required，禁止映射成 arena 充数。                                                                           
+14  路由: arena → 走原 compile 路径                          PASS  265ms   note: arena 走原有 compile.mjs；核心运行时与 10 项闸门不动。                                                                                           
+15  探针 5 函数 live（reset/step/snapshot/metrics，3 seeds）  PASS  1982ms    verdict: PASS  → C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-4mIACs\probe-live.json                                       
+16  有界修复 6 轮（3 accepted / 3 rolled back）               PASS  224ms   }                                                                                                                                      
+17  Creator Console ?selftest=1（真浏览器）                  PASS  1523ms  mode=browser title=SELFTEST PASS                                                                                                       
 
 合计：17 PASS / 0 FAIL
 
 
-========================================
-4. npm run parkour
-========================================
-
-
+===== parkour-final-4.1.1.log =====
+=== [parkour-4.1.1] 2026-12-04 21:14:02 +08:00
+cmd: npm run parkour
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 881
+--- stdout/stderr ---
 
 > playsmith@4.1.0 parkour
 > node skills/playsmith-3.0/scripts/gates-parkour.mjs
@@ -260,252 +265,286 @@ PLAYSMITH WORKBENCH 验收汇总
 [parkour] 8 PASS / 0 FAIL → C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1\evidence\parkour-verdict.md
 
 
-========================================
-5. Studio 自检：file:// 与 http://
-========================================
+===== playables-check-final-4.1.1.log =====
+=== [playables-check-4.1.1] 2026-12-04 21:14:49 +08:00
+cmd: npm run playables:check
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 36178
+--- stdout/stderr ---
+
+> playsmith@4.1.0 playables:check
+> node playables/gates.mjs && node playables/gate-04.mjs && node runtime-smoke/gate.mjs
+
+PASS platformer {"完成 30–60 秒单局":true,"到达终点":true,"无掉血/无卡死":true,"hash 8 位存在（仅格式校验，不作复现证明）":true,"无 console/page error":true,"截图非空":true,"同种子两次独立加载 hash 一致":true}
+PASS tower-defense {"8 波清空":true,"生存":true,"有塔/有击杀":true,"30–60 秒自动演示":true,"hash 8 位存在（仅格式校验，不作复现证明）":true,"无 console/page error":true,"截图非空":true,"同种子两次独立加载 hash 一致":true}
+PASS 3d-arena {"45 秒生存":true,"有击杀/有命中":true,"存活":true,"无 NaN":true,"hash 8 位存在（仅格式校验，不作复现证明）":true,"无 console/page error":true,"截图非空":true,"同种子两次独立加载 hash 一致":true}
+PASS bullet-hell {"45s 生存完成（phase=won, t≥44.9）":true,"击杀 ≥ 30":true,"存活 HP > 0":true,"坐标/血量/分数有限":true,"hash 8 位存在（仅格式校验，不作复现证明）":true,"无 console/page error":true,"截图非空":true,"同种子两次独立加载 hash 一致":true}
+# PLAYSMITH 4.1 · 四个成品实跑闸门
+
+- 引擎：Chromium headless + SwiftShader
+- 视口：1280×720
+- 生成：2026-12-04T13:14:33.631Z
+- 确定性：每个 case 两个全新页面、同一 seed 各跑一次，比对 state.hash；全部门判 equal=true
+
+| 成品 | 运行时 | 结果 | 关键证据 | 同种子双跑 hash |
+| --- | --- | --- | --- | --- |
+| NEON RAIN RUN | Canvas 2D | PASS | 33.92s 完赛 · 14/26 光点 · hash 6e771141 | 6e771141 / 6e771141 · 一致 |
+| CIRCUIT SIEGE | Canvas 2D | PASS | 8/8 波 · 156 击杀 · 12 命 · 128.42s 游戏时 | EBC6208B / EBC6208B · 一致 |
+| VOID ARENA 3D | WebGL 1.0 | PASS | 45s 生存 · 39 击杀 · 88 HP · 6e511b2e | 6e511b2e / 6e511b2e · 一致 |
+| NEON BARRAGE | Canvas 2D | PASS | 45.017s 生存 · 44 击杀 · 94 HP · 649f1b0a | 649f1b0a / 649f1b0a · 一致 |
+
+合计：4 PASS / 0 FAIL
+
+> 可复现性说明：同种子两个独立页面的 state.hash 比对一致才计入 determinism 证据；hash 8 位存在性仅为格式校验，不是可复现证明。3D 竞技场随机量已接种子 RNG。
+
+PASS  45s 生存完成（phase=won, t≥44.9）
+PASS  击杀 ≥ 30
+PASS  存活 HP > 0
+PASS  坐标/血量/分数有限
+PASS  探针字段齐全
+PASS  无 console / page error
+PASS  截图非空
+PASS  同种子两 page hash 相等（A=B）
+PASS  同种子三次 hash 一致（A=B=C）
+PASS  不同种子 hash 不一致（A≠D）
+
+[gate-04] ALL PASS → evidence/bh-gate.json
+[gate-04] hash sameSeed 649f1b0a / 649f1b0a / 649f1b0a · otherSeed 3a13c6c0
+three true { ok: true, engine: 'three', version: '187', frames: 30 } []
+phaser true { ok: true, engine: 'phaser', version: '3.90.0', frames: 57, score: 1 } []
 
 
+===== release-check-final-4.1.1.log =====
+=== [release-check-4.1.1] 2026-12-04 21:15:03 +08:00
+cmd: npm run release:check
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 1050
+--- stdout/stderr ---
+
+> playsmith@4.1.0 release:check
+> node scripts/release-check.mjs
+
+[OK]   页面版本 4.1
+[OK]   页面锚点 #gates
+[OK]   页面跑酷试玩按钮
+[OK]   页面成品跑酷 specHash
+[OK]   页面不残留通用 brief 哈希
+[OK]   页面不残留 20/20
+[OK]   页面不残留“只覆盖 arena”
+[OK]   页面是内嵌单文件 · 4657024 B
+[OK]   技能包体积 · 2820495 B
+[OK]   包内顶层 SKILL.md
+[OK]   包内 references/scoring.md
+[OK]   包内验收记录
+[OK]   包内 v9.0 手记
+[OK]   包内条目数 · 519
+[OK]   记录 9/9
+[OK]   记录 21/21
+[OK]   记录 17/17
+[OK]   记录 8/8
+[OK]   CI verify.yml
+[OK]   Pages pages.yml
+[OK]   发布手册
+[OK]   Release notes
+[OK]   git 工作区 · 有未提交改动（提交后再发布）：
+M CHANGELOG.md
+ M "PLAYSMITH-4.0-\344\272\244\346\216\245\345\215\225.md"
+ M "PLAYSMITH-4.0-\350\257\204\345\210\206\345\244\215\346\240\270.md"
+ M "PLAYSMITH-4.1-\344\272\244\346\216\245\345\215\225.md"
+ M "PLAYSMITH-4.1-\345\220\210\346\265\201\350\257\204\345\256\241.md"
+ M "PLAYSMITH-\345\210\233\344\275\234\346\211\213\350\256\260-v8.0.md"
+ M "PLAYSMITH-\345\210\233\344\275\234\346\211\213\350\256\260-v9.0.docx"
+ M "PLAYSMITH-\345\210\233\344\275\234\346\211\213\350\256\260-v9.0.md"
+ M README.md
+ M SKILL.md
+ M docs/ARCHITECTURE.md
+ M docs/GATES.md
+ M docs/KNOWN-MISMATCHES.md
+ M docs/RELEASE-4.1.md
+ M docs/RELEASE-NOTES-v4.1.0.md
+ M docs/REPRODUCE.md
+ M docs/VERIFY.md
+ M evidence/td-verdict.json
+ M package.json
+ M references/scoring.md
+ M scripts/verify-all.mjs
+ M skills/playsmith-3.0/lib/genre-router.mjs
+ M tests/run-tests.mjs
+ M tools/compile.mjs
+ M tools/route-brief.mjs
+ M workbench/design/repair-ledger.md
+?? .github/workflows/ci.yml
+?? "PLAYSMITH-4.1-90\345\210\206\350\257\201\346\215\256\350\264\246\346\234\254.md"
+?? docs/ACCEPTANCE-4.1.md
+?? docs/_evidence/acceptance-runs-4.1.json
+?? docs/_evidence/package-unpack-check-4.1.json
+?? evidence/bh-compile.md
+?? evidence/bh-gate.json
+?? evidence/bh-gate.md
+?? evidence/bh-verdict.json
+?? evidence/bh-verdict.md
+?? evidence/brief/
+?? evidence/determinism-3d.md
+?? evidence/model-inloop-grammar-fix.md
+?? evidence/model-inloop-local-05b-compare.md
+?? evidence/model-inloop-local-05b-constrained.json
+?? evidence/model-inloop-local-05b-constrained.md
+?? evidence/model-inloop-local-05b-constrained.v1-deprecated.json
+?? evidence/model-inloop-local-05b-constrained.v1-deprecated.md
+?? evidence/model-inloop-local-05b-n5.json
+?? evidence/model-inloop-local-05b-n5.md
+?? evidence/model-inloop-local-15b-constrained.json
+?? evidence/model-inloop-local-15b-constrained.md
+?? evidence/model-inloop-local-15b-v2.json
+?? evidence/model-inloop-local-15b-v2.md
+?? evidence/playables-gate.json
+?? evidence/playables-gate.md
+?? playables/
+?? runtime-smoke/
+?? skills/playsmith-3.0/lib/bullet-hell-runtime.mjs
+?? skills/playsmith-3.0/scripts/gates-bh.mjs
+?? skills/playsmith-brief-to-playable/
+?? tests/test-bullet-hell.mjs
+?? tools/brief-to-playable.mjs
+?? tools/bullet-hell-page.mjs
+
+本地预检通过 · 仍需手动：push / Pages / Release / 参赛页
+
+
+===== gates-bh-final-4.1.1.log =====
+=== [gates-bh-4.1.1] 2026-12-04 21:09:33 +08:00
+cmd: node skills/playsmith-3.0/scripts/gates-bh.mjs
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 256
+--- stdout/stderr ---
+[bh] BH-01 PASS  品类落地（弹幕生存，不被压成跑酷/塔防/竞技场） — genre=bullet-hell；时长 45s；Boss 血量 520；开火速率 0.15s；specHash=266b504d
+[bh] BH-02 PASS  AI 存活满时长（5 种子全 win，HP > 0） — seed 11: won t=45.02s hp=88；seed 42: won t=45.02s hp=94；seed 77: won t=45.02s hp=88；seed 104: won t=45.02s hp=98；seed 135: won t=45.02s hp=76
+[bh] BH-03 PASS  击杀达标（每局 kills ≥ 30） — 击杀 46/44/44/46/45（阈值 30）；命中 109/111/128/109/104；子弹 271/271/271/271/271
+[bh] BH-04 PASS  数值有限（坐标/血量/分数无 NaN、无 Infinity） — seed 11: (125,114) hp=88 score=16740；seed 42: (1134,694) hp=94 score=21760；seed 77: (1254,201) hp=88 score=13980；seed 104: (1009,527) hp=98 score=20520；seed 135: (1086,694) hp=76 score=19520
+[bh] BH-05 PASS  阶段变化（Boss 按时出场，压场阶段有弹幕） — Boss 出场=true；Boss 时点 28s；压场阶段场上敌弹 14 发；终局 phase=won
+[bh] BH-06 PASS  确定性（同种子三次同指纹 / 换种子换指纹） — seed42 三次 649f1b0a/649f1b0a/649f1b0a；seed104 3a13c6c0
+[bh] BH-07 PASS  单局时长合法（30–60s，目标约 45s） — 终局用时 45.02/45.02/45.02/45.02/45.02s（区间 [30, 60]）
+[bh] 7 PASS / 0 FAIL → C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1\evidence\bh-verdict.md
+
+
+===== gate-04-final-4.1.1.log =====
+=== [gate-04-4.1.1] 2026-12-04 21:09:22 +08:00
+cmd: node playables/gate-04.mjs
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 8544
+--- stdout/stderr ---
+PASS  45s 生存完成（phase=won, t≥44.9）
+PASS  击杀 ≥ 30
+PASS  存活 HP > 0
+PASS  坐标/血量/分数有限
+PASS  探针字段齐全
+PASS  无 console / page error
+PASS  截图非空
+PASS  同种子两 page hash 相等（A=B）
+PASS  同种子三次 hash 一致（A=B=C）
+PASS  不同种子 hash 不一致（A≠D）
+
+[gate-04] ALL PASS → evidence/bh-gate.json
+[gate-04] hash sameSeed 649f1b0a / 649f1b0a / 649f1b0a · otherSeed 3a13c6c0
+
+
+===== smoke-runtime-final-4.1.1.log =====
+=== [smoke-runtime-4.1.1] 2026-12-04 21:09:51 +08:00
+cmd: npm run smoke:runtime
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 8387
+--- stdout/stderr ---
+
+> playsmith@4.1.0 smoke:runtime
+> node runtime-smoke/gate.mjs
+
+three true { ok: true, engine: 'three', version: '187', frames: 30 } []
+phaser true { ok: true, engine: 'phaser', version: '3.90.0', frames: 60, score: 1 } []
+
+
+===== brief-td-npm-final-4.1.1.log =====
+=== [brief-td-4.1.1] 2026-12-04 21:10:14 +08:00
+cmd: npm run brief -- --genre tower-defense --brief 做一个三条路线的塔防：5 波，两种塔，漏怪扣命 --out evidence/brief/npm-02-circuit-siege.html
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 4710
+--- stdout/stderr ---
+
+> playsmith@4.1.0 brief
+> node tools/brief-to-playable.mjs --genre tower-defense --brief 做一个三条路线的塔防：5 波，两种塔，漏怪扣命 --out evidence/brief/npm-02-circuit-siege.html
+
+[brief] tower-defense → C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1\evidence\brief\npm-02-circuit-siege.html (31636 B)
 {
-  "tool": "studio-selftest",
-  "url": "file:///C:/Users/Administrator/Doubao/chats/2026-12-04/new-chat-11/PLAYSMITH-4.1/workbench/studio.html?selftest=1",
-  "title": "SELFTEST PASS",
-  "pass": true,
-  "ms": 1916,
-  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-  "pageErrors": [],
-  "consoleErrors": [],
-  "detail": "SELFTEST PASS\nPASS · contract/arena · action-arena/single-session\nPASS · contract/adapter · tower-defense/adapter-required\nPASS · budget/32b · 27.9/FIT\nPASS · cards/32 · 32\nPASS · probe/demo · PASS/3 seeds",
-  "shot": null
+  "route": "tower-defense",
+  "file": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-02-circuit-siege.html",
+  "bytes": 31636,
+  "gate": true,
+  "checks": {
+    "finish": true,
+    "waves": true,
+    "alive": true,
+    "noErrors": true
+  },
+  "receipt": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-02-circuit-siege.json"
 }
 
 
---- http://127.0.0.1:4173 ---
+===== brief-platformer-npm-final-4.1.1.log =====
+=== [brief-platformer-4.1.1] 2026-12-04 21:10:31 +08:00
+cmd: npm run brief -- --genre platformer --brief 雨夜跑酷，收集光点，躲无人机，有加速带和落地冲击 --out evidence/brief/npm-01-neon-rain-run.html
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 5221
+--- stdout/stderr ---
 
+> playsmith@4.1.0 brief
+> node tools/brief-to-playable.mjs --genre platformer --brief 雨夜跑酷，收集光点，躲无人机，有加速带和落地冲击 --out evidence/brief/npm-01-neon-rain-run.html
+
+[brief] platformer → C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1\evidence\brief\npm-01-neon-rain-run.html (46194 B)
 {
-  "tool": "studio-selftest",
-  "url": "http://127.0.0.1:4173/workbench/studio.html?selftest=1",
-  "title": "SELFTEST PASS",
-  "pass": true,
-  "ms": 1655,
-  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-  "pageErrors": [],
-  "consoleErrors": [],
-  "detail": "SELFTEST PASS\nPASS · contract/arena · action-arena/single-session\nPASS · contract/adapter · tower-defense/adapter-required\nPASS · budget/32b · 27.9/FIT\nPASS · cards/32 · 32\nPASS · probe/demo · PASS/3 seeds",
-  "shot": null
+  "route": "platformer",
+  "file": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-01-neon-rain-run.html",
+  "bytes": 46194,
+  "gate": true,
+  "checks": {
+    "finish": true,
+    "duration": true,
+    "alive": true,
+    "noErrors": true
+  },
+  "receipt": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-01-neon-rain-run.json"
 }
 
 
-========================================
-6. 解包复跑（无 node_modules）
-========================================
+===== brief-arena-npm-final-4.1.1.log =====
+=== [brief-arena-4.1.1] 2026-12-04 21:10:48 +08:00
+cmd: npm run brief -- --genre arena-3d --brief 做一个 3D 竞技场，45 秒生存，自动瞄准，有冲刺 --out evidence/brief/npm-03-void-arena.html
+workdir: C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1
+exit code: 0
+elapsedMs: 7190
+--- stdout/stderr ---
 
-包：playsmith-4.1.skill
-临时目录：%TEMP%\ps41-unpack-final2\playsmith-4.1
-node_modules：不存在
+> playsmith@4.1.0 brief
+> node tools/brief-to-playable.mjs --genre arena-3d --brief 做一个 3D 竞技场，45 秒生存，自动瞄准，有冲刺 --out evidence/brief/npm-03-void-arena.html
 
---- npm test ---
-
-
-> playsmith@4.1.0 test
-> node tests/run-tests.mjs
-
-[PHYSICS] 9 局 · 断言 36 条 · 失败 0 条
-[PHYSICS] PASS：物理与命中链路不变量全部成立
-[TEST] PASS · 物理不变量
-[GATES][selftest] 拦住 · 老手存活 400s（出 90–200s 带） -> 闸门 07 FAIL
-[GATES][selftest] 拦住 · 平均命中率 5%（低于 30%） -> 闸门 09 FAIL
-[GATES][selftest] 拦住 · 1 秒掉血 100（超上限 40） -> 闸门 10 FAIL
-[GATES][selftest] 拦住 · 控制台有 error -> 闸门 03 FAIL
-[GATES][selftest] 拦住 · 同种子指纹分叉 -> 闸门 06 FAIL
-[GATES][selftest] 反向用例 5/5 拦住
-# 验收报告 · selftest-0001
-
-- 试玩局数：3
-- 结果：10 PASS / 0 FAIL / 0 证据不足
-- 判定：交付
-
-| # | 闸门 | 结论 | 证据 |
-| --- | --- | --- | --- |
-| 01 | 编译通过 | PASS | genre=arena, hash=selftest-0001 |
-| 02 | 首屏非空 | PASS | 最短单局 96s |
-| 03 | 控制台无 error | PASS | 0/3 局有 error |
-| 04 | 核心交互可完成 | PASS | 3/3 局产生击杀 |
-| 05 | 无软锁 | PASS | 0 局软锁 |
-| 06 | 同种子可复现 | PASS | 0 组同种子指纹分叉 |
-| 07 | 难度带内 | PASS | 老手平均存活 180s（带 90–200s） |
-| 08 | 成长曲线不塌 | PASS | 按 kills ≥ wave−1 的粗判据 |
-| 09 | TTK 与命中率达标 | PASS | 平均命中率 42.7%（带 30–75%） |
-| 10 | 1 秒爆发公平 | PASS | 最大 1 秒掉血 22（上限 40） |
-
-缺字段的项写 SKIP，不代表通过。补齐 trace 后重跑。
-[TEST] PASS · arena 闸门自检（含 5 条反向用例）
-[GATES-TD] 4 PASS / 0 FAIL / 0 SKIP -> C:\Users\Administrator\AppData\Local\Temp\ps41-unpack-final2\playsmith-4.1\evidence\td-verdict.md
-PASS TD-01 波次推进（无卡波）
-PASS TD-02 漏怪扣命（扣得动、有下限、不回血）
-PASS TD-03 经济 / 成长曲线（不塌、不爆）
-PASS TD-04 防御开火生效（塔建得起来、打得中）
-[TEST] PASS · 塔防 4 项闸门
-PASS arena 十条闸门自检（exit 0）
-      | 09 | TTK 与命中率达标 | PASS | 平均命中率 42.7%（带 30–75%） | | | 10 | 1 秒爆发公平 | PASS | 最大 1 秒掉血 22（上限 40） | |  | 缺字段的项写 SKIP，不代表通过。补齐 trace 后重跑。
-PASS 审计层 A01–A04 自检（exit 0）
-      PASS A01 种子独立性 — 各画像不同指纹数 rookie:3/3，veteran:3/3，chaos:3/3 | PASS A02 画像区分度 — seed 11:3 种，seed 42:3 种，seed 77:3 种（至少 2 种） | PASS A03 承伤下限 — 最小 1 秒掉血 6（下限 3），最大 27 | PASS A04 击杀密度 — 最小 击杀/波 6.80、均值 14.92（下限 5）
-PASS 塔防四条闸门（exit 0）
-      PASS TD-01 波次推进（无卡波） | PASS TD-02 漏怪扣命（扣得动、有下限、不回血） | PASS TD-03 经济 / 成长曲线（不塌、不爆） | PASS TD-04 防御开火生效（塔建得起来、打得中）
-SKIP 平台跳跃闸门（若存在）（exit —）
-      组件不存在，跳过（不计入 FAIL）
-PASS 规格静态校验（examples/specs 全量）（exit 0）
-      PASS [TITLE] title=沼泽巢穴 |   结论: PASS |  | 规格校验: 13 PASS / 0 FAIL（共 13 份）
-
-自检汇总：4 PASS / 0 FAIL / 1 SKIP（共 5 项）
-[TEST] PASS · 技能自检
-{"templates":3,"passed":18,"total":18,"allPass":true}
-PASS 塔防 6/6 (24ms)
-PASS 平台跳跃 6/6 (8ms)
-PASS 弹幕 6/6 (40ms)
-[TEST] PASS · 三模板行为探针
-
-PLAYSMITH BEHAVIOR COVERAGE
-steps 1800 / sample every 10
-
-template             states  transitions  repeat  floor  result
--------------------  ------  -----------  ------  -----  ------
-塔防                       31           32   0.828     18  PASS
-平台                       46           45   0.744     18  PASS
-弹幕                       38           56   0.789     18  PASS
-
-[TEST] PASS · 三模板状态覆盖
-PASS 塔防   seed=1  1800 步 phase=play hash=EA58F0D4
-PASS 塔防   seed=7  1800 步 phase=play hash=8589A55C
-PASS 平台跳跃 seed=1  1800 步 phase=win hash=36A7F593
-PASS 平台跳跃 seed=7  1800 步 phase=win hash=A8908EA3
-PASS 弹幕   seed=1  1800 步 phase=play hash=8A3C48E7
-PASS 弹幕   seed=7  1800 步 phase=play hash=17519791
-[headless-check] 6/6 通过（3 个模板 × 2 个种子，无浏览器）
-[TEST] PASS · 三模板 × 双种子冒烟 6/6
-wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\arena.md
-[TEST] PASS · Workbench 合同 arena
-wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\td.md
-[TEST] PASS · Workbench 合同塔防
-wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\plat.md
-[TEST] PASS · Workbench 合同平台
-wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\npc.json
-
-PLAYSMITH NPC SIM · 60s · 3600 ticks
-verdict: PASS | player damage 56 | trace 9bfb06f7
-  guard-01       guard     attacks=4  stuck=0.05 flips=28/min coverage=0.67
-  ambusher-01    ambusher  attacks=2  stuck=0.017 flips=23/min coverage=0.67
-  support-01     support   attacks=1  stuck=0.1 flips=13/min coverage=0.67
-
-no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.
-[TEST] PASS · Workbench NPC 模拟 60s
-
-PLAYSMITH GX10 BUDGET PROBE
-target: 128 GB unified / 273 GB/s / 1000 TFLOP FP4
-
-model                 quant  ctx     weights   KV     total   headroom  decode   fit
---------------------  -----  ------  -------  -----  ------  --------  ------  -----
-Qwen3 32B             int4   64k        17.7    8.6    27.9     100.1     8.4  FIT
-
-decode is a conservative bandwidth-bound estimate, not a tokens/s promise.
-rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.
-
-verdict: FIT  |  headroom 100.1 GB  |  decode ~8.4 tok/s
-note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
-[TEST] PASS · Workbench GX10 单模型预算
-
-PLAYSMITH GATE · playsmith.probe/1 · PASS  8/8
-  ✓ [P0] PROBE_API          游戏暴露 __PS_PROBE__，可被无头探针驱动
-  ✓ [P0] NO_PAGE_ERROR      无未捕获异常
-  ✓ [P0] NO_NAN             坐标/血量/分数无 NaN
-  ✓ [P0] NO_STUCK           默认策略没有 2 秒以上的完全静止
-  ✓ [P1] DETERMINISTIC      同种子同输入得到同轨迹
-  ✓ [P1] NO_CONSOLE_ERROR   无 console.error / 资源 404
-  ✓ [P1] SEEDS_COMPLETE     所有 seed 都跑完步数
-  ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号
-[TEST] PASS · Workbench 探针闸门 8/8
-
-PLAYSMITH GATE · undefined · PASS  6/6
-  ✓ [P0] NO_P0_ISSUE        没有 NPC 行为 P0
-  ✓ [P1] NO_P1_ISSUE        没有 NPC 行为 P1
-  ✓ [P0] TRACE_PRESENT      有可复现轨迹
-  ✓ [P1] HAS_ATTACK         至少一次有效攻击
-  ✓ [P1] FAIR_TELEGRAPH     所有攻击前摇 ≥ 0.25s
-  ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态
-[TEST] PASS · Workbench NPC 闸门 6/6
-[parkour] PK-01 PASS  品类落地（跑酷 brief 不被编译成 arena） — route=platformer/parkour-runtime；spec.genre=platformer；加速带 4、无人机 4、光点 26、平台 24
-[parkour] PK-02 PASS  老手完赛（5 种子全通） — 5/5 完赛；用时 26.78/26.8/26.92/27.05/26.87s；推进 99%/99%/99%/99%/99%
-[parkour] PK-03 PASS  加速带生效（踩到计数 + 速度真的超基线） — 每次踩到 4/4/4/4/4 条；峰值速度 858/858/858/858/858px/s（基线 330，阈值 462）
-[parkour] PK-04 PASS  落地冲击分级（重落震屏 / 轻落不触发） — 重落 38 次、轻落 72 次、冲击强度分 3 档（阈值 vy>880）
-[parkour] PK-05 PASS  新手不卡死（能推进、不原地抖） — 平均推进 63%（阈值 40%）；最长停滞 2 tick（阈值 90）
-[parkour] PK-06 PASS  确定性（同种子同指纹 / 换种子换指纹） — seed42 两次 44841eec/44841eec；seed104 d6a1ea69
-[parkour] PK-07 PASS  未实现品类明确拒绝（不拿 arena 冒充） — 塔防→tower-defense/towerline-template；模糊→unsupported/needs-genre-signal
-[parkour] PK-08 PASS  关卡结构合法（缺口 / 抬升在可达范围内） — 最大缺口 162px、最大抬升 71px、满速跳跃射程 247px（上限 gap≤168、rise≤84）
-[parkour] 8 PASS / 0 FAIL → C:\Users\Administrator\AppData\Local\Temp\playsmith-tests\parkour.md
-[TEST] PASS · 跑酷 8 项闸门
-[WORKBENCH] PASS · contract / arena
-[WORKBENCH] PASS · contract / tower-defense must declare adapter
-[WORKBENCH] PASS · npc / 60s deterministic PASS
-[WORKBENCH] PASS · gate / npc report 6 of 6
-[WORKBENCH] PASS · budget / GX10 32B INT4 64k
-[WORKBENCH] PASS · cards / npc hits telegraph
-[WORKBENCH] PASS · repair / bounded 6 rounds with rollback
-[WORKBENCH] 7/7 组通过
-[TEST] PASS · Workbench 7 项离线测试
-[route-case] PASS · arena/compiled-ready · 一命弹幕竞技场，敌人会分裂，三十秒一局
-[TEST] PASS · 路由 · arena → 编译路径
-[route-case] PASS · platformer/compiled-ready · 平台跳跃：重力、落地判定、缺口、金币与终点
-[TEST] PASS · 路由 · 平台跳跃 → 跑酷运行时
-[route-case] PASS · tower-defense/template-ready · 双线交叉塔防：4 波、减速与输出两种塔、漏怪扣命
-[TEST] PASS · 路由 · 塔防 → 模板 + 合同
-[route-case] PASS · bullet-hell/template-ready · 环形弹幕地狱，三阶段 Boss
-[TEST] PASS · 路由 · 弹幕 → 模板
-[route-case] PASS · unknown/contract-only · 做一个联机 RPG，带剧情分支
-[TEST] PASS · 路由 · RPG → 只出合同
-[TEST] 21/21 组通过，跳过 0 组
-
-
---- npm run verify:workbench ---
-
-
-> playsmith@4.1.0 verify:workbench
-> node scripts/verify-workbench.mjs
-
-
-PLAYSMITH WORKBENCH 验收汇总
-临时目录：C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-flPTKu（跑完自动清理）
-
-#   验收项                                   结果    耗时     末行                                                                                                                                     
---  ------------------------------------  ----  -----  ---------------------------------------------------------------------------------------------------------------------------------------
-1   contract: 一命弹幕竞技场，敌人会分…               PASS  120ms  wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-flPTKu\arena.md                                                           
-2   contract: 双线交叉塔防：4 波、减…               PASS  118ms  wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-flPTKu\td.md                                                              
-3   contract: 平台跳跃：重力、落地判定…               PASS  119ms  wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-flPTKu\plat.md                                                            
-4   contract: unknown genre 不冒充 arena     PASS  118ms  wrote C:\Users\Administrator\AppData\Local\Temp\playsmith-wb-flPTKu\rpg.md                                                             
-5   NPC 模拟 60s / 3 NPC / PASS             PASS  153ms  no P0/P1 issues. Still not proof of fun — it is proof the NPC is not lying.                                                            
-6   GX10 单模型预算 32B INT4 64k FIT           PASS  118ms  note: Pre-flight estimate, not a hardware benchmark. Verify on the target GX10 with the exact runtime, model revision and KV precision.
-7   GX10 全表 5 行                           PASS  115ms  rule: keep >= 8 GB headroom; use 27B/INT4/64k for build, 70B+ for audit only.                                                          
-8   探针闸门 8/8 PASS                         PASS  119ms    ✓ [P1] SCORE_SIGNAL       有可观测的得分/进度信号                                                                                               
-9   NPC 闸门 6/6 PASS                       PASS  117ms    ✓ [P1] STATE_COVERAGE     每个 NPC 覆盖 ≥ 3 个状态                                                                                          
-10  32 张可执行卡                              PASS  113ms  cards=32                                                                                                                               
-11  路由: 塔防 → 合同 + 模板 + 4 闸门               PASS  906ms  note: 本包提供的是可玩 tower-defense 模板 + 通用探针，不是“按这句话生成了一套新 tower-defense 关卡”；brief 里的数值由合同锁，模板参数化尚未接入，别把模板说成生成器。                             
-12  路由: 平台跳跃 → 跑酷运行时（编译 + 8 闸门）           PASS  595ms  note: platformer 走 parkour-runtime：同一份运行时既生成 HTML，也被 8 条跑酷闸门 import；不是 skyline 模板换皮。                                                   
-13  路由: 未知品类 → 只出合同，不映射 arena             PASS  265ms  note: 当前参考运行时没有该品类适配器；合同已写明 adapter-required，禁止映射成 arena 充数。                                                                           
-14  路由: arena → 走原 compile 路径             PASS  238ms  note: arena 走原有 compile.mjs；核心运行时与 10 项闸门不动。                                                                                           
-15  探针 5 函数（fixture 存档，非新跑）               PASS  0ms    mode=fixture seeds=3                                                                                                                   
-16  有界修复 6 轮（3 accepted / 3 rolled back）  PASS  209ms  }                                                                                                                                      
-17  Creator Console 包内静态检查（无浏览器）          PASS  0ms    mode=static studio.html 存在且含自检入口                                                                                                       
-
-合计：17 PASS / 0 FAIL
-
-
-========================================
-7. 发布页审计（桌面同文件）
-========================================
-
-标题：PLAYSMITH · 玩匠
-1440 横向溢出：0
-390 横向溢出：0
-pageerror：0
-console.error：0
-失败请求：0
-跑酷试玩：NEON RAIN RUN · PLAYSMITH / canvas=1
+[brief] arena-3d → C:\Users\Administrator\Doubao\chats\2026-12-04\new-chat-11\PLAYSMITH-4.1\evidence\brief\npm-03-void-arena.html (41206 B)
+{
+  "route": "arena-3d",
+  "file": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-03-void-arena.html",
+  "bytes": 41206,
+  "gate": true,
+  "checks": {
+    "finish": true,
+    "duration": true,
+    "alive": true,
+    "finite": true,
+    "noErrors": true
+  },
+  "receipt": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-04\\new-chat-11\\PLAYSMITH-4.1\\evidence\\brief\\npm-03-void-arena.json"
+}
 

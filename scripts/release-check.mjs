@@ -62,8 +62,8 @@ if (!exists(REPORT)) {
   add(false, "docs/TEST-REPORT-4.1.txt", "缺文件");
 } else {
   const t = read(REPORT);
-  add(t.includes("9 PASS / 0 FAIL / 0 SKIP"), "记录 9/9");
-  add(t.includes("21/21"), "记录 21/21");
+  add(t.includes("10 PASS / 0 FAIL / 0 SKIP"), "记录 10/10");
+  add(t.includes("22/22"), "记录 22/22");
   add(t.includes("17 PASS / 0 FAIL"), "记录 17/17");
   add(t.includes("8 PASS / 0 FAIL"), "记录 8/8");
 }

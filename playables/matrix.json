@@ -1,0 +1,93 @@
+{
+  "schema": "playsmith.playables-matrix/1",
+  "version": "4.1.0",
+  "generatedAt": "2026-12-04",
+  "note": "Three.js / Phaser 列是单文件运行时冒烟，不是三个主成品的实现；3D 竞技场使用手写 WebGL 1.0，保证零依赖单文件。主成品全部离线可玩。",
+  "columns": ["Canvas 2D", "Three.js", "Phaser", "Workbench"],
+  "rows": [
+    {
+      "genre": "2D platformer",
+      "artifact": "playables/01-neon-rain-run.html",
+      "runtime": "Canvas 2D",
+      "duration": "33.92s bot clear",
+      "bytes": 46014,
+      "canvas": "full",
+      "three": "—",
+      "phaser": "contract (platform template route)",
+      "workbench": "contract",
+      "gate": "8/8 parkour gates + probe clear",
+      "note": "单次记录；闸门 hash 仅校验 8 位存在，未做跨运行复现比对"
+    },
+    {
+      "genre": "tower defense",
+      "artifact": "playables/02-circuit-siege.html",
+      "runtime": "Canvas 2D",
+      "duration": "128.42s game time; ~42.8s at 3x auto (estimated by speed multiplier, NOT wall-clock measured)",
+      "bytes": 31464,
+      "canvas": "full",
+      "three": "—",
+      "phaser": "—",
+      "workbench": "full (contract / NPC / budget / gate)",
+      "gate": "8 waves, 156 kills, 12 lives, 0 leaks",
+      "note": "单次记录；闸门 hash 仅校验 8 位存在，未做跨运行复现比对"
+    },
+    {
+      "genre": "3D arena",
+      "artifact": "playables/03-void-arena.html",
+      "runtime": "WebGL 1.0 (hand-written)",
+      "duration": "45.0s survival",
+      "bytes": 41050,
+      "canvas": "—",
+      "three": "smoke (runtime-smoke/three-smoke.html)",
+      "phaser": "—",
+      "workbench": "contract",
+      "seeded": true,
+      "gate": "45s survival; evidence/playables-gate.json seed 42: 39 kills, 88 HP, 127/190 = 66.8% hits; hash 6e511b2e, same-seed double-run and three independent loads match",
+      "note": "刷怪/弹道/粒子/掉落/震屏/音频噪声全部走 mulberry32(seed) 派生 RNG；同种子两次独立页面加载 hash 一致（6e511b2e），三次独立加载同为 6e511b2e，异种子 7 为 16509515。hash 8 位存在性仅作格式校验，可复现性以 determinism.equal 双跑比对为准；修复前波动旧数值仅作历史基线"
+    },
+    {
+      "genre": "bullet hell",
+      "artifact": "playables/04-bullet-hell.html",
+      "runtime": "Canvas 2D",
+      "duration": "45.0s survival",
+      "bytes": 37537,
+      "canvas": "full",
+      "three": "—",
+      "phaser": "—",
+      "workbench": "contract",
+      "seeded": true,
+      "compiled": "compiled-ready",
+      "gate": "45s survival; 44 kills, 94 HP, 271 shots, 111 hits; same-seed triple hash 649f1b0a, other seed 104 = 3a13c6c0",
+      "note": "第三条真运行时：同一份 bullet-hell-runtime.mjs 既被 bullet-hell-page.mjs 内联生成 HTML，又被 gates-bh.mjs 与 playables/gate-04.mjs import；不是 orbit-bullet 模板。hash 8 位存在性仅作格式校验，可复现性以同种子双跑/三次比对为准。"
+    },
+    {
+      "genre": "runtime adapter",
+      "artifact": "runtime-smoke/three-smoke.html",
+      "runtime": "Three.js r187",
+      "duration": "smoke, 36 frames / 1.5s (frames vary by machine)",
+      "canvas": "—",
+      "three": "smoke",
+      "phaser": "—",
+      "workbench": "—",
+      "gate": "36 frames per runtime-smoke/smoke.json, no console error"
+    },
+    {
+      "genre": "runtime adapter",
+      "artifact": "runtime-smoke/phaser-smoke.html",
+      "runtime": "Phaser 3.90.0",
+      "duration": "smoke, 58 frames / 1.5s (frames vary by machine)",
+      "canvas": "—",
+      "three": "—",
+      "phaser": "smoke",
+      "workbench": "—",
+      "gate": "58 frames per runtime-smoke/smoke.json, click pulse, no console error"
+    }
+  ],
+  "legend": {
+    "full": "完整成品，可离线玩，带闸门",
+    "smoke": "单文件运行时冒烟，证明库能跑，不冒充完整游戏",
+    "contract": "合同/模板/路由级覆盖，未出该运行时成品",
+    "compiled-ready": "编译链路从 brief 生成；同一份运行时既生成 HTML 又被闸门 import",
+    "—": "未覆盖"
+  }
+}

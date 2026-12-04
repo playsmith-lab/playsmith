@@ -1,0 +1,266 @@
+{
+  "schema": "playsmith.model-loop.local-n5/1",
+  "generatedAt": "2026-12-04T10:57:41.997Z",
+  "model": {
+    "name": "Qwen2.5-0.5B-Instruct",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "bytes": 491400032,
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "quant": "Q4_K_M",
+    "runtime": "node-llama-cpp 3.14.2",
+    "device": "local CPU",
+    "contextSize": 2048
+  },
+  "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+  "n": 5,
+  "seeds": [
+    11,
+    42,
+    77,
+    104,
+    135
+  ],
+  "passed": 0,
+  "verdict": "FAIL",
+  "taxonomy": {
+    "json_parse_error": 2,
+    "title_invalid": 3,
+    "loop_shape": 2,
+    "verb_invalid": 3,
+    "metric_invalid": 9,
+    "first_minute_invalid": 3,
+    "genre_mismatch": 2,
+    "verbs_shape": 1
+  },
+  "results": [
+    {
+      "seed": 11,
+      "status": "parse_error",
+      "ms": 13070,
+      "raw": "{\n  \"title\": \"塔防3-4\",\n  \"genre\": \"塔防\",\n  \"loop\": [\"3\", \"4\"],\n  \"verbs\": [\"跑\", \"跳\", \"躲\", \"射\", \"砸\"],\n  \"metrics\": [\"name\", \"target\", \"why\"],\n  \"nonGoals\": [\"守卫\", \"漏怪\", \"扣命\", \"单局3分钟\"],\n  \"firstMinute\": \"玩家跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟内跑出3-4的终点，跑出塔防3-4的起点，然后在3分钟",
+      "parsed": null,
+      "errors": [
+        {
+          "code": "json_parse_error",
+          "msg": "no JSON object"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "seed": 42,
+      "status": "ok",
+      "ms": 721,
+      "raw": "{\n  \"title\": \"塔防1\",\n  \"genre\": \"tower-defense\",\n  \"loop\": [1, 2],\n  \"verbs\": [\"游戏开始\", \"玩家选择塔型\", \"玩家选择漏怪\"],\n  \"metrics\": [\"name\", \"target\", \"why\"],\n  \"nonGoals\": [\"玩家选择塔型\", \"玩家选择漏怪\"],\n  \"firstMinute\": \"玩家选择塔型，玩家选择漏怪\"\n}",
+      "parsed": {
+        "title": "塔防1",
+        "genre": "tower-defense",
+        "loop": [
+          1,
+          2
+        ],
+        "verbs": [
+          "游戏开始",
+          "玩家选择塔型",
+          "玩家选择漏怪"
+        ],
+        "metrics": [
+          "name",
+          "target",
+          "why"
+        ],
+        "nonGoals": [
+          "玩家选择塔型",
+          "玩家选择漏怪"
+        ],
+        "firstMinute": "玩家选择塔型，玩家选择漏怪"
+      },
+      "errors": [
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防1\""
+        },
+        {
+          "code": "loop_shape",
+          "msg": "loop length=2"
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[1]=\"玩家选择塔型\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[2]=\"玩家选择漏怪\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]=\"name\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]=\"target\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]=\"why\""
+        },
+        {
+          "code": "first_minute_invalid",
+          "msg": "firstMinute chars=13"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "seed": 77,
+      "status": "ok",
+      "ms": 747,
+      "raw": "{\n  \"title\": \"塔防3-4\",\n  \"genre\": \"action-arena\",\n  \"loop\": [3, 4],\n  \"verbs\": [\"单局3分钟\", \"漏怪扣命\"],\n  \"metrics\": [\"塔防3-4\", \"漏怪扣命\", \"单局3分钟\"],\n  \"nonGoals\": [\"单局3分钟\", \"漏怪扣命\"],\n  \"firstMinute\": \"玩家单局3分钟\"\n}",
+      "parsed": {
+        "title": "塔防3-4",
+        "genre": "action-arena",
+        "loop": [
+          3,
+          4
+        ],
+        "verbs": [
+          "单局3分钟",
+          "漏怪扣命"
+        ],
+        "metrics": [
+          "塔防3-4",
+          "漏怪扣命",
+          "单局3分钟"
+        ],
+        "nonGoals": [
+          "单局3分钟",
+          "漏怪扣命"
+        ],
+        "firstMinute": "玩家单局3分钟"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"action-arena\""
+        },
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防3-4\""
+        },
+        {
+          "code": "loop_shape",
+          "msg": "loop length=2"
+        },
+        {
+          "code": "verbs_shape",
+          "msg": "verbs length=2"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]=\"塔防3-4\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]=\"漏怪扣命\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]=\"单局3分钟\""
+        },
+        {
+          "code": "first_minute_invalid",
+          "msg": "firstMinute chars=7"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "seed": 104,
+      "status": "parse_error",
+      "ms": 2338,
+      "raw": "{\n  \"title\": \"塔防5-12\",\n  \"genre\": \"tower-defense\",\n  \"loop\": [\n    \"玩家选择塔类型\",\n    \"塔类型随机选择\",\n    \"玩家选择漏怪类型\",\n    \"漏怪类型随机选择\",\n    \"玩家选择关卡类型\",\n    \"关卡类型随机选择\",\n    \"玩家选择单局时间\"\n  ],\n  \"verbs\": [\n    \"选择塔类型\",\n    \"选择漏怪类型\",\n    \"选择关卡类型\",\n    \"选择单局时间\"\n  ],\n  \"metrics\": [\n    {\n      \"name\": \"塔类型\",\n      \"target\": \"塔类型\",\n      \"why\": \"玩家选择塔类型\"\n    },\n    {\n      \"name\": \"漏怪类型\",\n      \"target\": \"漏怪类型\",\n      \"why\": \"玩家选择漏怪类型\"\n    },\n    {\n      \"name\": \"关卡类型\",\n      \"target\": \"关卡类型\",\n      \"why\": \"玩家选择关卡类型\"\n    },\n    {\n      \"name\": \"单局时间\",\n      \"target\": \"单局时间\",\n      \"why\": \"玩家选择单局时间\"\n    }\n  ],\n  \"nonGoals\": [\n    \"玩家选择塔类型\",\n    \"玩家选择漏怪类型\",\n    \"玩家选择关卡类型\",\n    \"玩家选择单局时间\"\n  ],\n  \"firstMinute\": \"玩家选择塔类型、选择漏怪类型、选择关卡类型、选择单局时间\"\n  // 其他字段\n}",
+      "parsed": null,
+      "errors": [
+        {
+          "code": "json_parse_error",
+          "msg": "Expected ',' or '}' after property value in JSON at position 730 (line 48 column 3)"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "seed": 135,
+      "status": "ok",
+      "ms": 1631,
+      "raw": "{\n  \"title\": \"塔防135\",\n  \"genre\": \"action-arena\",\n  \"loop\": [\n    \"玩家选择不同类型的塔\",\n    \"玩家选择漏怪\",\n    \"玩家选择单局3分钟\"\n  ],\n  \"verbs\": [\n    \"选择塔\",\n    \"选择漏怪\",\n    \"选择单局3分钟\"\n  ],\n  \"metrics\": [\n    {\n      \"name\": \"塔防\",\n      \"target\": \"塔防\",\n      \"why\": \"玩家选择塔防\"\n    },\n    {\n      \"name\": \"塔防\",\n      \"target\": \"塔防\",\n      \"why\": \"玩家选择塔防\"\n    },\n    {\n      \"name\": \"塔防\",\n      \"target\": \"塔防\",\n      \"why\": \"玩家选择塔防\"\n    }\n  ],\n  \"nonGoals\": [\n    \"选择塔防\",\n    \"选择漏怪\",\n    \"选择单局3分钟\"\n  ],\n  \"firstMinute\": \"玩家选择塔防、选择漏怪、选择单局3分钟\"\n}",
+      "parsed": {
+        "title": "塔防135",
+        "genre": "action-arena",
+        "loop": [
+          "玩家选择不同类型的塔",
+          "玩家选择漏怪",
+          "玩家选择单局3分钟"
+        ],
+        "verbs": [
+          "选择塔",
+          "选择漏怪",
+          "选择单局3分钟"
+        ],
+        "metrics": [
+          {
+            "name": "塔防",
+            "target": "塔防",
+            "why": "玩家选择塔防"
+          },
+          {
+            "name": "塔防",
+            "target": "塔防",
+            "why": "玩家选择塔防"
+          },
+          {
+            "name": "塔防",
+            "target": "塔防",
+            "why": "玩家选择塔防"
+          }
+        ],
+        "nonGoals": [
+          "选择塔防",
+          "选择漏怪",
+          "选择单局3分钟"
+        ],
+        "firstMinute": "玩家选择塔防、选择漏怪、选择单局3分钟"
+      },
+      "errors": [
+        {
+          "code": "genre_mismatch",
+          "msg": "genre=\"action-arena\""
+        },
+        {
+          "code": "title_invalid",
+          "msg": "title=\"塔防135\""
+        },
+        {
+          "code": "verb_invalid",
+          "msg": "verbs[2]=\"选择单局3分钟\""
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[0]={\"name\":\"塔防\",\"target\":\"塔防\",\"why\":\"玩家选择塔防\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[1]={\"name\":\"塔防\",\"target\":\"塔防\",\"why\":\"玩家选择塔防\"}"
+        },
+        {
+          "code": "metric_invalid",
+          "msg": "metrics[2]={\"name\":\"塔防\",\"target\":\"塔防\",\"why\":\"玩家选择塔防\"}"
+        },
+        {
+          "code": "first_minute_invalid",
+          "msg": "firstMinute chars=19"
+        }
+      ],
+      "pass": false
+    }
+  ]
+}

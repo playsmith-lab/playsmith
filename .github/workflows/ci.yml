@@ -1,0 +1,81 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# ---------------------------------------------------------------------------
+# 覆盖边界（不伪造绿色）
+#
+# 本 workflow 只跑零 npm 依赖、不开浏览器的离线套件。
+#
+# 在 CI 执行：
+#   - npm test                          离线测试分组（含弹幕运行时离线测试）
+#   - npm run verify                    离线全量验收（arena / TD / 跑酷 / 弹幕 Node 闸门等）
+#   - npm run parkour                   跑酷 8 项闸门
+#   - npm run verify:workbench          Workbench 离线降级（无浏览器时走 fixture / 静态）
+#   - gates-bh.mjs                      弹幕生存 7 项 Node 闸门（纯逻辑运行时）
+#   - 解包结构检查                       成品 / 运行时 / 工具 / 闸门文件在位
+#
+# 只在本地跑、CI 未跑（CI 未安装 Chromium，以下浏览器闸门不在此执行，
+# 其 PASS 证据仅来自本机 headless Chrome + SwiftShader，记录在 evidence/ 下，
+# 不在 CI 标绿色）：
+#   - playables/gates.mjs               4 个主成品浏览器实跑闸门
+#   - runtime-smoke/gate.mjs            Three.js / Phaser 两条运行时冒烟
+#   - playables/gate-04.mjs             弹幕成品 10 项浏览器深闸（同种子三跑比对）
+# ---------------------------------------------------------------------------
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 零 npm 依赖：不需要 npm install。
+
+      - name: 测试套件（npm test）
+        run: npm test
+
+      - name: 离线全量验收（npm run verify）
+        run: npm run verify
+
+      - name: 跑酷 8 项闸门（npm run parkour）
+        run: npm run parkour
+
+      - name: Workbench 离线降级（npm run verify:workbench）
+        run: npm run verify:workbench
+
+      - name: 弹幕 Node 闸门（gates-bh.mjs，7 项）
+        run: node skills/playsmith-3.0/scripts/gates-bh.mjs
+
+      - name: 解包结构检查（成品 / 运行时 / 工具 / 闸门在位）
+        run: |
+          node -e "
+            const fs = require('fs');
+            const must = [
+              'playables/01-neon-rain-run.html',
+              'playables/02-circuit-siege.html',
+              'playables/03-void-arena.html',
+              'playables/04-bullet-hell.html',
+              'playables/04-bullet-hell.spec.json',
+              'skills/playsmith-3.0/lib/arena-runtime.mjs',
+              'skills/playsmith-3.0/lib/parkour-runtime.mjs',
+              'skills/playsmith-3.0/lib/bullet-hell-runtime.mjs',
+              'tools/compile.mjs',
+              'tools/bullet-hell-page.mjs',
+              'tools/route-brief.mjs',
+              'skills/playsmith-3.0/scripts/gates-bh.mjs'
+            ];
+            const missing = must.filter((p) => !fs.existsSync(p));
+            if (missing.length) {
+              console.error('缺文件: ' + missing.join(', '));
+              process.exit(1);
+            }
+            console.log('结构检查 OK · ' + must.length + ' 项在位');
+          "

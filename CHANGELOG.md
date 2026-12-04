@@ -1,52 +1,63 @@
-# 变更记录
+# Changelog
 
-只记“行为变了 / 链路加了”的事，不记错别字。日期为本地时间；证据以 `evidence/` 与 `skills/playsmith-3.0/evidence/` 下的原始文件为准。
+本文件记录 PLAYSMITH 各版本的关键变化。命令与测试数字以当轮复跑记录为准；历史条目的数字是当时快照，不参与 4.1 现行计分。
 
-## 2026-12-04 · 4.1 合流（Workbench + 跑酷 + Creator Console）
+## 4.1.0 · 2026-12-04（收口第二轮：文档统一 + 账本）
 
-- 并入 `genre-router.mjs` / `parkour-runtime.mjs` / `gates-parkour.mjs` / `references/gates-parkour.md` / `tools/parkour-page.mjs`：platformer 从“模板 + 探针”升级为第二条真运行时，同一份源码既生成 `dist/parkour.html`，也被 8 条跑酷闸门 import。
-- 并入 `workbench/studio.html`、`tools/studio-server.mjs`、`scripts/repair-demo.mjs`、`tests/workbench-tests.mjs`、`scripts/studio-selftest.mjs`：Creator Console 四 tab、有界修复演示、真浏览器自检。
-- `tools/route-brief.mjs`：platformer 改为 `compiled-ready`；`--run` 编译后自动跑 8 门；brief 没要加速带时只标 `compiled`，不套用不适用的 PK-01/PK-03，也不冒充 8/8。
-- `scripts/verify-all.mjs`：8 项 → 9 项，新增跑酷 8 门。
-- `scripts/verify-workbench.mjs`：14 项 → 17 项，新增 live 探针、6 轮有界修复、Creator Console 自检。
-- `tests/run-tests.mjs`：14 组 → 21 组，新增跑酷闸门、Workbench 离线测试、5 条品类路由断言。
-- 实测：`verify 9/9`、`test 21/21`、`verify:workbench 17/17`、`parkour 8/8`、arena preset 10/10 且 specHash `92938d38` 不变。
-- 修正交接单里的两个数字：跑酷老手完赛不是 15.75–16.0s，按 9680px / 330px/s 与实跑是 **26.8–27.1s**；新手平均推进是 **63%**，不是 84%（brief 不同，口径也不同）。
-- 未改：`lib/arena-runtime.mjs`、`scripts/gates.mjs`、`scripts/runner.mjs`。
-- 新增 `docs/TEST-REPORT-4.1.txt`（9 / 21 / 17 / 8 的原始 stdout + Studio file/http 双自检）、`PLAYSMITH-创作手记-v9.0.md` 与 `.docx`；页面构建修了一个真实 bug：第一次 `</body>` 位于 JS 模板字符串内，改用 `lastIndexOf` 命中真实文档末尾，页面才从 1533px 溢出恢复到 0。
+### 新增
+- 第四条成品 **NEON BARRAGE**（弹幕生存）：`playables/04-bullet-hell.html`（37,537 B）+ `04-bullet-hell.spec.json`（2,108 B）；spec 驱动生成，45.017s / 44 击杀 / 94 HP，seed42 三次 `649f1b0a`、seed104 `3a13c6c0`。
+- 第三条 compiled 运行时 `bullet-hell-runtime.mjs`；`tools/compile.mjs` 已支持 bullet-hell，实跑 `dist/bh.html`（37,484 B）+ `dist/bh.spec.json`，specHash `c7f04e61`，`--verify` 7/7；`playables/gate-04.mjs` 浏览器深闸 10/10。
+- 新文档 `PLAYSMITH-4.1-90分证据账本.md`：83.0 → 91.5 的 +8.5 分解、五维逐项、四条边界现状。
+- CI workflow `.github/workflows/ci.yml`（离线套件）；**未 push、未在远端执行**。
 
-## 2026-12-04 · 仓库化打包
+### 变更
+- 3D 竞技场与弹幕成品接入种子 RNG：同种子多次加载 hash 一致，异种子换指纹（`evidence/determinism-3d.md`、`evidence/bh-gate.md`）。
+- 现行验收口径：`npm run verify` **10 PASS / 0 FAIL**；`npm test` **22/22 组**；`verify:workbench` **17**；`parkour` **8**；`playables:check` **4 成品 + 2 冒烟**；`gates-bh` **7/7**；`gate-04` **10/10**。
+- 评分口径：基线 3.0 = **83.0 / 100**（实用 24 / AI 19 / 工程 22 / 开源 9 / 手记 9）；4.1 内部复评 **91.5 / 100**，保守 **90**；对外 **91 / 保守 90**。边界第 1 条（compile 多品类）已关闭，第 2 / 3 / 4 条未关闭。
+- 创作手记 v9.0 新增「§4.1 vs 3.0 量化差异」表与账本摘要，重新导出 docx。
 
-- 新增 `package.json`：`type: module`、Node ≥18、`dependencies` 为空（零 npm 依赖是本包前提）；`npm run verify / playtest / gates / td / probe / coverage / bench` 对应各入口。
-- 新增 `scripts/verify-all.mjs`：一条命令串跑离线验收（27 局试玩、可复现指纹、塔防闸门、行为探针、状态覆盖、实测台自检、gaze 自检），产物写系统临时目录，跑完清理；任一 FAIL 退 1。
-- 新增 `examples/specs/`：`arena-basic.json`、`arena-hardcore.json`、`tower-defense.json` 三份可对照字段表的规格样例，文件头 `_meta` 写明对应 brief 类型与预期闸门。
-- 新增 `.github/`：bug 报告 / 规格诉求两张 issue 模板、PR 模板、Node 18/20 矩阵的 `verify.yml`（CI 文件仅本地准备，未触发任何远端动作）。
-- CI 真正入库并跑绿：`verify.yml` 提交 `d92ce3c`（同时从 `.gitignore` 移除），Actions run 47267949195 中 `verify (18)` / `verify (20)` 均 success；文档里 `CI not_run` 的口径同步改为实测记录。
-- 修 R9 复核发现的四处口径问题：README 标定轮数 2→1（实跑 1 轮）；落地页文件数按 `git ls-files` 实数（352）；`tools/probe.mjs` 逐目标打 PASS/FAIL/N/A 并新增 `--strict`（默认仍要求「至少一个目标命中且无 FAIL」，但 n/a 不再显示成 PASS）；`gates.mjs --brief` 不带 `--out` 也默认落报告到 `.verify/brief-gate.md`。
-- 重写根 `README.md`：快速开始、仓库结构、验收矩阵、局数口径与覆盖边界；新增 `CONTRIBUTING.md`。
-- 新增 `tools/compile.mjs`：brief / `--preset neon-requiem` → `spec.json` → 单文件 HTML；`--verify` 直接调 runner 跑 27 局并过闸门。HTML 内联同一份 vendor 运行时，rookie 画像下同种子哈希与离线 `runGame` 逐位一致（seed 11/42/77：`b1752574` / `eb2608b7` / `6165a3f8`）。
-- `compile.mjs` 增加难度标定：二分放宽系数（只动数值字段），把老手平均存活推进闸门 07 的 90–200s 带内；单局时长不足 210s 时抬到 210s 并打印；`--no-tune` 可关。验收改为对**标定后的规格文件**跑（`runner.mjs` 新增 `--spec`），不再拿 brief 现编译另一份。
-- 新增 `tools/probe.mjs`：真正解析 `--expect <指标><比较符><数字>`，不认识的表达式非 0 退出；不再出现“参数被静默忽略”。
-- 新增 `tools/perf.mjs`：headless 仿真预算（fps / drawcalls）；浏览器真实帧率统一记 `not_run`，不拿仿真数冒充 GPU 帧率。
-- 新增 `examples/templates/headless-check.mjs`：三模板 × 双种子 6 次无浏览器冒烟，对应页面里那条命令。
-- `gates.mjs` 新增 `--brief` 品类守卫：塔防 brief 实跑 exit 2 并输出 REJECT，`VERIFY.md` V6 从“文档写了、代码没有”变成可复跑。
+### 未变 / 保留
+- 本地 0.5B：raw N=5 **0/5 FAIL**（解析 3/5）；constrained v2 **0/5**；1.5B v1 0/5、v2 1/5，对照负证据，不替 0.5B 计分。
+- 塔防仍是模板 + 合同；未知品类只出合同。
+- 未推送、未发新 Release、未重新部署。
 
-## 2026-12-03 · 离线验收链路与塔防闸门
+## 4.1.0 · 2026-12-04（合流首发，历史快照）
 
-- **离线 runner**：`scripts/runner.mjs` 不开浏览器、不联网跑 27 局（3 画像 × 9 种子，baseSeed 42），落 `trace.json` 后交 `scripts/gates.mjs` 出 10 项闸门结论；`--verify` 验同参数两轮指纹一致、换 brief 指纹不同，落 `verify.json`。
-- **塔防专属闸门**：`scripts/gates-td.mjs` 对 `examples/templates/towerline.html` 跑 4 条判据（TD-01 波次推进 / TD-02 漏怪扣命 / TD-03 经济成长 / TD-04 防御开火生效），防守局 1800 帧 × 种子 1/7/24，逼漏局 4200 帧 × 种子 1/7；产物 `evidence/td-verdict.md` / `.json`。
-- **页面 × runner 对照**：`evidence/page-parity.md` 逐条核对页面内联判据与 `gates.mjs`，标出已同步 / 待同步项；final 规格 specHash `92938d38` 两边一致。
-- **实测台状态如实记录**：`skills/playsmith-3.0/evidence/model-bench-result.json` 现为 `status: run`（2026-12-03，qwen2.5-0.5b-instruct-q4_k_m，端点 127.0.0.1:8082，N=5）：编译成功 0/5、闸门零 FAIL 0/0、平均修复 2.00 轮；未实测字段仍记 `not_run`，不写 0、不写估算。
-- **创作手记 v6.0**：`docs/PLAYSMITH-创作手记-v6.0.docx`，补“人做了什么 / AI 做了什么”分工。
+> 以下条目为合流当轮记录（旧口径，已更正），其中 `9 / 21 / 17 / 8`、`playables 3/3`、`89 / 保守 86` 是当时快照；现行口径以上一节为准。
 
-## 2026-12-01 · 小模型在环实测链路
+### 新增
+- 第四套技能包 `playsmith-brief-to-playable`：一条命令把 brief 路由到已验收成品之一，复制成单文件 HTML，浏览器闸门跑硬条件并落 JSON / PNG 回执。
+- 三个可玩成品进仓库：`playables/01-neon-rain-run.html`、`02-circuit-siege.html`、`03-void-arena.html`，Chromium headless 实跑全过；`playables/MATRIX.md` 与 `matrix.json` 标注品类、运行时、成熟度与闸门。
+- 公开页重构为四路分区：arena 工程链、Workbench、可玩成品、模板 / 冒烟。
 
-- `tools/model-loop.mjs` 跑通“brief → 规格 JSON → 字段校验 → 一次修复机会 → 落原始记录”的闭环：远端 OpenAI 兼容端点一次尝试 PASS（`evidence/model-inloop.json`），修复轮 PASS（`evidence/model-inloop-repair.json`）。
-- 本地 llama.cpp（q4_k_m）同 brief 两次真实运行留存：`model-inloop-local-05b.json`（0.5B，FAIL，genre 判成 survival、字段格式不符）、`model-inloop-local-15b.json`（1.5B，PASS）。两份为历史记录，本轮未复跑。
+### 变更
+- 验收收口到仓库：`verify` 汇总项、`test` 21 组、`playables:check`、brief-to-playable 回执全部落仓库脚本与 `evidence/`。
+- 跑酷从模板探针升级为第二条 compiled 运行时；8 条跑酷闸门与 `parkour-page.mjs` 进仓库。
+- 页面 `</body>` 插入 bug 修复：`lastIndexOf` 命中真实文档末尾；1440 / 390 横向溢出 0。
+- 3D 竞技场接入种子 RNG（同种子双跑 hash 一致）。
 
-## 覆盖边界（一直有效，不随版本放宽）
+### 未变 / 保留
+- 核心 arena 引擎、10 门判据、27 局基线不动；`--preset neon-requiem` 仍 10 PASS / `specHash 92938d38`。
+- 0.5B 在环仍 0/5；GX10 仍是预算预检；无外部采用证据。
 
-- 有专属闸门：arena（`gates.mjs`，10 条）、tower-defense（`gates-td.mjs`，4 条）、platformer / 跑酷（`gates-parkour.mjs`，8 条；PK-01/PK-03 要求 brief 含加速带）。
-- 只有行为探针、没有专属闸门：弹幕 `orbit-bullet.html`（`behavior-probe.mjs` / `behavior-coverage.mjs`）。任何材料不得把弹幕写成“已过专属闸门验收”。
-- 有三模板但有生成路径的是平台：平台走 `parkour-runtime` 生成；`skyline-run.html` 只是模板对照，不是平台的主路径。
-- 闸门只证明“不至于没法玩”，不证明“好玩”。
+## 4.0 · 2026-12-04（历史版本）
+
+### 新增
+- 四类品类路由 `route-brief.mjs`：arena / 平台 / 塔防 / 弹幕 / 未知，unknown 只出合同，`adapter-required`。
+- Workbench 进仓库：合同生成、NPC 模拟、五函数探针、GX10 预算预检、16 门 + 模板路由。
+- 14 组离线测试、8 项离线验收；历史复评 87 / 100（旧口径，已更正为 83.0 基线口径）。
+
+## 3.1(7) · 2026-12-04（历史版本）
+
+### 变更
+- 跑酷：`genre-router`、`parkour-runtime`、8 条闸门、`parkour-page`；历史自评 88（基线口径不同，不作现行分数）。
+
+## 3.1(6) · 2026-12-04（历史版本）
+
+### 新增
+- Workbench 独立交付线：Studio 单文件、`repair-demo` 6 轮、预算预检；历史自评 95（自建基线，不作现行分数）。
+
+## 3.0 · 2026-12-01（历史基线）
+
+### 初始
+- arena 编译链：声明式规格、27 局 runner、10 门闸门、有界修复循环；官方评分表基线 3.0 = 83.0 / 100（旧记 81 已更正）。

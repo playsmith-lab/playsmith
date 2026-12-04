@@ -1,0 +1,141 @@
+{
+  "schema": "playsmith.bh-gate/1",
+  "generatedAt": "2026-12-04T13:22:08.729Z",
+  "engine": "Chromium headless + SwiftShader",
+  "viewport": "1280x720",
+  "file": "playables/04-bullet-hell.html",
+  "screenshot": "playables/screenshots/04-bullet-hell.png",
+  "seeds": {
+    "same": 42,
+    "other": 104
+  },
+  "runs": [
+    {
+      "page": "A",
+      "seed": 42,
+      "state": {
+        "phase": "won",
+        "t": 45.017,
+        "hp": 94,
+        "maxHp": 100,
+        "score": 21760,
+        "kills": 44,
+        "shots": 271,
+        "hits": 111,
+        "combo": 8,
+        "enemies": 10,
+        "ebullets": 14,
+        "x": 1133.72,
+        "y": 694,
+        "aim": -2.55,
+        "boss": true,
+        "seed": 42,
+        "hash": "649f1b0a",
+        "ticks": 2701
+      },
+      "errors": [],
+      "shotSize": 67691
+    },
+    {
+      "page": "B",
+      "seed": 42,
+      "state": {
+        "phase": "won",
+        "t": 45.017,
+        "hp": 94,
+        "maxHp": 100,
+        "score": 21760,
+        "kills": 44,
+        "shots": 271,
+        "hits": 111,
+        "combo": 8,
+        "enemies": 10,
+        "ebullets": 14,
+        "x": 1133.72,
+        "y": 694,
+        "aim": -2.55,
+        "boss": true,
+        "seed": 42,
+        "hash": "649f1b0a",
+        "ticks": 2701
+      },
+      "errors": [],
+      "shotSize": null
+    },
+    {
+      "page": "C",
+      "seed": 42,
+      "state": {
+        "phase": "won",
+        "t": 45.017,
+        "hp": 94,
+        "maxHp": 100,
+        "score": 21760,
+        "kills": 44,
+        "shots": 271,
+        "hits": 111,
+        "combo": 8,
+        "enemies": 10,
+        "ebullets": 14,
+        "x": 1133.72,
+        "y": 694,
+        "aim": -2.55,
+        "boss": true,
+        "seed": 42,
+        "hash": "649f1b0a",
+        "ticks": 2701
+      },
+      "errors": [],
+      "shotSize": null
+    },
+    {
+      "page": "D",
+      "seed": 104,
+      "state": {
+        "phase": "won",
+        "t": 45.017,
+        "hp": 98,
+        "maxHp": 100,
+        "score": 20520,
+        "kills": 46,
+        "shots": 271,
+        "hits": 109,
+        "combo": 7,
+        "enemies": 10,
+        "ebullets": 21,
+        "x": 1008.94,
+        "y": 526.59,
+        "aim": -1.004,
+        "boss": true,
+        "seed": 104,
+        "hash": "3a13c6c0",
+        "ticks": 2701
+      },
+      "errors": [],
+      "shotSize": null
+    }
+  ],
+  "hashes": {
+    "sameSeed": [
+      "649f1b0a",
+      "649f1b0a",
+      "649f1b0a"
+    ],
+    "sameSeedEqual": true,
+    "otherSeed": "3a13c6c0",
+    "differentSeedDiffers": true
+  },
+  "checks": {
+    "45s 生存完成（phase=won, t≥44.9）": true,
+    "击杀 ≥ 30": true,
+    "存活 HP > 0": true,
+    "坐标/血量/分数有限": true,
+    "探针字段齐全": true,
+    "无 console / page error": true,
+    "截图非空": true,
+    "同种子两 page hash 相等（A=B）": true,
+    "同种子三次 hash 一致（A=B=C）": true,
+    "不同种子 hash 不一致（A≠D）": true
+  },
+  "pass": true
+}
