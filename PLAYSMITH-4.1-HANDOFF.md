@@ -98,15 +98,15 @@
 
 ## 5. 发布前还需要补充什么
 
-### P0：不补就不能对外说“已发布”
+### P0：发布动作（2026-12-04 已完成）
 
-> 这 5 步都需要你登录 GitHub / ModelScope 才能做；本地能准备的 workflow、release notes、手册都已放好，见 `docs/RELEASE-4.1.md`。
+> 公开仓库是“发布页 + 技能包 + 评审材料”，不是完整源码树；完整源码、闸门、测试与证据都在 `playsmith-4.1.skill` 内。
 
-- [ ] **推送远端**：新建空仓库 `playsmith-lab/playsmith`，推本地 `main`；不要把 4.1 force push 到 3.0 仓库（历史不相干）。
-- [ ] **跑一次远端 CI**：`.github/workflows/verify.yml` 已改为 Node 18/20 矩阵 + `verify` + `test` + `verify:workbench`；推上去后看 Actions 是否全绿。
-- [ ] **GitHub Pages**：`.github/workflows/pages.yml` 已准备，Settings → Pages → Source 选 **GitHub Actions**；站点根是 `page/`，不是仓库根那个 2.4KB 跳转页。
-- [ ] **Release**：`v4.1.0`；描述复制 `docs/RELEASE-NOTES-v4.1.0.md`；附 `playsmith-4.1.skill`、`PLAYSMITH-4.1-合流评审.md`、`docs/TEST-REPORT-4.1.txt`。
-- [ ] **披露利益冲突**：作者是 `mmjmmj` 账号持有人，正式参赛必须回避自评；页面 / 报名表要写清。
+- [x] **推送远端**：`playsmith-lab/playsmith` 的 `main` 已更新 4.1 页面、技能包与文档；发布提交 `96a1a66`，删旧 PDF 后 `8da033d`。
+- [ ] **远端 CI**：公开仓库当前没有放 workflow；本地 9 / 21 / 17 / 8 已跑，CI 矩阵仍留在 `.skill` 的 `.github/workflows/`，不冒充“已绿”。
+- [x] **GitHub Pages**：已上线 https://playsmith-lab.github.io/playsmith/ ，线上页面与本地 4.1 页同哈希 `6f21e315247067ba`。
+- [x] **Release**：`v4.1.0` 已发布，附 `playsmith-4.1.skill`、`PLAYSMITH-4.1-REVIEW.md`、`PLAYSMITH-4.1-HANDOFF.md`、`PLAYSMITH-NOTES-v9.0.docx`、`TEST-REPORT-4.1.txt`、Release notes。
+- [x] **披露利益冲突**：README 与 Release 已写“作者是 `mmjmmj` 账号持有人，正式参赛须披露并回避自评”。
 
 ### P1：影响可信度，建议发布前补
 
@@ -114,7 +114,7 @@
 - [ ] **真机 GX10**：所有预算数字是预检；没有机器就继续写“预检”，不要写“实测”。
 - [x] **跑酷完整 brief 的 specHash**：页面已改为成品 brief 的 `a1d5a480`；`npm run parkour` 的通用平台 brief 仍是 `7e82892a`，两者在 README 与评审里分开写。
 - [x] **英文版新板块**：按计划给新增板块加 `data-no-i18n`，保持中文，不冒充完整双语；页面英文切换只覆盖旧板块，这一点已在交接单写明。
-- [ ] **外部采用**：0 star / 0 fork；开源项 9 分已按“有仓库、无采用”扣过，不要再写满分。
+- [ ] **外部采用**：1 star / 0 fork；开源项 9 分已按“有仓库、无采用”扣过，不要再写满分。
 
 ### P2：可以做，但不影响本次发布
 

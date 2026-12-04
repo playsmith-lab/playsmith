@@ -2,7 +2,9 @@
 
 **一句话 → 先判品类 → 再选运行时 → 试玩 → 闸门 → 单文件游戏。**
 
-在线入口：https://playsmith-lab.github.io/playsmith/
+- 在线入口：https://playsmith-lab.github.io/playsmith/
+- Release：https://github.com/playsmith-lab/playsmith/releases/tag/v4.1.0
+- 技能包直链：https://github.com/playsmith-lab/playsmith/releases/download/v4.1.0/playsmith-4.1.skill
 
 4.1 是把 Foundry（竞技场生成）、第二条跑酷运行时、Workbench（Game Contract / NPC 模拟 / 五函数探针）三条线合流后的版本。核心 `arena-runtime.mjs`、`gates.mjs`、`runner.mjs` 未改。
 
@@ -13,7 +15,7 @@
 | `index.html` | 4.1 单文件发布页，内嵌跑酷试玩、Workbench 与三套闸门证据，双击可开 |
 | `playsmith-4.1.skill` | 完整技能包：源码、运行时、闸门、Workbench、测试、证据、文档（1.94MB / 490 条目） |
 | `PLAYSMITH-4.1-REVIEW.md` | 合流评审：89 / 100，保守 86 |
-| `PLAYSMITH-4.1-HANDOFF.md` | 交接单：P0–P2、未关闭边界 |
+| `PLAYSMITH-4.1-HANDOFF.md` | 交接单：发布记录、P1–P2、未关闭边界 |
 | `PLAYSMITH-NOTES-v9.0.md` | 4.1 创作手记：决策、两个数字修正、页面 `</body>` bug |
 | `PLAYSMITH-NOTES-v9.0.docx` | 同一份手记的 Word 版 |
 | `TEST-REPORT-4.1.txt` | 四套验收原始输出（9 / 21 / 17 / 8） |
@@ -46,7 +48,7 @@ npm run parkour             # 8 PASS / 0 FAIL
 - 塔防 / 弹幕是模板；跑酷只有横版。
 - 闸门只证明“不至于没法玩”，不证明“好玩”。
 - 没有物理 GX10；0.5B 在环仍 0/5；视觉仍是极简几何。
-- 开源采用仍是 0 star / 0 fork（截至 4.1 发布时）。
+- 开源采用仍很少：1 star / 0 fork（截至 v4.1.0 发布时）。
 
 ## 利益冲突
 
