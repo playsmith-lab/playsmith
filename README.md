@@ -59,6 +59,8 @@ npm run studio
 | `docs/REPRODUCE.md` | 逐条复跑命令与预期输出 | 从 `npm run verify` 开始 |
 | `docs/TEST-REPORT-4.1.txt` | 4.1 四套验收的原始 stdout（9 / 21 / 17 / 8） | 复核数字时先看这里 |
 | `PLAYSMITH-创作手记-v9.0.md` | 4.1 合流的决策、两个数字修正、页面 `</body>` bug、未关闭边界 | 和评审报告一起读 |
+| `docs/RELEASE-4.1.md` | 发布手册：本地已完成什么、你只需要做哪 5 步 | 推送 / Pages / Release 前先读 |
+| `docs/RELEASE-NOTES-v4.1.0.md` | GitHub Release 描述 | 直接复制到 Release 页 |
 | `docs/KNOWN-MISMATCHES.md` | 页面 vs 仓库实物的差异清单 | 页面已同步 4.1 文案，仍未同步项照实列 |
 | `scripts/verify-all.mjs` | 全量验收串跑入口，汇总成表 | `node scripts/verify-all.mjs` |
 | `scripts/verify-workbench.mjs` | Workbench 17 项验收（合同 / NPC / GX10 / 探针 / 修复 / 路由 / Studio） | `npm run verify:workbench` |
@@ -80,6 +82,7 @@ npm run studio
 | 10 | `npm test` | 21 组：物理、arena 闸门、塔防、跑酷、Workbench、5 条路由 | `21/21 组通过` |
 | 11 | `npm run verify` | 9 项全量串跑 | `9 PASS / 0 FAIL / 0 SKIP` |
 | 12 | `npm run studio:selftest` | Creator Console 真浏览器自检 | `SELFTEST PASS` |
+| 13 | `npm run release:check` | 发布前本地预检：页面口径、包结构、验收记录、CI/Pages | `本地预检通过` |
 
 ## 品类路由矩阵（4.1 真实口径）
 

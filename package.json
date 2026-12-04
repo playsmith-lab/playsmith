@@ -33,6 +33,7 @@
     "studio": "node tools/studio-server.mjs",
     "studio:selftest": "node scripts/studio-selftest.mjs",
     "verify:workbench": "node scripts/verify-workbench.mjs",
+    "release:check": "node scripts/release-check.mjs",
     "test": "node tests/run-tests.mjs"
   },
   "dependencies": {},

@@ -27,6 +27,8 @@
 | 合流评审 | `...\PLAYSMITH-4.1\PLAYSMITH-4.1-合流评审.md` | 89 / 保守 86 的完整分项与基线说明 |
 | 验收原始记录 | `...\PLAYSMITH-4.1\docs\TEST-REPORT-4.1.txt` | 9 / 21 / 17 / 8 的原始 stdout + Studio file/http 双自检 |
 | 创作手记 | `...\PLAYSMITH-4.1\PLAYSMITH-创作手记-v9.0.md` / `.docx` | 4.1 的决策、数字修正、页面 bug、未关闭边界 |
+| 发布手册 | `...\PLAYSMITH-4.1\docs\RELEASE-4.1.md` | 本地已完成什么、你只需要做哪 5 步 |
+| Release notes | `...\PLAYSMITH-4.1\docs\RELEASE-NOTES-v4.1.0.md` | 直接复制到 GitHub Release |
 
 仓库根还有：`README.md`、`SKILL.md`、`CHANGELOG.md`、`PLAYSMITH-4.1-合流评审.md`、`PLAYSMITH-4.1-交接单.md`、`PLAYSMITH-创作手记-v9.0.md`、`references/scoring.md`。
 
@@ -98,10 +100,12 @@
 
 ### P0：不补就不能对外说“已发布”
 
-- [ ] **推送远端**：当前远端仓库仍停在 3.0；4.1 只在本地。需要新建 / 切换 `playsmith` 仓库，推 `main`，确认 `git log` 与本地一致。
-- [ ] **跑一次远端 CI**：Node 18 / 20 矩阵；本地是 Node 22，CI 是另一套环境。
-- [ ] **GitHub Pages**：把 `page/index.html` 作为站点首页；若用仓库根 `index.html`，注意它只是 2.4KB 的跳转页，不是发布页。
-- [ ] **Release**：`v4.1.0`，附 `playsmith-4.1.skill` 与 `PLAYSMITH-4.1-合流评审.md`；Release notes 只写 89 / 保守 86，不写 95。
+> 这 5 步都需要你登录 GitHub / ModelScope 才能做；本地能准备的 workflow、release notes、手册都已放好，见 `docs/RELEASE-4.1.md`。
+
+- [ ] **推送远端**：新建空仓库 `playsmith-lab/playsmith`，推本地 `main`；不要把 4.1 force push 到 3.0 仓库（历史不相干）。
+- [ ] **跑一次远端 CI**：`.github/workflows/verify.yml` 已改为 Node 18/20 矩阵 + `verify` + `test` + `verify:workbench`；推上去后看 Actions 是否全绿。
+- [ ] **GitHub Pages**：`.github/workflows/pages.yml` 已准备，Settings → Pages → Source 选 **GitHub Actions**；站点根是 `page/`，不是仓库根那个 2.4KB 跳转页。
+- [ ] **Release**：`v4.1.0`；描述复制 `docs/RELEASE-NOTES-v4.1.0.md`；附 `playsmith-4.1.skill`、`PLAYSMITH-4.1-合流评审.md`、`docs/TEST-REPORT-4.1.txt`。
 - [ ] **披露利益冲突**：作者是 `mmjmmj` 账号持有人，正式参赛必须回避自评；页面 / 报名表要写清。
 
 ### P1：影响可信度，建议发布前补
@@ -175,7 +179,7 @@ playsmith-4.1/
 4. 解包到临时目录，删 / 不装 `node_modules`，复跑 `npm test` 与 `npm run verify:workbench`。
 5. 用新包重建页面（页面内嵌 base64），再跑页面审计。
 
-当前包：1.93MB、486 个条目（含合流评审、交接单、验收原始记录、v9.0 手记、`references/scoring.md`；最终以 `BUILD-4.1.json` 为准）。
+当前包：1.94MB、490 个条目（含合流评审、交接单、验收原始记录、v9.0 手记、`references/scoring.md`；最终以 `BUILD-4.1.json` 为准）。
 
 ---
 
@@ -217,3 +221,4 @@ playsmith-4.1/
 - [x] `.skill` 标准结构、解包复跑。
 - [ ] 远端推送 / CI / Pages / Release（发布执行人）。
 - [ ] 利益冲突披露（参赛必填）。
+

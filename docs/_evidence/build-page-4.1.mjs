@@ -36,6 +36,8 @@ function must(text, needle, label) {
 
 let html = read(SRC).toString("utf8");
 const originalBytes = Buffer.byteLength(html, "utf8");
+const REPO_URL = (process.env.PLAYSMITH_REPO_URL || "https://github.com/playsmith-lab/playsmith").replace(/\/+$/, "");
+html = html.split("https://github.com/playsmith-lab/playsmith").join(REPO_URL);
 
 /* ---------- 1. 旧口径替换 ---------- */
 
